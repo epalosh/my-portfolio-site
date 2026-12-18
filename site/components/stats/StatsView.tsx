@@ -213,8 +213,10 @@ export function StatsView() {
       </div>
 
       <footer className="faq">
-        <h2>How does this work?</h2>
-        <p>Visits are counted through Vercel, the service that hosts this site. It notes the city each visit comes from and nothing about who you are: no cookies, no IP addresses kept.</p>
+        <details>
+          <summary><h2>How does this work?</h2></summary>
+          <p>Visits are counted through Vercel, the service that hosts this site. It notes the city each visit comes from and nothing about who you are: no cookies, no IP addresses kept.</p>
+        </details>
       </footer>
     </div>
   );
