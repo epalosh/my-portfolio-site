@@ -11,6 +11,7 @@ import { experience } from '@/content/site';
 import { Logo } from '@/components/media/Pic';
 import { SectionTitle } from '@/components/text/Line';
 import { motionOn } from '@/lib/motion/env';
+import { revealItems } from '@/lib/motion/items';
 import './experience.css';
 
 const H0 = 12.5, STEP = 2.25;
@@ -56,35 +57,15 @@ export function Experience() {
     return () => { removeEventListener('resize', fit); fonts?.removeEventListener('loadingdone', fit); };
   }, []);
 
-  /* Reveal: one trigger per upright (its label rides with it) and one for the ground. Each fires once its foot (the
-     <li>'s bottom, never transformed; the ground's top) is above 92% of the window; uprights firing together go left
-     to right, .12s apart. */
+  /* Reveal: one trigger per upright (its label rides with it) and one for the ground (lib/motion/items.ts). Each fires
+     once its foot (the <li>'s bottom, never transformed; the ground's top) is above 92% of the window; uprights firing
+     together go left to right, .12s apart. */
   useEffect(() => {
     const w = wrap.current;
     if (!w) return;
-    let left = [...w.querySelectorAll<HTMLElement>('.u, .gr')];
-    if (!motionOn()) { left.forEach((el) => el.classList.add('on')); return; }
-    w.classList.add('arm');
-    let q = 0;
-    const check = () => {
-      q = 0;
-      if (!left.length) return;
-      const line = innerHeight * 0.92;
-      let k = 0;
-      left = left.filter((el) => {
-        const gr = el.classList.contains('gr'), r = el.getBoundingClientRect();
-        if ((gr ? r.top : r.bottom) > line) return true;
-        el.style.setProperty('--d', (gr ? 0 : 0.05 + k++ * 0.12).toFixed(2) + 's');
-        el.classList.add('on');
-        return false;
-      });
-    };
-    const h = () => { if (!q) q = requestAnimationFrame(check); };
-    addEventListener('scroll', h, { passive: true });
-    addEventListener('resize', h);
-    const t = setTimeout(h, 30);
-    check();
-    return () => { removeEventListener('scroll', h); removeEventListener('resize', h); clearTimeout(t); cancelAnimationFrame(q); };
+    const motion = motionOn();
+    if (motion) w.classList.add('arm');
+    return revealItems([...w.querySelectorAll<HTMLElement>('.u, .gr')], { motion });
   }, []);
 
   return (
@@ -106,7 +87,7 @@ export function Experience() {
             </li>
           ))}
         </ol>
-        <span className="gx" aria-hidden="true"><span className="gr" /></span>
+        <span className="gx" aria-hidden="true"><span className="gr" data-foot="top" /></span>
       </div>
     </section>
   );

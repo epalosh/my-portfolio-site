@@ -1,5 +1,6 @@
-/* One line of text in its own mask: it rises out of the mask when the reveal layer marks it .in (data-r="line").
-   Server-safe: the mask is in the markup from the first paint. */
+/* One line of text in its own mask: it rises out of the mask when the reveal layer marks it .in (data-r="line"), or,
+   with reveal={false}, when its section's own trigger says so (Involvements). Server-safe: the mask is in the markup
+   from the first paint. */
 
 import { createElement, type ElementType, type ReactNode } from 'react';
 
@@ -8,13 +9,20 @@ type Props = {
   className?: string;
   /* extra delay in seconds, added to the reveal's own stagger */
   d?: number;
+  /* false: leave it to the section's own reveal (no data-r) */
+  reveal?: boolean;
   children: ReactNode;
 } & Record<string, unknown>;
 
-export function Line({ as = 'span', className, d, children, ...rest }: Props) {
+export function Line({ as = 'span', className, d, reveal = true, children, ...rest }: Props) {
   return createElement(
     as,
-    { ...rest, className: className ? `${className} ln-m` : 'ln-m', 'data-r': 'line', 'data-d': d != null ? String(d) : undefined },
+    {
+      ...rest,
+      className: className ? `${className} ln-m` : 'ln-m',
+      'data-r': reveal ? 'line' : undefined,
+      'data-d': reveal && d != null ? String(d) : undefined,
+    },
     <span className="ln-i">{children}</span>,
   );
 }
