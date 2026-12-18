@@ -4,10 +4,11 @@
    Entrance (once the paragraph's typeface has arrived): the name's letters and the bar rise, the facts' rules draw and
    their cells rise, the paragraph's lines rise, then the portrait wipes down from its top edge (no zoom). */
 
-import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import gsap from 'gsap';
-import { links, nav, person, img } from '@/content/site';
+import { links, person, img } from '@/content/site';
 import { Pic } from '@/components/media/Pic';
+import { TopBar } from '@/components/nav/TopBar';
 import { SplitText } from '@/components/text/SplitText';
 import { fontReady, motionOn } from '@/lib/motion/env';
 import './hero.css';
@@ -86,19 +87,7 @@ export function Hero() {
   return (
     <section id="top" className="s-hero" ref={root}>
       <div className="hold">
-        <nav className="g fixbar" aria-label="Main">
-          <a className="mask" href="#top" style={{ gridColumn: '1/4' }}><span>{person.name}</span></a>
-          <div className="grp sl desk">
-            {nav.map((n, i) => (
-              <Fragment key={n.href}>
-                {i > 0 && <i aria-hidden="true">/</i>}
-                <a className="mask" href={n.href}><span>{n.label}</span></a>
-              </Fragment>
-            ))}
-          </div>
-          <a className="mask r" href={links.linkedin} {...ext} style={{ gridColumn: '15/17' }}><span>LinkedIn</span></a>
-          <i className="pl" aria-hidden="true" ref={progress} />
-        </nav>
+        <TopBar home progressRef={progress} />
       </div>
       <div className="st">
         <h1 className="vh">{person.name}, {person.role}</h1>
