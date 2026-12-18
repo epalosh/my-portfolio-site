@@ -10,7 +10,7 @@
 .topbar .grp { display: flex; align-items: flex-start; }
 .topbar .sl { grid-column: 7 / 14; gap: .6rem; }
 .topbar .sl i { font-style: normal; opacity: .3; }
-.topbar .rt { grid-column: 13 / 17; justify-self: end; gap: 1.25rem; }
+.topbar .rt { grid-column: 14 / 17; justify-self: end; gap: 1.25rem; }
 .topbar .r { text-align: right; }
 .topbar .pl {
   position: absolute; left: 0; right: 0; bottom: 0; border-top: 1px solid currentColor;
@@ -20,7 +20,7 @@
 /* LinkedIn and the page you're on keep the site's underline-to-box link; the rest are plain text */
 #page .topbar a.mask:not(.r):not(.cur) > span { background-image: none !important; color: inherit !important; }
 /* the phone-only copy of the Stats link (desktop has it among the section links) */
-@media (min-width: 761px) { .topbar .ph { display: none; } }
+@media (min-width: 761px) { .topbar .on-phone { display: none; } }
 @media (max-width: 760px) {
   nav.topbar.g > * { grid-column: auto !important; }
   nav.topbar.g { grid-template-columns: 1fr auto; }

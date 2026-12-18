@@ -49,7 +49,9 @@ export async function readStats(): Promise<Stats> {
       return { city, cc, country: countryName(cc), visits: c.score, lat: g ? g[0] : null, lon: g ? g[1] : null, recent: ringed.has(c.value) };
     }),
     topCountries: topK.map((c) => ({ cc: c.value, country: countryName(c.value), visits: c.score })),
-    arrivals: recent.slice(0, 6).map((a) => ({ city: a.city, country: countryName(a.cc), t: a.t })),
+    /* the latest arrival from each of the last six cities (a burst from one city shows once) */
+    arrivals: recent.filter((a, i) => recent.findIndex((b) => b.city === a.city && b.cc === a.cc) === i).slice(0, 6)
+      .map((a) => ({ city: a.city, country: countryName(a.cc), t: a.t })),
     farthest: far ? { city: far.city, country: countryName(far.cc), km: far.km, lat: far.lat, lon: far.lon } : null,
     at: now,
   };

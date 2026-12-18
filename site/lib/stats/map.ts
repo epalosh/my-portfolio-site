@@ -27,23 +27,30 @@ export const inNorthAmerica = (lat: number, lon: number) => lon < -52 && lon > -
 /* dot size grows with the square root of visits */
 export const dotSize = (visits: number, max: number, base: number, range: number) => Math.round(base + Math.sqrt(visits / Math.max(1, max)) * range);
 
-/* Labels: placed greedily, biggest city first, on the first side that collides with no label already placed (right,
-   left, then a line above or below on either side); a label with no room is left off (the list below names it). */
+/* Labels: placed greedily, biggest city first, on the first side that collides with no label already placed and no
+   other city's dot (right, left, then a line above or below on either side); a label with no room is left off (the list
+   below names it). */
 export type Mark = { x: number; y: number; d: number; text: string };
 export type Placed = Mark & { side: 'l' | 'r'; dy: number; show: boolean };
 
 export function placeLabels(marks: Mark[], widthPx: number, fontPx: number): Placed[] {
   const heightPx = widthPx * 0.38;
   const boxes: { l: number; r: number; t: number; b: number }[] = [];
+  /* every dot (with room for its ring) is in the way of every label but its own */
+  const dots = marks.map((m) => {
+    const cx = (m.x / 100) * widthPx, cy = (m.y / 100) * heightPx, h = m.d / 2 + 6;
+    return { l: cx - h, r: cx + h, t: cy - h, b: cy + h };
+  });
   const tries: ['l' | 'r', number][] = [['r', 0], ['l', 0], ['r', -1], ['l', -1], ['r', 1], ['l', 1]];
-  return marks.map((m) => {
+  return marks.map((m, i) => {
     const cx = (m.x / 100) * widthPx, cy = (m.y / 100) * heightPx, w = m.text.length * fontPx * 0.56 + 8, h = fontPx * 1.25;
     for (const [side, row] of tries) {
       const dy = row * (h + 2);
       const l = side === 'r' ? cx + m.d / 2 + 6 : cx - m.d / 2 - 6 - w;
       const box = { l, r: l + w, t: cy + dy - h / 2, b: cy + dy + h / 2 };
       if (box.l < 0 || box.r > widthPx) continue;
-      if (boxes.some((o) => box.l < o.r && box.r > o.l && box.t < o.b && box.b > o.t)) continue;
+      const hits = (o: { l: number; r: number; t: number; b: number }) => box.l < o.r && box.r > o.l && box.t < o.b && box.b > o.t;
+      if (boxes.some(hits) || dots.some((o, j) => j !== i && hits(o))) continue;
       boxes.push(box);
       return { ...m, side, dy, show: true };
     }

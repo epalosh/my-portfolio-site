@@ -23,7 +23,7 @@ export function TopBar({ home = false, current, progressRef }: Props) {
         <a className={`mask${stats ? ' cur' : ''}`} href="/stats" aria-current={stats ? 'page' : undefined}><span>Stats</span></a>
       </div>
       <div className="grp rt">
-        <a className={`mask ph${stats ? ' cur' : ''}`} href="/stats" aria-current={stats ? 'page' : undefined}><span>Stats</span></a>
+        <a className={`mask on-phone${stats ? ' cur' : ''}`} href="/stats" aria-current={stats ? 'page' : undefined}><span>Stats</span></a>
         <a className="mask r" href={links.linkedin} target="_blank" rel="noopener"><span>LinkedIn</span></a>
       </div>
       <i className={progressRef ? 'pl' : 'pl full'} aria-hidden="true" ref={progressRef} />

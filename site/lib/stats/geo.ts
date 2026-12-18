@@ -1,6 +1,6 @@
 /* Where a visit comes from, read from the headers Vercel's network adds to every request (city level only), and how
    far that is from USC. Locally there are no such headers: outside production a test may name a city with the
-   x-stats-test-geo header ("City|CC|lat|lon"), and otherwise the visit counts as from Los Angeles. */
+   x-stats-test-geo header ("City|CC|lat|lon", the city URI-encoded like Vercel's own header), and otherwise the visit counts as from Los Angeles. */
 
 export type Geo = { city: string; cc: string; lat: number | null; lon: number | null };
 
@@ -11,7 +11,7 @@ export function geoOf(headers: Headers): Geo | null {
     const t = headers.get('x-stats-test-geo');
     if (t) {
       const [city, cc, lat, lon] = t.split('|');
-      return { city, cc: cc.toUpperCase(), lat: +lat, lon: +lon };
+      return { city: decodeURIComponent(city), cc: cc.toUpperCase(), lat: +lat, lon: +lon };
     }
   }
   const cc = headers.get('x-vercel-ip-country');
