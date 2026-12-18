@@ -1,0 +1,8 @@
+/* Archive frame design tokens, shared by frame.css and the legacy-next*.css
+   restyles. Matches the new ethanpalosh.com: paper, ink, hairlines. */
+:root {
+  --archive-paper: #F7F7F7;
+  --archive-ink: #1A1A1A;
+  --archive-hairline: rgba(0, 0, 0, .2);
+  --archive-font: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+}

@@ -1,0 +1,66 @@
+{
+  "notice": "Archived. This website is NOT up-to-date. It was live from {liveRange}.",
+  "sites": [
+    {
+      "dir": "v1.0",
+      "liveRange": "2023 to early 2025",
+      "pages": [
+        { "path": "index.html", "inject": "inline", "layout": "framed" }
+      ]
+    },
+    {
+      "dir": "v2.0",
+      "liveRange": "mid 2025 to early 2026",
+      "pages": [
+        { "path": "index.html", "inject": "inline", "layout": "framed" }
+      ]
+    },
+    {
+      "dir": "v3.0",
+      "liveRange": "early 2026 to late 2026",
+      "pages": [
+        { "path": "index.html", "inject": "split", "layout": "framed" },
+        { "path": "404.html", "inject": "split", "layout": "framed" },
+        { "path": "404/index.html", "inject": "split", "layout": "framed" },
+        { "path": "_not-found/index.html", "inject": "split", "layout": "framed" }
+      ]
+    },
+    {
+      "dir": "detailer",
+      "liveRange": null,
+      "pages": [
+        { "path": "index.html", "inject": "inline", "layout": "framed" },
+        { "path": "privacy-policy.html", "inject": "inline", "layout": "bar-only" },
+        { "path": "terms-conditions.html", "inject": "inline", "layout": "bar-only" }
+      ]
+    },
+    {
+      "dir": "satori-inference",
+      "liveRange": null,
+      "pages": [
+        { "path": "index.html", "inject": "restyle" },
+        { "path": "404.html", "inject": "restyle" },
+        { "path": "404/index.html", "inject": "restyle" }
+      ]
+    },
+    {
+      "dir": "satori-prod-demo",
+      "liveRange": null,
+      "desktopGate": true,
+      "pages": [
+        { "path": "index.html", "inject": "restyle" },
+        { "path": "404.html", "inject": "restyle" },
+        { "path": "404/index.html", "inject": "restyle" },
+        { "path": "_not-found/index.html", "inject": "restyle" },
+        { "path": "modules/index.html", "inject": "restyle" },
+        { "path": "modules/new/index.html", "inject": "restyle" },
+        { "path": "modules/demo-generating/index.html", "inject": "restyle" },
+        { "path": "modules/d5555555-5555-5555-5555-555555555501/index.html", "inject": "restyle" },
+        { "path": "modules/d5555555-5555-5555-5555-555555555502/index.html", "inject": "restyle" },
+        { "path": "modules/d5555555-5555-5555-5555-555555555503/index.html", "inject": "restyle" },
+        { "path": "modules/d5555555-5555-5555-5555-555555555504/index.html", "inject": "restyle" },
+        { "path": "sources/index.html", "inject": "restyle" }
+      ]
+    }
+  ]
+}

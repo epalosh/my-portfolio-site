@@ -148,7 +148,7 @@ export const archive = [
 ];
 
 export const site = {
-  url: 'https://ethanpalosh.com',
+  url: 'https://www.ethanpalosh.com',
   title: 'Ethan Palosh | Software Engineer',
   description:
     'Full-stack software engineer with experience working on enterprise and consumer software. My particular interests include applied AI and frontier technologies. Additional expertise in embedded systems & robotics.',

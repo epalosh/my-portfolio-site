@@ -1,0 +1,78 @@
+/* Restyle for archives exported from Next.js (satori-inference,
+   satori-prod-demo). Their bar (.ep-portfolio-bar) and frames (.ep-frame-*)
+   are rendered by React and repeated in their RSC payloads, so the markup is
+   left exactly as built and only restyled here to match frame.css. Geometry
+   (44px bar, 20px frames) is unchanged: their own CSS still owns it. */
+html body .ep-portfolio-bar {
+  box-sizing: border-box;
+  padding: 0 20px;
+  border-bottom: 0;
+  background: var(--archive-paper);
+  color: var(--archive-ink);
+  font-family: var(--archive-font);
+  font-size: 12.5px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.25;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+html body .ep-portfolio-bar::after {
+  content: "";
+  position: absolute;
+  right: 19px;
+  bottom: 0;
+  left: 19px;
+  height: 1px;
+  background: var(--archive-hairline);
+}
+html body .ep-portfolio-bar a {
+  gap: 6px;
+  color: var(--archive-ink);
+  font: inherit;
+  letter-spacing: normal;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color .2s ease;
+}
+html body .ep-portfolio-bar a:hover {
+  color: var(--archive-ink);
+  text-decoration-color: var(--archive-hairline);
+}
+html body .ep-portfolio-bar a:focus-visible {
+  outline: 1px solid var(--archive-ink);
+  outline-offset: 3px;
+}
+html body .ep-portfolio-bar svg {
+  display: block;
+  flex: none;
+  width: 11px;
+  height: 11px;
+  overflow: visible;
+}
+html body .ep-portfolio-bar path { stroke-width: 1.5; }
+
+html body .ep-frame-l,
+html body .ep-frame-r,
+html body .ep-frame-b {
+  box-sizing: border-box;
+  background: var(--archive-paper);
+}
+html body .ep-frame-l { border-right-color: var(--archive-hairline); }
+html body .ep-frame-r { border-left-color: var(--archive-hairline); }
+html body .ep-frame-b {
+  z-index: 9999;
+  border-top: 0;
+}
+html body .ep-frame-b::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 19px;
+  left: 19px;
+  height: 1px;
+  background: var(--archive-hairline);
+}

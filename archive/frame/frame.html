@@ -1,0 +1,13 @@
+<div id="archive-frame" class="archive-frame{{#notice}} archive-frame--notice{{/notice}}{{^framed}} archive-frame--bar-only{{/framed}}">
+  <div class="archive-frame__bar" role="region" aria-label="Archived website">
+    <a class="archive-frame__home" href="/"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M13 8H3M7 12L3 8L7 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>ethanpalosh.com</a>
+    {{#notice}}
+    <span class="archive-frame__notice">{{notice}}</span>
+    {{/notice}}
+  </div>
+  {{#framed}}
+  <div class="archive-frame__edge archive-frame__edge--left" aria-hidden="true"></div>
+  <div class="archive-frame__edge archive-frame__edge--right" aria-hidden="true"></div>
+  <div class="archive-frame__edge archive-frame__edge--bottom" aria-hidden="true"></div>
+  {{/framed}}
+</div>

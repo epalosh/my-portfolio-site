@@ -1,0 +1,21 @@
+/* satori-prod-demo only. Below 750px the demo's own CSS turns its bar into a
+   full-screen "This demo is built for desktop" notice with a back link. Keep
+   that behaviour; restyle it in the archive frame's look (no button chrome). */
+@media (max-width: 749px) {
+  html body .ep-portfolio-bar { padding: 0 28px; }
+  html body .ep-portfolio-bar::after { content: none; }
+  html body .ep-portfolio-bar::before {
+    color: var(--archive-ink);
+    font-family: var(--archive-font);
+    font-weight: 500;
+  }
+  html body .ep-portfolio-bar a {
+    gap: 0;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    font-size: 13px;
+  }
+  html body .ep-portfolio-bar a:hover { background: none; }
+  html body .ep-portfolio-bar a svg { margin-right: 6px; }
+}
