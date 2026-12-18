@@ -14,8 +14,8 @@
   --eio: cubic-bezier(1, 0, 0, 1);
   --p3o: cubic-bezier(.165, .84, .44, 1);
   --p2o: cubic-bezier(.215, .61, .355, 1);
-  /* the fixed top bar, and the room each content section keeps above and below its group */
-  --bar: 3rem;
+  /* the fixed top bar (1.25rem + one line + 1.25rem), and the room each content section keeps above and below its group */
+  --bar: 3.5rem;
   --sec-t: 2.5rem;
   --sec-b: 2.5rem;
   color-scheme: light;

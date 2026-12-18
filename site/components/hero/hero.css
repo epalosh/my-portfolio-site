@@ -9,11 +9,13 @@
 .motion .s-hero:not(.go) > :is(.hold, .st) { visibility: hidden; }
 .s-hero .mask > span { display: inline-block; }
 
-/* ---------- the top bar: fixed, on a paper strip, a hairline along its foot filling with the scroll ---------- */
+/* ---------- the top bar: fixed, on a paper strip, a hairline along its foot filling with the scroll ----------
+   The text keeps its place (1.25rem from the top) and the bar is as deep below it as above, so the text sits centred
+   between the page's top edge and the hairline. */
 .s-hero .hold { min-height: 1.25em; }
 .s-hero .fixbar {
   position: fixed; top: 0; left: 0; right: 0; z-index: 60;
-  padding-top: 1.25rem; padding-bottom: .75rem; background: var(--paper);
+  padding-top: 1.25rem; padding-bottom: 1.25rem; background: var(--paper);
 }
 .s-hero nav a { width: max-content; }
 .s-hero .grp { display: flex; align-items: flex-start; }
