@@ -14,6 +14,11 @@ const nextConfig: NextConfig = {
   /* archived Next.js exports expect their trailing slashes kept exactly as requested */
   skipTrailingSlashRedirect: true,
   images: { qualities: [75, 85] },
+  /* archived versions hold outdated information: keep them out of search results (the archive project sends the same
+     header; this covers the proxied responses on the live domain too) */
+  async headers() {
+    return [{ source: '/archive/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }];
+  },
   async redirects() {
     return [
       { source: '/archive', destination: '/', permanent: false },

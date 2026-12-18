@@ -5,12 +5,41 @@
   "outputDirectory": "public",
   "ignoreCommand": "bash scripts/should-build.sh",
   "redirects": [
-    { "source": "/", "destination": "https://ethanpalosh.com/", "permanent": false },
-    { "source": "/archive", "destination": "https://ethanpalosh.com/", "permanent": false },
-    { "source": "/archive/", "destination": "https://ethanpalosh.com/", "permanent": false }
+    {
+      "source": "/",
+      "destination": "https://ethanpalosh.com/",
+      "permanent": false
+    },
+    {
+      "source": "/archive",
+      "destination": "https://ethanpalosh.com/",
+      "permanent": false
+    },
+    {
+      "source": "/archive/",
+      "destination": "https://ethanpalosh.com/",
+      "permanent": false
+    }
   ],
   "rewrites": [
-    { "source": "/archive/:path+", "destination": "/archive/:path+/index.html" },
-    { "source": "/archive/:path+/", "destination": "/archive/:path+/index.html" }
+    {
+      "source": "/archive/:path+",
+      "destination": "/archive/:path+/index.html"
+    },
+    {
+      "source": "/archive/:path+/",
+      "destination": "/archive/:path+/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
   ]
 }
