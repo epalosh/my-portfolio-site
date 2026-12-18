@@ -1,0 +1,54 @@
+/* Projects. Four cards a row; a row is a grid of .5rem + five auto rows, and each card a subgrid of it, so the frame,
+   head, description, links and tags line up across the row. */
+
+.s-proj .rows { margin-top: 4.5rem; padding-inline: 1.25rem; display: flex; flex-direction: column; gap: 3.5rem; }
+.s-proj .rw {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: .5rem repeat(5, auto);
+  column-gap: .75rem; row-gap: .75rem;
+}
+/* empty placeholders that keep their grid slots, so the rows still line up */
+.s-proj .ln { grid-row: 1; grid-column: 1 / -1; align-self: center; height: 1px; visibility: hidden; }
+.s-proj .pt { position: relative; display: block; width: .5rem; height: .5rem; visibility: hidden; }
+.s-proj .u { grid-row: 1 / 7; display: grid; grid-template-rows: subgrid; row-gap: .75rem; align-items: start; }
+.s-proj .fr { margin-bottom: .3rem; }
+.s-proj .q { display: grid; place-items: center; width: 100%; background: var(--tile); }
+
+/* the open slot: frame in its first column, the words beside it, on the frame's foot */
+.s-proj .sn.wide { grid-template-columns: subgrid; }
+.s-proj .sn.wide > .pt { grid-column: 1; grid-row: 1; }
+.s-proj .sn.wide > .fr { grid-column: 1; grid-row: 2; }
+.s-proj .sn.wide > .cap { grid-column: 2 / -1; grid-row: 2; align-self: end; padding-bottom: .3rem; }
+.s-proj .cap { display: flex; flex-direction: column; gap: .25rem; }
+.s-proj .cw { font-size: 2.5rem; line-height: 1; letter-spacing: -.015em; }
+
+/* reveal: pieces side by side on one line follow left to right (--j); the frames wipe up from their foot and the text
+   pieces rise .75rem into place */
+.s-proj.arm .u > :not(.pt) {
+  opacity: 0; transform: translateY(.75rem);
+  transition: opacity .8s var(--p3o) calc(var(--j) * .08s), transform 1s var(--eo) calc(var(--j) * .08s);
+}
+.s-proj.arm .u > .fr { opacity: 1; transform: none; clip-path: inset(100% 0 0 0); transition: clip-path 1.1s var(--eio) calc(var(--j) * .08s); }
+.s-proj.arm .u > .on { opacity: 1; transform: none; }
+.s-proj.arm .u > .fr.on { clip-path: inset(0); }
+
+/* card head: the title 1.25rem / 600 over the role, centred beside a 2.25rem logo */
+.s-proj .hd { display: flex; align-items: center; gap: .75rem; }
+.s-proj .tt { display: flex; flex-direction: column; }
+.s-proj .ti { font-size: 1.25rem; line-height: 1.1; font-weight: 600; letter-spacing: -.01em; }
+.s-proj .ro { font-size: .8rem; }
+.s-proj .bl { font-size: .825rem; }
+.s-proj .tg { font-size: .75rem; }
+.s-proj .lks { display: flex; flex-wrap: wrap; align-content: flex-start; gap: .4rem 1.25rem; font-size: .8rem; align-self: stretch; padding-bottom: .6rem; }
+.s-proj .bt { display: inline-block; line-height: 1.25; }
+
+@media (max-width: 760px) {
+  .s-proj .rows { margin-top: 3rem; gap: 3rem; }
+  .s-proj .rw { display: flex; flex-direction: column; gap: 3rem; }
+  /* stretch, not start: a frame sized only by its aspect-ratio would otherwise shrink to 0 wide */
+  .s-proj .u { display: flex; flex-direction: column; align-items: stretch; gap: .75rem; }
+  .s-proj .u > :not(.fr) { align-self: flex-start; max-width: 100%; }
+  .s-proj .u > .bl { align-self: stretch; }
+  /* phones end the list on the last real project */
+  .s-proj .u.sn { display: none; }
+  .s-proj .rw:not(:has(> .u:not(.sn))) { display: none; }
+}

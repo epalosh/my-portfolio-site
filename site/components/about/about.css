@@ -1,0 +1,36 @@
+/* About. Desktop placement (the owner's composition): the title on the left margin; the portrait 9.6875rem wide, its
+   left edge 3.8664 columns in and 8.22rem below the title's top; the paragraph 1.725rem over 8 columns, from column 7,
+   its cap line 15.75rem below the title's top. Phones stack title, paragraph and photo. */
+
+/* the paragraph's margins are pulled in by its cap offset (.262em), so its box runs cap line to last baseline */
+.s-about .say { font-size: 1.725rem; line-height: 1.25; letter-spacing: 0; margin-block: -.262em; text-wrap: pretty; }
+.s-about .ph { margin: 0; }
+.s-about .fr { position: relative; display: block; overflow: hidden; }
+/* the hero's crop */
+.s-about .fr img { transform: scale(1.4); transform-origin: 49% 33%; }
+
+/* held from the first paint until the lines are cut and the entrance is armed (motion only); from then on the
+   entrance's own tweens hold the lines in their masks and the photo clipped until each plays */
+.motion .s-about .ab-st:not(.ab-armed) .say { visibility: hidden; }
+.motion .s-about .ab-st .fr { clip-path: inset(0% 0% 100% 0%); }
+
+@media (min-width: 761px) {
+  .s-about .ab-st { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; justify-items: start; }
+  .s-about .ab-st > * { grid-area: 1 / 1; position: relative; inset: auto; margin: 0; max-width: none; z-index: auto; }
+  .s-about .ab-st > .shead { display: block; padding: 0; width: max-content; left: 1.25rem; }
+  /* the short rule under the title is one column wide (the page is 90rem wide on desktop) */
+  .s-about .ab-st > .shead h2::after { width: calc((90rem - 13.75rem) / 16); }
+  .s-about .ab-st > .txt {
+    width: calc(8 * ((100% - 13.75rem) / 16) + 7 * .75rem);
+    left: calc(1.25rem + 6 * ((100% - 13.75rem) / 16) + 6 * .75rem); margin-top: 15.75rem;
+  }
+  .s-about .ab-st > .ph {
+    width: 9.6875rem;
+    left: calc(1.25rem + 3.8664 * ((100% - 13.75rem) / 16) + 3.8664 * .75rem); margin-top: 8.22rem;
+  }
+}
+@media (max-width: 760px) {
+  .s-about .ab-st > .txt { margin-top: 2rem; padding-inline: 1.25rem; }
+  .s-about .say { font-size: 1.3rem; }
+  .s-about .ab-st > .ph { margin: 2.5rem 1.25rem 0; max-width: 16rem; }
+}

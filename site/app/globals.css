@@ -1,0 +1,180 @@
+/* Quiet Index: shared tokens, grid, type, media, masks and reveals.
+   Every size is in rem, and 1rem = page width / 90 on desktop (16px at 1440px), 15px on phones.
+   Section styles live beside their components (components/<section>/<section>.css). */
+
+:root {
+  --paper: #F7F7F7;
+  --ink: #1A1A1A;
+  --rule: rgba(0, 0, 0, .2);
+  --rule2: rgba(0, 0, 0, .1);
+  --tile: #E9E9E9;
+  --ff: var(--font-inter-tight);
+  /* eases: expo out, expo in-out, power3 out, power2 out */
+  --eo: cubic-bezier(.19, 1, .22, 1);
+  --eio: cubic-bezier(1, 0, 0, 1);
+  --p3o: cubic-bezier(.165, .84, .44, 1);
+  --p2o: cubic-bezier(.215, .61, .355, 1);
+  /* the fixed top bar, and the room each content section keeps above and below its group */
+  --bar: 3rem;
+  --sec-t: 2.5rem;
+  --sec-b: 2.5rem;
+  color-scheme: light;
+}
+
+/* Contact and the footer close the page inverted: dark paper, light ink */
+.inverted {
+  --paper: #0E0E0E;
+  --ink: #E9E9E9;
+  --rule: rgba(255, 255, 255, .18);
+  --rule2: rgba(255, 255, 255, .09);
+  --tile: #1B1B1B;
+  color-scheme: dark;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+html { font-size: calc(100vw / 90); scrollbar-width: none; overflow-x: clip; }
+html::-webkit-scrollbar { display: none; }
+@media (max-width: 760px) { html { font-size: 15px; } }
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--ff), 'Helvetica Neue', Arial, sans-serif; font-weight: 500; font-kerning: none;
+  -webkit-font-smoothing: antialiased; font-size: .825rem; line-height: 1.25;
+}
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; font-weight: 500; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
+
+/* ---------- grid + type ---------- */
+.g { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); column-gap: .75rem; padding-inline: 1.25rem; }
+.s { font-size: .8rem; }
+.lg { font-size: 1rem; }
+.xl { font-size: 1.25rem; line-height: 1.25; }
+.h3 { font-size: 2.5rem; line-height: 1; letter-spacing: -.015em; }
+.dim { opacity: .45; }
+.just { text-align: justify; hyphens: auto; }
+.lk { width: max-content; display: inline-block; }
+.tab { font-variant-numeric: tabular-nums; }
+.nowrap { white-space: nowrap; }
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ---------- links ----------
+   Every link on the page: a 1px underline under the text that rises on hover into a filled box, the text inverted.
+   Masked links (.mask) carry it on their inner span, so the line is the text's width, not the cell's. */
+#page a:not(.mask), #page a.mask > span {
+  text-decoration: none !important; border-bottom: 0;
+  background-image: linear-gradient(var(--ink), var(--ink)); background-repeat: no-repeat;
+  background-position: 50% 100%; background-size: 100% 1px;
+  padding-block: .1em .12em; margin-block: -.1em -.12em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  transition: background-size .5s var(--eo), color .45s var(--eo);
+}
+#page a:not(.mask):hover, #page a:not(.mask):focus-visible, #page a.mask:hover > span, #page a.mask:focus-visible > span {
+  background-size: 100% 100%; color: var(--paper);
+}
+/* masked links clip their text box, so they take no extra padding (the line sits at the text's own bottom) */
+#page a.mask > span, #page .mask a, #page .ln-m a { padding-block: 0; margin-block: 0; }
+#page a:hover, #page a:focus-visible { opacity: 1 !important; }
+#page a:hover .dim, #page a:focus-visible .dim { opacity: .7; }
+
+/* ---------- section spacing ----------
+   No rules between sections: whitespace separates them. Each content section is one screen below the fixed top bar,
+   its title and body travelling together as one group centred in that screen. */
+.sec {
+  display: flex; flex-direction: column; justify-content: center;
+  min-height: calc(100svh - var(--bar)); padding-top: var(--sec-t); padding-bottom: var(--sec-b);
+}
+.sec > .shead { flex: none; }
+#page > section { scroll-margin-top: var(--bar); }
+#page > #top { scroll-margin-top: 0; }
+/* projects may run past a screen: same top, a longer foot */
+#projects { padding-bottom: 6rem; }
+/* more air after Experience, and more again after About */
+@media (min-width: 761px) {
+  #involvements { margin-top: 3rem; }
+  #projects { margin-top: 9rem; }
+}
+/* Contact + footer are one closing screen: --endh is the footer's measured height (set by the scroll layer) */
+#contact {
+  display: flex; flex-direction: column; justify-content: center;
+  min-height: calc(100svh - var(--endh, 14rem)); padding: calc(var(--bar) + 2.5rem) 0 2.5rem;
+}
+#footer { position: relative; }
+
+/* ---------- section titles ----------
+   Display size on the left margin, tracked tight like the hero name, with a one-column hairline drawn under it once the
+   title has risen. Markup (components/text/SectionTitle): <div class="shead"><h2 class="xl ln-m" data-r="line"> */
+.shead {
+  display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); column-gap: .75rem;
+  padding: 0 1.25rem; align-items: baseline;
+}
+.shead > :first-child { grid-column: 1 / -1; }
+.shead h2 { font-size: 2.5rem; line-height: 1; letter-spacing: -.03em; }
+.shead h2::after {
+  content: ''; display: block; height: 1px; width: calc((100% - 11.25rem) / 16);
+  background: currentColor; margin-top: .9rem; transform-origin: left center;
+}
+.motion .shead h2:not(.in)::after { transform: scaleX(0); }
+.motion .shead h2.in::after { transition: transform 1.4s var(--eo) calc(var(--d, 0s) + .25s); }
+
+/* hover isolation: siblings fade to .2 */
+.iso .it { transition: opacity .4s; }
+.iso:hover .it { opacity: .2; }
+.iso .it:hover, .iso .it:focus-within { opacity: 1; }
+
+/* ---------- media (components/media) ---------- */
+.pic { position: relative; display: block; overflow: hidden; background: var(--tile); width: 100%; }
+.pic > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pic.fit > img { object-fit: contain; }
+/* logos are square marks drawn full size: no tile, no inset, no rounded corners */
+.logo { position: relative; display: block; aspect-ratio: 1; overflow: hidden; border-radius: 0; }
+.logo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- masks (components/text) ---------- */
+.ln-m { display: block; overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
+.ln-i { display: block; hyphens: manual; }
+.ln-j { text-align: justify; text-align-last: justify; }
+.wm { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.ch-i { display: inline-block; }
+.mask { display: block; overflow: hidden; }
+/* paragraphs cut into lines by the hero and About entrances */
+.pl-m { display: block; overflow: hidden; padding-bottom: .12em; margin-bottom: -.12em; }
+.pl-i { display: block; white-space: nowrap; }
+.pl-j { text-align: justify; text-align-last: justify; }
+
+/* ---------- reveals (lib/motion/reveal.ts) ----------
+   Only with motion allowed: html.motion is set before first paint by the inline script in app/layout.tsx.
+   The reveal layer adds .in (and a --d delay) as each element scrolls into view. */
+.motion [data-r=up] { opacity: 0; transform: translateY(1.5rem); }
+.motion [data-r=up].in { opacity: 1; transform: none; transition: opacity .9s var(--p3o) var(--d, 0s), transform 1s var(--p3o) var(--d, 0s); }
+.motion [data-r=wipe] { clip-path: inset(100% 0 0 0); }
+.motion [data-r=wipe].in { clip-path: inset(0); transition: clip-path 1.2s var(--eio) var(--d, 0s); }
+.motion [data-r=draw] { transform: scaleX(0); transform-origin: left center; }
+.motion [data-r=draw].in { transform: none; transition: transform 1.4s var(--eo) var(--d, 0s); }
+.motion [data-r=lines] .ln-i, .motion [data-r=line] > .ln-i { transform: translateY(105%); }
+.motion [data-r=lines].in .ln-i, .motion [data-r=line].in > .ln-i {
+  transform: none; transition: transform .9s var(--eo) calc(var(--d, 0s) + var(--i, 0) * .045s);
+}
+/* a paragraph stays hidden until it has been cut into lines, so it is never seen whole and then cut */
+.motion [data-r=lines]:not([data-cut]) { visibility: hidden; }
+
+/* ---------- phones ---------- */
+@media (max-width: 760px) {
+  .g, .shead { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .g > *, .shead > * { grid-column: 1 / -1 !important; text-align: left !important; }
+  .desk { display: none !important; }
+  .h3 { font-size: 2rem; }
+  /* one column: no forced screens, just steady room between sections */
+  .sec { display: block; min-height: 0; padding-top: 4rem; padding-bottom: 1.5rem; }
+  #projects { padding-bottom: 3rem; }
+  #contact { display: block; min-height: 0; padding-block: 5rem; }
+  .shead h2 { font-size: 2rem; }
+  .shead h2::after { width: 3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}

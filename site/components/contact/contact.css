@@ -1,0 +1,35 @@
+/* Contact */
+
+.s-contact .bx { grid-column: 2 / -1; display: flex; flex-direction: column; align-items: flex-start; gap: 2.1rem; }
+.s-contact .hd { font-size: 5.75rem; line-height: 1; letter-spacing: -.035em; font-weight: 500; }
+.s-contact .row { align-self: stretch; display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 2rem; row-gap: 1rem; }
+
+/* the address: underlined; a click rolls its letters up and "Copied" in, then back */
+.s-contact .mail {
+  position: relative; display: block; font-size: 2.1rem; line-height: 1.1; letter-spacing: -.01em; white-space: nowrap;
+  text-align: left; padding-bottom: .35rem; -webkit-user-select: text; user-select: text; transition: opacity .4s;
+}
+.s-contact .mail::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; }
+.s-contact .mail:hover { opacity: .6; }
+/* the mask is taller than the line so descenders show; the second line waits a gap below so nothing peeks */
+.s-contact .mk { display: block; height: 1.35em; margin-bottom: -.25em; overflow: hidden; }
+.s-contact .ln { display: block; height: 1.1em; }
+.s-contact .ln + .ln { margin-top: .4em; }
+.s-contact .c { display: inline-block; transition: transform .85s var(--eo) calc(var(--i, 0) * .022s); }
+.s-contact .done .c { transform: translateY(-1.5em); }
+
+.s-contact .alt { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; }
+.s-contact .alt .dim { opacity: .5; }
+/* LinkedIn reads as a link: full weight and a 1px underline */
+.s-contact .alt a {
+  font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em; transition: opacity .4s;
+}
+.s-contact .alt a:hover { opacity: .5; }
+.s-contact .hint { font-size: .75rem; opacity: 0; transition: opacity .3s; }
+.s-contact .hint.on { opacity: .45; }
+
+@media (max-width: 760px) {
+  .s-contact .bx { grid-column: 1 / -1; gap: 1.5rem; }
+  .s-contact .hd { font-size: 3rem; }
+  .s-contact .mail { font-size: 1.5rem; }
+}
