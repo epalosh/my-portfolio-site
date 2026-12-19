@@ -145,6 +145,16 @@ html body .ep-frame-b::before {
   background: var(--archive-hairline);
 }
 
+/* Phones (see frame.css): one plain white 150px bar with the back link, no frames, the stage under it. */
+@media (hover: none) and (pointer: coarse) and (max-device-width: 600px) {
+  html body .ep-portfolio-bar { height: 150px; padding: 0 48px; font-size: 44px; }
+  html body .ep-portfolio-bar::after { display: none; }
+  html body .ep-portfolio-bar a { gap: 16px; text-decoration-thickness: 3px; text-underline-offset: 9px; }
+  html body .ep-portfolio-bar svg { width: 36px; height: 36px; }
+  html body .ep-frame-l, html body .ep-frame-r, html body .ep-frame-b { display: none; }
+  html body .ep-stage { top: 150px; left: 0; right: 0; bottom: 0; }
+}
+
 /* satori-prod-demo only. Below 750px the demo's own CSS turns its bar into a
    full-screen "This demo is built for desktop" notice with a back link. Keep
    that behaviour; restyle it in the archive frame's look (no button chrome). */

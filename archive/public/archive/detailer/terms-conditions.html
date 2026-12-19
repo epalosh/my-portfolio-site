@@ -194,6 +194,19 @@
       background: var(--archive-hairline);
     }
 
+    /* Phones (touch screens up to 600px wide): the archived sites are shown at desktop width, scaled down to fit the
+       phone, like v1.0 (each page sets a 1280px-wide viewport). The frame becomes one plain white bar with only the back
+       link, no notice and no side or bottom frames. It is set in desktop pixels, so 150px tall and 44px type read on a
+       phone as about 46px and 13px (1280 → ~390). Each page moves its own content under the 150px bar. */
+    @media (hover: none) and (pointer: coarse) and (max-device-width: 600px) {
+      #archive-frame { --archive-bar-h: 150px; --archive-frame-w: 0px; }
+      #archive-frame .archive-frame__bar { grid-template-columns: minmax(0, 1fr); padding: 0 48px; font-size: 44px; }
+      #archive-frame .archive-frame__bar::after { display: none; }
+      #archive-frame .archive-frame__notice, #archive-frame .archive-frame__edge { display: none; }
+      #archive-frame .archive-frame__home { gap: 16px; text-decoration-thickness: 3px; text-underline-offset: 9px; }
+      #archive-frame .archive-frame__home svg { width: 36px; height: 36px; }
+    }
+
     /* Phones: the notice wraps under the link in a taller bar. */
     @media (max-width: 640px) {
       #archive-frame.archive-frame--notice { --archive-bar-h: 72px; }
