@@ -102,7 +102,7 @@ export const involvements: Involvement[] = [
 
 /* ---------- about ---------- */
 export const about =
-  'Hi, I’m Ethan Palosh, a software engineer who loves building at the frontier of technology. I’m currently finishing my B.S. and M.S. in Computer Engineering at USC. I’m especially drawn to applied AI, from agents to robotics, and to domains where software meets the physical world. Outside of work, you’ll find me on the pickleball court, going down YouTube rabbit holes, or diving into whatever hobby has my attention that month (lately, it’s been building AI agent competitions). I’m also always on the hunt for a new place to eat!';
+  'Hi, I’m Ethan Palosh, a software engineer who loves building at the frontier of technology. I’m currently finishing my B.S. and M.S. in Computer Engineering at USC. Outside of work, you’ll find me on the pickleball court, going down YouTube rabbit holes, or diving into whatever hobby has my attention that month (lately, it’s been building AI agent competitions). I’m also always on the hunt for a new place to eat!';
 
 /* ---------- projects & ventures, in display order; the "coming soon" slot always ends the list ---------- */
 export type Project = {

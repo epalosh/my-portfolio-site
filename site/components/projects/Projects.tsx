@@ -3,9 +3,9 @@
 /* Projects & ventures: rows of four cards, each a 2:1 frame (screenshots letterboxed, never cropped), then a head
    (logo, title, role), the description with its stats as a sentence, the links, and the tags in grey. The rows are
    subgrids, so every part lines up across a row. A "Coming soon..." slot always ends the list (desktop only).
-   Reveal (desktop, motion allowed): every piece of a card reveals itself, upward, as its top passes 92% of the window;
-   a frame wipes up once its picture is decoded (or after 1.5s), and a card's text never leads its picture: it waits
-   for the frame to start, then follows .25s behind. */
+   Reveal (desktop, motion allowed), row by row like Involvements: once a row reaches 92% of the window and its pictures
+   are decoded (or after 1.5s), each card's photo rises in first, then its head, description, links and tags follow in
+   order (projects.css). */
 
 import { useEffect, useRef, type CSSProperties } from 'react';
 import { comingSoon, projects, type Project } from '@/content/site';
@@ -65,44 +65,28 @@ export function Projects() {
     if (!el || !motionOn() || innerWidth <= 760) return;
     el.classList.add('arm');
     let alive = true;
-    const timers: number[] = [];
-    /* a frame opens only once its picture is decoded (or after 1.5s), so the wipe never uncovers an empty frame */
+    /* a picture counts as ready once decoded (or after 1.5s), so a frame never rises empty */
     const ready = (im: HTMLImageElement | null) => !im ? Promise.resolve() : Promise.race([
       im.complete && im.naturalWidth
         ? (im.decode ? im.decode().catch(() => {}) : Promise.resolve())
         : new Promise<void>((ok) => { im.addEventListener('load', () => ok(), { once: true }); im.addEventListener('error', () => ok(), { once: true }); }),
       new Promise<void>((ok) => setTimeout(ok, 1500)),
     ]);
-    /* card → a promise that resolves when its frame starts to wipe */
-    const shown = new Map<Element, Promise<void> & { ok?: () => void }>();
-    const frameOf = (u: Element) => {
-      if (!shown.has(u)) {
-        let ok!: () => void;
-        const p = new Promise<void>((r) => { ok = r; }) as Promise<void> & { ok?: () => void };
-        p.ok = ok;
-        shown.set(u, p);
-      }
-      return shown.get(u)!;
+    /* one trigger per row: when its frames' tops pass 92% of the window (or the row is already above it), every card
+       in the row gets .on once all its pictures are ready; the CSS staggers the cards and their contents */
+    const open = (rw: Element) => {
+      const cards = [...rw.querySelectorAll(':scope > .u')];
+      Promise.all(cards.map((u) => ready(u.querySelector(':scope > .fr img')))).then(() => {
+        if (alive) cards.forEach((u) => u.classList.add('on'));
+      });
     };
-    const openFrame = (fr: Element, u: Element) => ready(fr.querySelector('img')).then(() => {
-      if (!alive) return;
-      fr.classList.add('on');
-      frameOf(u).ok!();
-    });
     const io = new IntersectionObserver((es) => es.forEach((e) => {
-      if (!e.isIntersecting) return;
+      if (!e.isIntersecting && e.boundingClientRect.top > 0) return;
       io.unobserve(e.target);
-      const piece = e.target, u = piece.parentElement!;
-      const fr = u.querySelector(':scope > .fr');
-      if (piece.classList.contains('fr')) { openFrame(piece, u); return; }
-      if (!fr) { piece.classList.add('on'); return; }
-      /* landed below the picture (a jump, or a fast scroll): the frame is above the window and will not trigger, so
-         open it now */
-      if (!fr.classList.contains('on') && fr.getBoundingClientRect().bottom < 0) { io.unobserve(fr); openFrame(fr, u); }
-      frameOf(u).then(() => { if (alive) timers.push(window.setTimeout(() => piece.classList.add('on'), 250)); });
+      open(e.target);
     }), { rootMargin: '0px 0px -8% 0px' });
-    el.querySelectorAll('.u > :not(.pt)').forEach((p) => io.observe(p));
-    return () => { alive = false; io.disconnect(); timers.forEach(clearTimeout); el.classList.remove('arm'); };
+    el.querySelectorAll('.rw').forEach((rw) => io.observe(rw));
+    return () => { alive = false; io.disconnect(); el.classList.remove('arm'); };
   }, []);
 
   return (
