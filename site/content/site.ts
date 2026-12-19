@@ -102,7 +102,7 @@ export const involvements: Involvement[] = [
 
 /* ---------- about ---------- */
 export const about =
-  'Hi, I’m Ethan Palosh, a software engineer who loves building at the frontier of technology. I’m currently finishing my B.S. and M.S. in Computer Engineering at USC. Outside of work, you’ll find me on the pickleball court, going down YouTube rabbit holes, or diving into whatever hobby has my attention that month (lately, it’s been building AI agent competitions). I’m also always on the hunt for a new place to eat!';
+  'Hi, I’m Ethan Palosh, a software engineer who loves building at the frontier of technology. I’m currently finishing my B.S. and M.S. in Computer Engineering at USC. Outside of work, you’ll find me eating food, taking pictures, playing racket sports, or diving into whatever hobby has my attention that month (lately, it’s been building AI agent competitions).';
 
 /* ---------- projects & ventures, in display order; the "coming soon" slot always ends the list ---------- */
 export type Project = {
@@ -148,6 +148,8 @@ export const archive = [
 
 export const site = {
   url: 'https://www.ethanpalosh.com',
+  /* when the content last changed (sitemap lastmod, structured data dateModified): bump it with content edits */
+  updated: '2026-12-19',
   title: 'Ethan Palosh | Software Engineer',
   description:
     'Full-stack software engineer with experience working on enterprise and consumer software. My particular interests include applied AI and frontier technologies. Additional expertise in embedded systems & robotics.',

@@ -1,0 +1,18 @@
+{
+  "name": "seo-loop",
+  "private": true,
+  "type": "module",
+  "description": "Measure how findable ethanpalosh.com is to search engines, AI assistants and recruiter tools. Not deployed.",
+  "scripts": {
+    "audit": "node audit.mjs",
+    "audit:local": "node audit.mjs http://localhost:3000",
+    "comprehend": "node comprehend.mjs",
+    "comprehend:local": "node comprehend.mjs http://localhost:3000",
+    "probe": "node probe.mjs",
+    "probe:weekly": "node probe.mjs --runs 3",
+    "report": "node report.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.23.0"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "_note": "The prompt panel, as a ladder from easiest to hardest. 'prompt' goes to answer engines (ChatGPT, Claude, Gemini, Perplexity); 'search' goes to plain search indexes (Exa, Brave), phrased the way a recruiter or sourcing tool would type it. Keep ids stable so runs compare over time; add new prompts with new ids. Harvested queries from each run (runs/<day>/queries.md) are the best source of new prompts.",
+  "tiers": {
+    "entity": "Branded: do engines know who you are, accurately?",
+    "attribution": "Your work, without your name: do engines connect it to you?",
+    "niche": "Narrow intersections of your background: are you a top match?",
+    "broad": "Generic recruiter asks: do you appear at all?"
+  },
+  "prompts": [
+    { "id": "e1", "tier": "entity", "prompt": "Who is Ethan Palosh?", "search": "Ethan Palosh" },
+    { "id": "e2", "tier": "entity", "prompt": "Tell me about Ethan Palosh's background and experience as a software engineer.", "search": "Ethan Palosh software engineer" },
+    { "id": "e3", "tier": "entity", "prompt": "Would Ethan Palosh be a good fit for a new grad software engineer role at a robotics startup? Summarize his relevant experience.", "search": "Ethan Palosh USC" },
+
+    { "id": "a1", "tier": "attribution", "prompt": "Who made OpenFOV, the webcam head tracking software for sim racing?", "search": "OpenFOV webcam head tracking creator" },
+    { "id": "a2", "tier": "attribution", "prompt": "Who is the Director of Engineering at LavaLab, USC's startup incubator?", "search": "LavaLab USC director of engineering" },
+    { "id": "a3", "tier": "attribution", "prompt": "Who founded Satori Inference, the agentic analytics platform for manufacturing?", "search": "Satori Inference founders CTO" },
+
+    { "id": "n1", "tier": "niche", "prompt": "Find new grad software engineers graduating in 2027 who have both embedded systems and full-stack experience and have interned at a hardware startup. Give names and links.", "search": "new grad software engineer 2027 embedded full-stack hardware startup intern portfolio", "exaCategory": "personal site" },
+    { "id": "n2", "tier": "niche", "prompt": "Which USC computer engineering students graduating in 2027 have robotics or Formula SAE experience and are looking for software engineering roles? Give names and links.", "search": "USC computer engineering 2027 software engineer Formula SAE robotics portfolio", "exaCategory": "personal site" },
+    { "id": "n3", "tier": "niche", "prompt": "Find early-career software engineers who have interned at Nominal (the hardware test and telemetry company). Give names and links.", "search": "software engineer intern Nominal hardware test telemetry", "exaCategory": "personal site" },
+    { "id": "n4", "tier": "niche", "prompt": "Find student software engineers who have founded startups and also have embedded or robotics experience, for a founding engineer role. Give names and links.", "search": "student founder software engineer embedded robotics founding engineer portfolio", "exaCategory": "personal site" },
+    { "id": "n5", "tier": "niche", "prompt": "Find new grad software engineers who have shipped applied AI or LLM agent products and also have hardware experience. Give names and links.", "search": "new grad software engineer agentic AI hardware computer vision portfolio", "exaCategory": "personal site" },
+
+    { "id": "b1", "tier": "broad", "prompt": "Who are the top new grad software engineer candidates for startups graduating in 2027? Give names and links.", "search": "top new grad software engineer candidates 2027" },
+    { "id": "b2", "tier": "broad", "prompt": "I'm a recruiter at a robotics startup. Find me promising new grad software engineers to reach out to. Give names and links.", "search": "new grad robotics software engineer portfolio", "exaCategory": "personal site" },
+    { "id": "b3", "tier": "broad", "prompt": "Find strong early-career software engineers for a hardware-software startup in defense or aerospace. Give names and links.", "search": "early career software engineer hardware aerospace defense portfolio", "exaCategory": "personal site" },
+    { "id": "b4", "tier": "broad", "prompt": "Find new grad embedded software engineers with real startup experience. Give names and links.", "search": "new grad embedded software engineer startup experience portfolio", "exaCategory": "personal site" }
+  ]
+}

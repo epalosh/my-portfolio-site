@@ -1,0 +1,7 @@
+# This repo is public. Kept on this machine only:
+# raw runs (full AI answers about you, fetched pages)
+runs/*/
+# searches pulled from your own ChatGPT conversations
+runs/chatgpt-fanout.txt
+# the action plan
+PLAN.md

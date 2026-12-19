@@ -1,0 +1,47 @@
+{
+  "site": "https://www.ethanpalosh.com",
+  "apex": "https://ethanpalosh.com",
+  "name": "Ethan Palosh",
+  "nameRegex": "ethan\\s+palosh|palosh",
+
+  "own": {
+    "site": ["ethanpalosh.com"],
+    "profiles": ["linkedin.com/in/ethanpalosh", "github.com/epalosh", "x.com/ethanpalosh", "twitter.com/ethanpalosh"],
+    "projects": ["openfov.com", "github.com/epalosh/openfov", "apps.apple.com/us/app/detailer"]
+  },
+
+  "facts": {
+    "_note": "The answer key: what a reader (human or model) should come away knowing. Used to grade the comprehension test and branded answers. Edit when facts change.",
+    "school": { "expect": "University of Southern California", "match": "usc|southern california" },
+    "degree": { "expect": "B.S. and M.S. in Computer Engineering", "match": "computer engineering" },
+    "graduation": { "expect": "May 2027", "match": "2027" },
+    "current": { "expect": "Director of Engineering at LavaLab", "match": "lavalab" },
+    "nominal": { "expect": "Software Engineer Intern at Nominal, Summer 2026", "match": "nominal" },
+    "microsoft": { "expect": "Software Engineer Intern at Microsoft, Summer 2025", "match": "microsoft" },
+    "foreflight": { "expect": "Software Engineer Intern at ForeFlight, Summer 2024", "match": "foreflight" },
+    "nasa": { "expect": "Research Intern at NASA, Summer 2022", "match": "nasa" },
+    "racing": { "expect": "Software engineer and driver on USC Racing (Formula SAE)", "match": "formula|usc racing|fsae" },
+    "openfov": { "expect": "Founder of OpenFOV, open-source webcam head tracking", "match": "openfov" },
+    "satori": { "expect": "CTO of Satori Inference, agentic data platform for manufacturing", "match": "satori" },
+    "oasis": { "expect": "Co-founding engineer of Oasis, edge-AI fall detection hardware", "match": "oasis" },
+    "domains": { "expect": "Full-stack, embedded systems, robotics, applied AI", "match": "embedded|robotic" }
+  },
+
+  "targetRoles": [
+    "New grad software engineer at an early-stage startup",
+    "Full-stack software engineer",
+    "Embedded / firmware software engineer",
+    "Robotics software engineer",
+    "Software engineer at a hardware or deep-tech startup (test, telemetry, controls)",
+    "Applied AI / AI engineer",
+    "Founding or forward-deployed engineer"
+  ],
+
+  "vocabulary": {
+    "_note": "Phrases recruiters and AI sourcing tools search for. The audit reports which are missing from the crawler-visible page. Only add a missing phrase to the site if it is true of you.",
+    "identity": ["software engineer", "new grad", "computer engineering", "USC", "University of Southern California", "2027"],
+    "roles": ["full-stack", "embedded", "firmware", "robotics", "founding engineer", "applied AI", "hardware"],
+    "skills": ["Python", "C++", "TypeScript", "React", "Swift", "AWS", "computer vision", "CAN", "telemetry", "real-time", "Linux", "agents", "LLM"],
+    "context": ["startup", "internship", "open-source", "Formula SAE", "NASA", "Microsoft", "Nominal", "ForeFlight"]
+  }
+}
