@@ -18,12 +18,12 @@ export type Stats = {
 };
 
 const LIVE_WINDOW = 70 * 1000; /* a heartbeat every 30s keeps a visitor live */
-const RECENT = 30 * 60 * 1000; /* "ringed": a visit in the last 30 minutes */
+const RECENT = 24 * 60 * 60 * 1000; /* "ringed": a visit in the last 24 hours */
 
 export async function readStats(): Promise<Stats> {
   const r = await redis();
   const now = Date.now();
-  const [visitors, countries, cities, live, topC, topK, recentRaw, farthestRaw] = await Promise.all([
+  const [visitors, countries, cities, live, topC, topK, recentRaw, farthestRaw, lastSeen] = await Promise.all([
     r.get(key('visitors')),
     r.zCard(key('countries')),
     r.zCard(key('cities')),
@@ -32,10 +32,12 @@ export async function readStats(): Promise<Stats> {
     r.zRangeWithScores(key('countries'), 0, 9, { REV: true }),
     r.lRange(key('recent'), 0, 49),
     r.get(key('farthest')),
+    r.zRangeByScore(key('lastseen'), now - RECENT, '+inf'),
   ]);
   const geo = topC.length ? await r.hmGet(key('citygeo'), topC.map((c) => c.value)) : [];
   const recent = recentRaw.map((s) => JSON.parse(s) as { city: string; cc: string; t: number });
-  const ringed = new Set(recent.filter((a) => now - a.t < RECENT).map((a) => `${a.city}|${a.cc}`));
+  /* each city's latest visit (lastseen), plus the arrivals list, which covered this before lastseen existed */
+  const ringed = new Set([...lastSeen, ...recent.filter((a) => now - a.t < RECENT).map((a) => `${a.city}|${a.cc}`)]);
   const far = farthestRaw ? (JSON.parse(farthestRaw) as { city: string; cc: string; km: number; lat: number; lon: number }) : null;
 
   return {

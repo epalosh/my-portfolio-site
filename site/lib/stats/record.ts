@@ -1,7 +1,7 @@
 /* Recording a visit. Nothing that identifies a person is stored: a visitor is recognised for one day only, by a hash
    of their IP address and browser string mixed with a secret that changes every day; the hash lives 48 hours and the
    IP address itself is never written down. What is kept is counts: visitors, page views, countries, cities, the
-   farthest city, the last few arrivals (city and time) and who has been active in the last minute. */
+   farthest city, the last few arrivals (city and time), each city's latest visit time and who has been active in the last minute. */
 
 import { createHash } from 'node:crypto';
 import { countryName, geoOf, kmFromUSC } from './geo';
@@ -35,7 +35,12 @@ export async function recordHit(headers: Headers): Promise<Hit | null> {
   const now = Date.now();
 
   await r.incr(key('pageviews'));
-  await r.zAdd(key('live'), { score: now, value: code });
+  await r.multi()
+    .zAdd(key('live'), { score: now, value: code })
+    /* each city's latest visit, for the map's rings (visits in the last 24 hours); older than two days is dropped */
+    .zAdd(key('lastseen'), { score: now, value: `${geo.city}|${geo.cc}` })
+    .zRemRangeByScore(key('lastseen'), 0, now - 2 * 24 * 60 * 60 * 1000)
+    .exec();
 
   /* the same visitor, the same day: their number already exists */
   const known = await r.get(seen);

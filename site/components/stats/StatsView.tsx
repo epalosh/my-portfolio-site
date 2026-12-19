@@ -1,7 +1,7 @@
 'use client';
 
 /* /stats: the public numbers, on a dot map. Four totals (visitors, countries, cities, live), the world map with the top
-   cities in ink (ringed: a visit in the last 30 min; hollow: the farthest visitor), a North America close-up on phones,
+   cities in ink (ringed: a visit in the last 24 hours; hollow: the farthest visitor), a North America close-up on phones,
    then the top cities, countries and the latest arrivals. Refreshes every 20s while in view. */
 
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -56,7 +56,7 @@ function DotMap({ viewBox, pins, label, stroke, fontPx, refEl }: { viewBox: stri
 }
 
 function RingKey() {
-  return <span className="key"><span className="keyring" aria-hidden="true"><span /></span>Ringed: a visit in the last 30 min</span>;
+  return <span className="key"><span className="keyring" aria-hidden="true"><span /></span>Visit in the last 24 hours</span>;
 }
 
 export function StatsView() {
@@ -64,6 +64,7 @@ export function StatsView() {
   const [failed, setFailed] = useState(false);
   const [me, setMe] = useState<Me | null>(null);
   const [phone, setPhone] = useState(false);
+  const [faq, setFaq] = useState(false);
   const [worldRef, worldW] = useWidth<HTMLElement>();
   const [naRef, naW] = useWidth<HTMLElement>();
 
@@ -137,7 +138,7 @@ export function StatsView() {
   const topCountries = (stats?.topCountries ?? []).slice(0, phone ? 6 : 10);
   const cmax = topCountries[0]?.visits ?? 1;
   const mapLabel = cities.length
-    ? `Dot map of the world. Ink dots mark the top visitor cities: ${cities.map((c) => c.city).join(', ')}.${far ? ` The farthest visitor came from ${far.city}.` : ''}`
+    ? `Dot map of the world. Ink dots mark the top visitor cities: ${cities.map((c) => c.city).join(', ')}.`
     : 'Dot map of the world.';
 
   return (
@@ -213,10 +214,15 @@ export function StatsView() {
       </div>
 
       <footer className="faq">
-        <details>
-          <summary><h2>How does this work?</h2></summary>
-          <p>These statistics are tracked through my hosting service, Vercel. It’s kinda fun to see who’s visiting, and from where! To get this data, no cookies or IP addresses are involved.</p>
-        </details>
+        <h2>
+          <button type="button" className="q" aria-expanded={faq} aria-controls="faq-a" onClick={() => setFaq((o) => !o)}>
+            How does this work?
+            <svg className="chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.25" aria-hidden="true"><path d="M2 4.25l4 4 4-4" /></svg>
+          </button>
+        </h2>
+        <div id="faq-a" className={`a${faq ? ' open' : ''}`} inert={!faq}>
+          <div><p>These statistics are tracked through my hosting service, Vercel. It’s kinda fun to see who’s visiting, and from where! To get this data, no cookies or IP addresses are involved.</p></div>
+        </div>
       </footer>
     </div>
   );
