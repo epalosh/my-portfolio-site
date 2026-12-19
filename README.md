@@ -1,7 +1,5 @@
 # My Portfolio Site!
 
-## Design Highlights:
-
 ### Hero
 <img width="1512" height="860" alt="image" src="https://github.com/user-attachments/assets/a14a6c6b-9f3c-47aa-97bc-fbce1823ab9e" />
 
