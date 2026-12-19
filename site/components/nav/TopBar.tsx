@@ -50,7 +50,7 @@ export function TopBar({ home = false, current, progressRef }: Props) {
       <a className="mask desk" href={home ? '#top' : '/'} style={{ gridColumn: '1/4' }}><span>Home</span></a>
       {stats ? (
         /* the statistics page: one large title in place of the links; no LinkedIn (Home on the right on phones) */
-        <p className="sttl desk" aria-hidden="true">Statistics</p>
+        <p className="sttl desk" aria-hidden="true">Page Statistics</p>
       ) : (
         <div className="grp sl desk">
           {nav.map((n) => (

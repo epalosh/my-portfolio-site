@@ -40,9 +40,9 @@
 @media (max-width: 760px) {
   .topbar { --paper: #0E0E0E; --ink: #E9E9E9; --rule: rgba(255, 255, 255, .18); color-scheme: dark; }
 }
-/* its title, in place of the links: a little larger than the bar's text, centred on the screen and in the bar's height,
+/* its title, in place of the links: the bar's own text size (as Home), centred on the screen and in the bar's height,
    taken out of the flow so the bar keeps its height */
-.topbar .sttl { position: absolute; left: 50%; top: 50%; translate: -50% -50%; margin: 0; font-size: 1.05rem; line-height: 1; letter-spacing: -.01em; white-space: nowrap; }
+.topbar .sttl { position: absolute; left: 50%; top: 50%; translate: -50% -50%; margin: 0; font-size: inherit; line-height: inherit; white-space: nowrap; }
 /* phones: Home on the right; it steps aside while the menu (which has Home) is open */
 .topbar .hm { transition: opacity .3s var(--p2o); }
 .topbar.open .hm { opacity: 0; pointer-events: none; }
