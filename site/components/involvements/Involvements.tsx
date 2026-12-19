@@ -31,11 +31,11 @@ export function Involvements() {
   const [cur, setCur] = useState(0);
   const n = involvements.length;
 
-  /* one trigger per card: when its foot is above 92% of the window, or its top above 40% of it */
+  /* one trigger per card: when its foot is above 92% of the window, or its top above 62% of it */
   useEffect(() => {
     const el = lat.current;
     if (!el) return;
-    return revealItems([...el.querySelectorAll<HTMLElement>('.col')], { motion: motionOn(), topLine: 0.4 });
+    return revealItems([...el.querySelectorAll<HTMLElement>('.col')], { motion: motionOn(), topLine: 0.62 });
   }, []);
 
   /* phones: which card the rail rests on (read from the scroll position, once per frame) */
