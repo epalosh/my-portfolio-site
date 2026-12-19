@@ -5,9 +5,9 @@
    Focus), then the story under a rule. Desktop: the two cards side by side across the middle 14 columns, sharing row
    tracks so their rules line up. Phones: a horizontal snap rail, the next card peeking, with chevrons by the title and
    bars and a counter beneath.
-   Reveal: card by card (lib/motion/items.ts). A card comes in whole once it is in view: its frame fades in and its
-   rules draw (1.3s, expo out), then its pieces rise out of their masks in reading order, .06s apart, its photo wiping
-   up from its foot in turn. LavaLab first, USC Racing .12s after. */
+   Reveal: card by card (lib/motion/items.ts), in two beats once a card is in view: the card itself (frame and photo
+   together) rises and fades in, then its contents follow: the rules draw and the logo and lines rise out of their
+   masks in reading order. LavaLab first, USC Racing .12s after (involvements.css). */
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { involvements } from '@/content/site';

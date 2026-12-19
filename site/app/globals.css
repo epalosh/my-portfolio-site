@@ -93,10 +93,12 @@ img { display: block; max-width: 100%; }
 #page > #top { scroll-margin-top: 0; }
 /* projects may run past a screen: same top, a longer foot */
 #projects { padding-bottom: 6rem; }
-/* more air after Experience, and more again after About */
+/* more air after Experience. About is not a forced screen: it keeps its own height, with 5.5rem above it, so it sits
+   closer to Involvements and Projects follows 4.5rem after it */
 @media (min-width: 761px) {
   #involvements { margin-top: 3rem; }
-  #projects { margin-top: 9rem; }
+  #about { min-height: 0; padding-top: 5.5rem; }
+  #projects { margin-top: 4.5rem; }
 }
 /* Contact + footer are one closing screen: --endh is the footer's measured height (set by the scroll layer) */
 #contact {

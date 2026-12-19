@@ -44,21 +44,19 @@
 /* phones only: the chevrons and the bars */
 .s-inv .ph-only { display: none; }
 
-/* ---------- reveal: card by card (motion only) ----------
-   Each card (.col) gets .on from its own trigger, with its delay in --d. The frame fades in and the rules draw from the
-   left (1.3s, expo out, at --d); the pieces rise out of their masks (.9s, expo out) at --d + .16s + --j × .06s, a
-   paragraph's lines one step apart (--i); the photo wipes up from its foot on the same clock, over 1.3s. */
-.s-inv .fm { transition: opacity 1.3s var(--eo) var(--d, 0s); }
-.s-inv .hr { transform-origin: left center; transition: transform 1.3s var(--eo) var(--d, 0s); }
+/* ---------- reveal: card by card, in two beats (motion only) ----------
+   Each card (.col) gets .on from its own trigger, with its delay in --d (LavaLab first, USC Racing .12s after).
+   1. The card: its frame and photo rise together as one piece and fade in (1.1s, expo out, at --d).
+   2. Its contents, from --c (.5s later): the rules draw from the left (1.2s, expo out) and the logo and lines rise out
+      of their masks (.9s, expo out) in reading order, .06s apart, a paragraph's lines one step apart (--i). */
+.s-inv .col { --c: calc(var(--d, 0s) + .5s); transition: transform 1.1s var(--eo) var(--d, 0s), opacity .7s var(--p2o) var(--d, 0s); }
+.s-inv .hr { transform-origin: left center; transition: transform 1.2s var(--eo) var(--c); }
 .s-inv .col .ln-i, .s-inv .hd .logo > img {
-  transition: transform .9s var(--eo) calc(var(--d, 0s) + .16s + (var(--j, 0) + var(--i, 0)) * .06s);
+  transition: transform .9s var(--eo) calc(var(--c) + (var(--j, 1) - 1 + var(--i, 0)) * .06s);
 }
-/* an explicit open state: clip-path only animates between two inset() values, never from inset() to none */
-.s-inv .f { clip-path: inset(0); transition: clip-path 1.3s var(--eo) calc(var(--d, 0s) + .16s + var(--j, 0) * .06s); }
-.motion .s-inv .col:not(.on) .fm { opacity: 0; }
+.motion .s-inv .col:not(.on) { transform: translateY(2.5rem); opacity: 0; }
 .motion .s-inv .col:not(.on) .hr { transform: scaleX(0); }
 .motion .s-inv .col:not(.on) :is(.ln-i, .hd .logo > img) { transform: translateY(105%); }
-.motion .s-inv .col:not(.on) .f { clip-path: inset(100% 0 0 0); }
 /* a paragraph stays hidden until it is cut into lines, so it is never seen whole and then cut */
 .motion .s-inv .col:not(.on) :is(.fo, .tx p):not([data-cut]) { visibility: hidden; }
 
