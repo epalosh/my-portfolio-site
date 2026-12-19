@@ -3,7 +3,7 @@
 /* The site's top bar: Home, the sections, Statistics and LinkedIn. On the home page the section links scroll within
    the page and the hairline fills with the scroll (Hero drives it); elsewhere they lead back to the home page.
    On phones Home, the sections and Statistics fold into a menu: the button at the left turns the bar black and drops a black
-   sheet under it, the same links down it, left-aligned a fifth of the way across. A link, a tap outside, Escape or a wider window closes it. */
+   sheet under it, the same links down it, left-aligned on the page's margin. A link, a tap outside, Escape or a wider window closes it. */
 
 import { Fragment, useEffect, useRef, useState, type CSSProperties, type Ref } from 'react';
 import { links, nav } from '@/content/site';

@@ -29,7 +29,7 @@
 /* ---------- the phone menu ----------
    The button: two hairlines on the text's line that cross when the menu is open; its tap area reaches past it.
    Open, the bar turns black (Contact's paper and ink) and a black sheet wipes down under it from the hairline,
-   its links one per row, every row the same height, each word left-aligned a fifth of the way across, between
+   its links one per row, every row the same height, each word left-aligned on the page's margin, between
    faint rules that run the full width, each rising out of its mask a beat after the one above. */
 .topbar { color: var(--ink); transition: background-color .45s var(--eo), color .45s var(--eo); }
 .topbar.open { --paper: #0E0E0E; --ink: #E9E9E9; --rule: rgba(255, 255, 255, .18); }
@@ -54,7 +54,7 @@
 /* the first row has no rule above it: a pixel of room in its place, so every row is the same height */
 .topbar .menu li:first-child { padding-top: 1px; }
 #page .topbar .menu a {
-  display: block; width: auto; padding: 1.1rem 0 1.1rem 20%; margin: 0; text-align: left; background: none; color: inherit;
+  display: block; width: auto; padding: 1.1rem 1.25rem; margin: 0; text-align: left; background: none; color: inherit;
   font-size: 2rem; line-height: 1.1; letter-spacing: -.015em; transition: opacity .3s var(--p2o);
 }
 #page .topbar .menu a:active { opacity: .5; }
