@@ -16,6 +16,7 @@ import { Line } from '@/components/text/Line';
 import { SplitText } from '@/components/text/SplitText';
 import { motionOn } from '@/lib/motion/env';
 import { revealItems } from '@/lib/motion/items';
+import { isPhone } from '@/lib/motion/phone';
 import './involvements.css';
 
 const host = (h: string) => h.replace(/^https?:\/\/(www\.)?/, '').split('/')[0];
@@ -31,11 +32,11 @@ export function Involvements() {
   const [cur, setCur] = useState(0);
   const n = involvements.length;
 
-  /* one trigger per card: when its foot is above 92% of the window, or its top above 62% of it */
+  /* one trigger per card: when its foot is above 92% of the window, or its top above 62% of it (86% on phones) */
   useEffect(() => {
     const el = lat.current;
     if (!el) return;
-    return revealItems([...el.querySelectorAll<HTMLElement>('.col')], { motion: motionOn(), topLine: 0.62 });
+    return revealItems([...el.querySelectorAll<HTMLElement>('.col')], { motion: motionOn(), topLine: isPhone() ? 0.86 : 0.62 });
   }, []);
 
   /* phones: which card the rail rests on (read from the scroll position, once per frame) */

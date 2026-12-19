@@ -40,7 +40,7 @@ export function TopBar({ home = false, current, progressRef }: Props) {
   ];
 
   return (
-    <nav className={`g fixbar topbar${open ? ' open' : ''}`} aria-label="Main" ref={bar}>
+    <nav className={`g fixbar topbar${open ? ' open' : ''}${stats ? ' inv' : ''}`} aria-label="Main" ref={bar}>
       <button
         type="button" className="burger on-phone" aria-expanded={open} aria-controls="menu"
         aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen((o) => !o)}

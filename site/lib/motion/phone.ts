@@ -91,14 +91,14 @@ export function lines(set: Set, p: HTMLElement | null, delay = 0, stagger = .045
   return cutLines(p).map((l, i) => anim(set, l, [{ transform: 'translateY(105%)' }, { transform: 'none' }], { duration: dur, delay: (delay + i * stagger) * 1000, easing: EO }));
 }
 
-/* triggers: fn(k) runs once an element's top passes 92% of the window (or it is above it, or the page is at its end);
+/* triggers: fn(k) runs once an element's top passes 92% of the window (or `at` of it) (or it is above it, or the page is at its end);
    elements firing in the same check get k = 0, 1, 2… in the order they were added. Returns a stop function. */
-export function triggers() {
+export function triggers(at = .92) {
   let pending: { el: Element; fn: (k: number) => void }[] = [];
   let q = 0;
   const check = () => {
     q = 0;
-    const line = innerHeight * .92, end = scrollY >= document.documentElement.scrollHeight - innerHeight - 2;
+    const line = innerHeight * at, end = scrollY >= document.documentElement.scrollHeight - innerHeight - 2;
     let k = 0;
     pending = pending.filter(({ el, fn }) => {
       if (!end && el.getBoundingClientRect().top > line) return true;

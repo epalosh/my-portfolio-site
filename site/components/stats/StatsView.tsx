@@ -207,7 +207,7 @@ export function StatsView() {
             <div className="far">
               <p className="k">Farthest visitor</p>
               <p className="city">{far.city}, {far.country}</p>
-              <p className="d">{fmt(far.km)} km from USC.</p>
+              <p className="d">{fmt(Math.round(far.km * 0.621371))} miles from USC.</p>
             </div>
           )}
         </section>

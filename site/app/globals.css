@@ -180,6 +180,8 @@ img { display: block; max-width: 100%; }
   .sec { display: block; min-height: 0; padding-top: 4rem; padding-bottom: 1.5rem; }
   #projects { padding-bottom: 3rem; }
   #contact { display: block; min-height: 0; padding-block: 8rem 7rem; }
+  /* section titles stay put on phones; only their hairline draws */
+  .motion .shead [data-r=line] > .ln-i { transform: none !important; transition: none !important; }
   .shead h2 { font-size: 2rem; }
   .shead h2::after { width: 3rem; }
 }

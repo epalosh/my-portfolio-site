@@ -14,7 +14,17 @@ export function SiteMotion() {
     html.classList.add('ready');
     const stopReveal = initReveal(html.classList.contains('motion'));
     const stopScroll = initScroll();
-    return () => { stopReveal(); stopScroll(); };
+    /* the page ends on the black footer: past the middle of the page the canvas turns black, so pulling past the foot
+       (the overscroll bounce) shows black, while pulling down at the top still shows paper */
+    let q = 0;
+    const foot = document.getElementById('footer');
+    const tone = () => {
+      q = 0;
+      html.style.backgroundColor = scrollY > (html.scrollHeight - innerHeight) / 2 ? '#0E0E0E' : '';
+    };
+    const h = () => { if (!q) q = requestAnimationFrame(tone); };
+    if (foot) { addEventListener('scroll', h, { passive: true }); tone(); }
+    return () => { stopReveal(); stopScroll(); removeEventListener('scroll', h); cancelAnimationFrame(q); html.style.backgroundColor = ''; };
   }, []);
   return null;
 }

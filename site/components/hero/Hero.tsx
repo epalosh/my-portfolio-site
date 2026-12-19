@@ -14,7 +14,7 @@ import { Pic } from '@/components/media/Pic';
 import { TopBar } from '@/components/nav/TopBar';
 import { SplitText } from '@/components/text/SplitText';
 import { fontReady, motionOn } from '@/lib/motion/env';
-import { EIO, EO, anim, draw, isPhone, motionSet, rise, wipe } from '@/lib/motion/phone';
+import { EIO, EO, anim, draw, isPhone, motionSet, rise } from '@/lib/motion/phone';
 import './hero.css';
 
 const ext = { target: '_blank', rel: 'noopener' } as const;
@@ -89,10 +89,26 @@ export function Hero() {
     });
     ph.querySelectorAll<HTMLElement>('.pfx dt:not(.vh), .pfx dd').forEach((x) => rise(set, x, 0, 900, x.querySelector('a') ? .3 : 0));
     ph.querySelectorAll<HTMLElement>('.pfx .hr').forEach((h) => draw(set, h, 0, 1000, EIO));
-    wipe(set, ph.querySelector('.fr'), .35, 'top', 1200, EIO);
+    /* the portrait paints down from its top edge: a paper cover over it shrinks toward its foot (a transform, so it
+       runs on the compositor and stays smooth), from .35s, once the picture is decoded */
+    const pph = ph.querySelector<HTMLElement>('.pph');
+    const cover = document.createElement('i');
+    cover.className = 'pcv';
+    cover.setAttribute('aria-hidden', 'true');
+    pph?.appendChild(cover);
+    const photo = anim(set, cover, [{ transform: 'scaleY(1)' }, { transform: 'scaleY(0)' }], { duration: 1050, delay: 350, easing: EIO });
+    const text = set.anims.filter((a) => a !== photo);
     el.classList.add('go');
-    const raf = requestAnimationFrame(() => set.play());
-    return () => { cancelAnimationFrame(raf); set.cancel(); };
+    const t0 = performance.now();
+    const raf = requestAnimationFrame(() => set.play(text));
+    let alive = true;
+    const im = pph?.querySelector('img');
+    (im?.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => {
+      if (!alive || !photo) return;
+      photo.effect?.updateTiming({ delay: Math.max(0, 350 - (performance.now() - t0)) });
+      photo.play();
+    });
+    return () => { alive = false; cancelAnimationFrame(raf); set.cancel(); cover.remove(); };
   }, []);
 
   /* the bar's hairline fills left to right as the page goes down */

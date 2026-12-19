@@ -15,7 +15,7 @@ import { Logo } from '@/components/media/Pic';
 import { SectionTitle } from '@/components/text/Line';
 import { motionOn } from '@/lib/motion/env';
 import { revealItems } from '@/lib/motion/items';
-import { EO, isPhone, motionSet, rise, riseFade, triggers, wipe } from '@/lib/motion/phone';
+import { isPhone, motionSet, rise, riseFade, triggers, wipe } from '@/lib/motion/phone';
 import './experience.css';
 
 const H0 = 12.5, STEP = 2.25;
@@ -72,24 +72,22 @@ export function Experience() {
     return revealItems([...w.querySelectorAll<HTMLElement>('.u, .gr')], { motion });
   }, []);
 
-  /* phones: each step grows up from its foot (1.3s, expo out), then its logo, company, role and dates rise .16s +
-     j × .06s after; steps arriving together go top to bottom, .12s apart */
+  /* phones: once the first step's top passes 80% of the window, every step goes, top to bottom, .12s apart: it grows up
+     from its foot (.7s, linear, so its top rule lands without a slow tail), then its logo, company, role and dates
+     rise .16s + j × .06s after (.9s, expo out) */
   const esc = useRef<HTMLOListElement>(null);
   useEffect(() => {
     const ol = esc.current;
     if (!ol || !isPhone() || !motionOn()) return;
     const set = motionSet();
-    const t = triggers();
-    ol.querySelectorAll<HTMLElement>(':scope > li').forEach((li) => {
+    const t = triggers(.8);
+    ol.querySelectorAll<HTMLElement>(':scope > li').forEach((li, k) => {
+      const d = .05 + k * .12;
       const parts = ['.lg', '.co', '.rl', '.wn'].map((q) => li.querySelector<HTMLElement>(q));
-      const mine = [wipe(set, li, 0, 'bottom', 1300, EO), ...parts.map((p, j) => (j === 0 ? riseFade(set, p, .16, '.6rem', 900) : rise(set, p, .16 + j * .06)))]
-        .filter((a): a is Animation => !!a);
-      t.when(li, (k) => {
-        const d = (.05 + k * .12) * 1000;
-        mine.forEach((a) => a.effect?.updateTiming({ delay: Number(a.effect.getTiming().delay ?? 0) + d }));
-        set.play(mine);
-      });
+      wipe(set, li, d, 'bottom', 700, 'linear');
+      parts.forEach((p, j) => (j === 0 ? riseFade(set, p, d + .16, '.6rem', 900) : rise(set, p, d + .16 + j * .06)));
     });
+    t.when(ol.querySelector(':scope > li'), () => set.play());
     return () => { t.stop(); set.cancel(); };
   }, []);
   const newest = [...experience].reverse();

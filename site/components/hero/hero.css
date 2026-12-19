@@ -55,7 +55,8 @@
 /* ---------- phones: their own layout (.phx), centred in the first screen ----------
    The name over four of six columns, the portrait plate in the last two (the desktop crop); a rule; Currently filling
    the width (Inter Tight 500 at -.02em: the line is 14.40em long), capped for tablets; a rule; then, 5rem lower, the
-   profile links on the left. The rule under Currently stays where it is. Grid: 6 columns of 14cqw, 3.2cqw gutters;
+   profile links on the left. The rule under Currently stays where it is. The block is 7rem shorter than the screen,
+   so Experience's title shows at the foot of the first screen. Grid: 6 columns of 14cqw, 3.2cqw gutters;
    the name is sized so its two lines run from the plate's top to its foot (cap height .728em, lines .142em apart). */
 .s-hero .phx { display: none; }
 @media (max-width: 760px) {
@@ -63,7 +64,7 @@
   .s-hero .hold { min-height: 0; }
   .s-hero .st { display: none; }
   .s-hero .phx {
-    display: flex; flex-direction: column; min-height: calc(100svh - var(--bar)); padding: 1.25rem 1.25rem 2.75rem;
+    display: flex; flex-direction: column; min-height: calc(100svh - var(--bar) - 7rem); padding: 1.25rem 1.25rem 2.75rem;
     container-type: inline-size;
   }
   .s-hero .phx::before, .s-hero .phx::after { content: ''; flex: 1 1 0; }
@@ -74,7 +75,8 @@
   .s-hero .pnm .l { display: block; margin-left: -.059em; text-box: trim-both cap alphabetic; clip-path: inset(-.45em -.3em -.12em -.3em); }
   .s-hero .pnm .l + .l { margin-top: .142em; }
   .s-hero .pnm .li { display: inline-block; }
-  .s-hero .pph { grid-column: 5 / 7; margin: 0; }
+  .s-hero .pph { position: relative; grid-column: 5 / 7; margin: 0; }
+  .s-hero .pcv { position: absolute; inset: -1px; background: var(--paper); transform-origin: 50% 100%; will-change: transform; }
   .s-hero .pph .fr { display: block; overflow: hidden; }
   .s-hero .pfx { margin: 1.5rem 0 0; font-size: .875rem; line-height: 1.25; }
   .s-hero .pfx .r { position: relative; display: grid; align-content: start; row-gap: .25rem; padding: .6rem 0 1.15rem; }

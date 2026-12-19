@@ -33,6 +33,9 @@
    faint rules that run the full width, each rising out of its mask a beat after the one above. */
 .topbar { color: var(--ink); transition: background-color .45s var(--eo), color .45s var(--eo); }
 .topbar.open { --paper: #0E0E0E; --ink: #E9E9E9; --rule: rgba(255, 255, 255, .18); }
+/* the statistics page: the bar inverted (black, light text) with no hairline under it, so the page reads apart */
+.topbar.inv { --paper: #0E0E0E; --ink: #E9E9E9; --rule: rgba(255, 255, 255, .18); color-scheme: dark; }
+.topbar.inv .pl { display: none; }
 .topbar .burger { justify-self: start; padding: 14px 16px; margin: -14px -16px; line-height: 0; }
 .topbar .burger > .mask > span { display: block; position: relative; width: 18px; height: 1.25em; font-size: .825rem; }
 .topbar .burger i {
