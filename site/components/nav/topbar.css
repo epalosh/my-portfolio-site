@@ -25,3 +25,38 @@
   nav.topbar.g > * { grid-column: auto !important; }
   nav.topbar.g { grid-template-columns: 1fr auto; }
 }
+
+/* ---------- the phone menu ----------
+   The button: two hairlines on the text's line that cross when the menu is open; its tap area reaches past it.
+   Open, the bar turns black (Contact's paper and ink) and a black sheet wipes down under it from the hairline,
+   its links centred, one per row between faint rules, each rising out of its mask a beat after the one above. */
+.topbar { color: var(--ink); transition: background-color .45s var(--eo), color .45s var(--eo); }
+.topbar.open { --paper: #0E0E0E; --ink: #E9E9E9; --rule: rgba(255, 255, 255, .18); }
+.topbar .burger { justify-self: start; padding: 14px 16px; margin: -14px -16px; line-height: 0; }
+.topbar .burger > .mask > span { display: block; position: relative; width: 18px; height: 1.25em; font-size: .825rem; }
+.topbar .burger i {
+  position: absolute; left: 0; right: 0; height: 1px; background: currentColor;
+  top: calc(50% - 3.5px); transition: top .5s var(--eo), transform .5s var(--eo);
+}
+.topbar .burger i + i { top: calc(50% + 2.5px); }
+.topbar.open .burger i { top: calc(50% - .5px); transform: rotate(45deg); }
+.topbar.open .burger i + i { transform: rotate(-45deg); }
+
+.topbar .menu {
+  position: absolute; left: 0; right: 0; top: 100%; padding: .5rem 1.25rem 2rem;
+  background: #0E0E0E; color: #E9E9E9;
+  clip-path: inset(0 0 100% 0); visibility: hidden;
+  transition: clip-path .45s var(--eo), visibility 0s linear .45s;
+}
+.topbar.open .menu { clip-path: inset(0); visibility: visible; transition: clip-path .9s var(--eo), visibility 0s; }
+.topbar .menu li + li { border-top: 1px solid rgba(255, 255, 255, .18); }
+#page .topbar .menu a {
+  display: block; width: auto; padding: 1.1rem 0; margin: 0; text-align: center; background: none; color: inherit;
+  font-size: 2rem; line-height: 1.1; letter-spacing: -.015em; transition: opacity .3s var(--p2o);
+}
+#page .topbar .menu a:active { opacity: .5; }
+.topbar .menu a > span { display: block; overflow: hidden; }
+.topbar .menu a > span > span {
+  display: inline-block; transform: translateY(105%); transition: transform .3s var(--eo);
+}
+.topbar.open .menu a > span > span { transform: none; transition: transform .9s var(--eo) calc(.12s + var(--k) * .05s); }

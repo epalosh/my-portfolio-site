@@ -1,8 +1,12 @@
-/* The site's top bar: the name, the sections, Stats and LinkedIn. On the home page the section links scroll within
-   the page and the hairline fills with the scroll (Hero drives it); elsewhere they lead back to the home page. */
+'use client';
 
-import { Fragment, type Ref } from 'react';
-import { links, nav, person } from '@/content/site';
+/* The site's top bar: Home, the sections, Statistics and LinkedIn. On the home page the section links scroll within
+   the page and the hairline fills with the scroll (Hero drives it); elsewhere they lead back to the home page.
+   On phones Home and the sections fold into a menu: the button at the left turns the bar black and drops a black
+   sheet under it, the same links centred down it. A link, a tap outside, Escape or a wider window closes it. */
+
+import { Fragment, useEffect, useRef, useState, type CSSProperties, type Ref } from 'react';
+import { links, nav } from '@/content/site';
 import './topbar.css';
 
 type Props = { home?: boolean; current?: 'stats'; progressRef?: Ref<HTMLElement> };
@@ -10,9 +14,36 @@ type Props = { home?: boolean; current?: 'stats'; progressRef?: Ref<HTMLElement>
 export function TopBar({ home = false, current, progressRef }: Props) {
   const at = (href: string) => (home ? href : '/' + href);
   const stats = current === 'stats';
+  const [open, setOpen] = useState(false);
+  const bar = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: PointerEvent) => { if (!bar.current?.contains(e.target as Node)) setOpen(false); };
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    const wide = matchMedia('(min-width: 761px)');
+    const grow = () => { if (wide.matches) setOpen(false); };
+    document.addEventListener('pointerdown', away);
+    document.addEventListener('keydown', key);
+    wide.addEventListener('change', grow);
+    return () => {
+      document.removeEventListener('pointerdown', away);
+      document.removeEventListener('keydown', key);
+      wide.removeEventListener('change', grow);
+    };
+  }, [open]);
+
+  const menu = [{ href: home ? '#top' : '/', label: 'Home' }, ...nav.map((n) => ({ href: at(n.href), label: n.label }))];
+
   return (
-    <nav className="g fixbar topbar" aria-label="Main">
-      <a className="mask" href={home ? '#top' : '/'} style={{ gridColumn: '1/4' }}><span>{person.name}</span></a>
+    <nav className={`g fixbar topbar${open ? ' open' : ''}`} aria-label="Main" ref={bar}>
+      <button
+        type="button" className="burger on-phone" aria-expanded={open} aria-controls="menu"
+        aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen((o) => !o)}
+      >
+        <span className="mask"><span><i /><i /></span></span>
+      </button>
+      <a className="mask desk" href={home ? '#top' : '/'} style={{ gridColumn: '1/4' }}><span>Home</span></a>
       <div className="grp sl desk">
         {nav.map((n) => (
           <Fragment key={n.href}>
@@ -20,13 +51,22 @@ export function TopBar({ home = false, current, progressRef }: Props) {
             <i aria-hidden="true">/</i>
           </Fragment>
         ))}
-        <a className={`mask${stats ? ' cur' : ''}`} href="/stats" aria-current={stats ? 'page' : undefined}><span>Stats</span></a>
+        <a className={`mask${stats ? ' cur' : ''}`} href="/stats" aria-current={stats ? 'page' : undefined}><span>Statistics</span></a>
       </div>
       <div className="grp rt">
-        <a className={`mask on-phone${stats ? ' cur' : ''}`} href="/stats" aria-current={stats ? 'page' : undefined}><span>Stats</span></a>
+        <a className={`mask on-phone${stats ? ' cur' : ''}`} href="/stats" aria-current={stats ? 'page' : undefined}><span>Statistics</span></a>
         <a className="mask r" href={links.linkedin} target="_blank" rel="noopener"><span>LinkedIn</span></a>
       </div>
       <i className={progressRef ? 'pl' : 'pl full'} aria-hidden="true" ref={progressRef} />
+      <div id="menu" className="menu on-phone" inert={!open}>
+        <ul>
+          {menu.map((m, k) => (
+            <li key={m.href} style={{ '--k': k } as CSSProperties}>
+              <a href={m.href} onClick={() => setOpen(false)}><span><span>{m.label}</span></span></a>
+            </li>
+          ))}
+        </ul>
+      </div>
     </nav>
   );
 }

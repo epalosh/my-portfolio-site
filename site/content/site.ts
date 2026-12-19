@@ -63,10 +63,9 @@ export const links = {
   email: 'ethanpalosh@gmail.com',
 };
 
-/* the top bar's section links (ids match the sections in app/page.tsx) */
+/* the top bar's section links (ids match the sections in app/page.tsx); Involvements keeps its section but no link */
 export const nav = [
   { href: '#experience', label: 'Experience' },
-  { href: '#involvements', label: 'Involvements' },
   { href: '#about', label: 'About' },
   { href: '#projects', label: 'Projects' },
   { href: '#contact', label: 'Contact' },
