@@ -26,7 +26,7 @@
 .s-stats .key { display: flex; align-items: center; gap: .5rem; font-size: .8125rem; color: #666; }
 .s-stats .keyring { position: relative; width: 16px; height: 16px; flex: none; box-sizing: border-box; border-radius: 50%; border: 1px solid var(--ink); }
 .s-stats .keyring > span { position: absolute; left: 4px; top: 4px; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }
-.s-stats .na { display: none; }
+.s-stats .na, .s-stats .ww { display: none; }
 
 /* the lists: Top cities (cols 1–5), Countries (7–10), Just arrived (12–16) */
 .s-stats .lists { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 2.75rem .75rem; margin-top: 5rem; }
@@ -98,7 +98,10 @@
   .s-stats .map { margin-top: 40px; }
   .s-stats .lab { padding: 0 2px; }
   .s-stats .na { display: block; margin-top: 44px; }
-  .s-stats .na h2 { margin: 0 0 12px; font-size: 22px; font-weight: 500; letter-spacing: -.02em; }
+  .s-stats .na h2, .s-stats .ww { margin: 0 0 12px; font-size: 22px; font-weight: 500; letter-spacing: -.02em; }
+  /* phones: the world map gets a title like North America's, the map tucked under it */
+  .s-stats .ww { display: block; margin-top: 44px; }
+  .s-stats .ww + .map { margin-top: 0; }
   .s-stats .na .map { margin-top: 0; }
   .s-stats .keyrow.small { margin-top: 10px; }
   .s-stats .keyrow.small .key { font-size: 12px; gap: 6px; }
