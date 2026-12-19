@@ -148,6 +148,12 @@ img { display: block; max-width: 100%; }
 .pl-i { display: block; white-space: nowrap; }
 .pl-j { text-align: justify; text-align-last: justify; }
 
+/* phone motion masks (lib/motion/phone.ts): an element whose text rises out of it, and a paragraph cut into lines */
+.pm { display: block; overflow: hidden; padding-bottom: .12em; margin-bottom: -.12em; }
+.pm > .pmi { display: block; }
+.pl { display: block; overflow: hidden; padding-bottom: .12em; margin-bottom: -.12em; }
+.pl > span { display: block; white-space: nowrap; }
+
 /* ---------- reveals (lib/motion/reveal.ts) ----------
    Only with motion allowed: html.motion is set before first paint by the inline script in app/layout.tsx.
    The reveal layer adds .in (and a --d delay) as each element scrolls into view. */
@@ -173,7 +179,7 @@ img { display: block; max-width: 100%; }
   /* one column: no forced screens, just steady room between sections */
   .sec { display: block; min-height: 0; padding-top: 4rem; padding-bottom: 1.5rem; }
   #projects { padding-bottom: 3rem; }
-  #contact { display: block; min-height: 0; padding-block: 5rem; }
+  #contact { display: block; min-height: 0; padding-block: 8rem 7rem; }
   .shead h2 { font-size: 2rem; }
   .shead h2::after { width: 3rem; }
 }

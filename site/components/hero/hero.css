@@ -6,7 +6,7 @@
   padding: 1.25rem 0; overflow: clip;
 }
 /* held, hidden, until the entrance starts (only when motion is allowed) */
-.motion .s-hero:not(.go) > :is(.hold, .st) { visibility: hidden; }
+.motion .s-hero:not(.go) > :is(.hold, .st, .phx) { visibility: hidden; }
 .s-hero .mask > span { display: inline-block; }
 
 /* the top bar (components/nav) sits in .hold, which keeps the hero's first row */
@@ -50,4 +50,38 @@
   .s-hero .st > .bl { justify-self: stretch !important; }
   .s-hero .nm { font-size: 4.4rem; }
   .s-hero .row dd { white-space: normal; }
+}
+
+/* ---------- phones: their own layout (.phx), centred in the first screen ----------
+   The name over four of six columns, the portrait plate in the last two (the desktop crop); a rule; Currently filling
+   the width (Inter Tight 500 at -.02em: the line is 14.40em long), capped for tablets; a rule; then, 5rem lower, the
+   profile links on the left. The rule under Currently stays where it is. Grid: 6 columns of 14cqw, 3.2cqw gutters;
+   the name is sized so its two lines run from the plate's top to its foot (cap height .728em, lines .142em apart). */
+.s-hero .phx { display: none; }
+@media (max-width: 760px) {
+  .s-hero { display: block; min-height: 0; padding: var(--bar) 0 0; }
+  .s-hero .hold { min-height: 0; }
+  .s-hero .st { display: none; }
+  .s-hero .phx {
+    display: flex; flex-direction: column; min-height: calc(100svh - var(--bar)); padding: 1.25rem 1.25rem 2.75rem;
+    container-type: inline-size;
+  }
+  .s-hero .phx::before, .s-hero .phx::after { content: ''; flex: 1 1 0; }
+  .s-hero .ptop { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: 3.2cqw; align-items: start; }
+  .s-hero .pnm {
+    grid-column: 1 / 5; font-size: 24.4cqw; font-weight: 500; letter-spacing: -.045em; line-height: 1; white-space: nowrap; margin: 0;
+  }
+  .s-hero .pnm .l { display: block; margin-left: -.059em; text-box: trim-both cap alphabetic; clip-path: inset(-.45em -.3em -.12em -.3em); }
+  .s-hero .pnm .l + .l { margin-top: .142em; }
+  .s-hero .pnm .li { display: inline-block; }
+  .s-hero .pph { grid-column: 5 / 7; margin: 0; }
+  .s-hero .pph .fr { display: block; overflow: hidden; }
+  .s-hero .pfx { margin: 1.5rem 0 0; font-size: .875rem; line-height: 1.25; }
+  .s-hero .pfx .r { position: relative; display: grid; align-content: start; row-gap: .25rem; padding: .6rem 0 1.15rem; }
+  .s-hero .pfx .hr { position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--rule); }
+  .s-hero .pfx dt { opacity: .45; }
+  .s-hero .pfx dd { margin: 0; }
+  .s-hero .pfx .w dd { font-size: min(6.85cqw, 2rem); line-height: 1.1; letter-spacing: -.02em; white-space: nowrap; }
+  .s-hero .pfx .pr { display: flex; align-items: baseline; justify-content: flex-start; padding: calc(.7rem + 5rem) 0 0; }
+  .s-hero .pfx .ln { display: inline-flex; flex-wrap: wrap; column-gap: 1.1rem; row-gap: .3rem; }
 }

@@ -2,7 +2,10 @@
 
 /* Experience: five uprights, oldest to newest left to right, each a little taller than the last (12.5rem, rising
    2.25rem a step; 1.25× on desktop), standing on one ground line that runs off the page's right edge. On desktop the set
-   starts 10rem in and steps 15rem at a time (experience.css). The logo, the
+   starts 10rem in and steps 15rem at a time (experience.css).
+   Phones show their own layout (.esc, "Escalator"): newest first, each row a link that starts one step further in,
+   ruled like a staircase; the logo at the step's corner, the dates on the right. Reveal, like the uprights: each step
+   grows up from its foot, then its logo, company, role and dates rise in turn (lib/motion/phone.ts). The logo, the
    company (the only link: no line at rest, the site's fill on hover), the role and the dates hang beside each upright.
    Hovering an upright's box lifts it. Phones: one column, newest first, no ground. */
 
@@ -12,6 +15,7 @@ import { Logo } from '@/components/media/Pic';
 import { SectionTitle } from '@/components/text/Line';
 import { motionOn } from '@/lib/motion/env';
 import { revealItems } from '@/lib/motion/items';
+import { EO, isPhone, motionSet, rise, riseFade, triggers, wipe } from '@/lib/motion/phone';
 import './experience.css';
 
 const H0 = 12.5, STEP = 2.25;
@@ -68,6 +72,28 @@ export function Experience() {
     return revealItems([...w.querySelectorAll<HTMLElement>('.u, .gr')], { motion });
   }, []);
 
+  /* phones: each step grows up from its foot (1.3s, expo out), then its logo, company, role and dates rise .16s +
+     j × .06s after; steps arriving together go top to bottom, .12s apart */
+  const esc = useRef<HTMLOListElement>(null);
+  useEffect(() => {
+    const ol = esc.current;
+    if (!ol || !isPhone() || !motionOn()) return;
+    const set = motionSet();
+    const t = triggers();
+    ol.querySelectorAll<HTMLElement>(':scope > li').forEach((li) => {
+      const parts = ['.lg', '.co', '.rl', '.wn'].map((q) => li.querySelector<HTMLElement>(q));
+      const mine = [wipe(set, li, 0, 'bottom', 1300, EO), ...parts.map((p, j) => (j === 0 ? riseFade(set, p, .16, '.6rem', 900) : rise(set, p, .16 + j * .06)))]
+        .filter((a): a is Animation => !!a);
+      t.when(li, (k) => {
+        const d = (.05 + k * .12) * 1000;
+        mine.forEach((a) => a.effect?.updateTiming({ delay: Number(a.effect.getTiming().delay ?? 0) + d }));
+        set.play(mine);
+      });
+    });
+    return () => { t.stop(); set.cancel(); };
+  }, []);
+  const newest = [...experience].reverse();
+
   return (
     <section id="experience" className="sec s-exp">
       <SectionTitle>Experience</SectionTitle>
@@ -89,6 +115,18 @@ export function Experience() {
         </ol>
         <span className="gx" aria-hidden="true"><span className="gr" data-foot="top" /></span>
       </div>
+      <ol className="esc" aria-label="Experience" ref={esc}>
+        {newest.map((r, i) => (
+          <li key={r.co} style={{ '--s': newest.length - 1 - i } as CSSProperties}>
+            <a className="row" href={r.href} target="_blank" rel="noopener">
+              <Logo src={r.logo} className="lg" />
+              <span className="co">{r.co}</span>
+              <span className="wn dim tab">{r.when}</span>
+              <span className="rl">{r.role}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }

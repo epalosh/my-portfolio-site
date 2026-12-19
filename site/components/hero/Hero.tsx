@@ -2,7 +2,10 @@
 
 /* The hero: the fixed top bar, the paragraph, the portrait, the name and the facts.
    Entrance (once the paragraph's typeface has arrived): the name's letters and the bar rise, the facts' rules draw and
-   their cells rise, the paragraph's lines rise, then the portrait wipes down from its top edge (no zoom). */
+   their cells rise, the paragraph's lines rise, then the portrait wipes down from its top edge (no zoom).
+   Phones (≤760px) show their own layout (.phx): the name and the portrait plate, a rule, Currently filling the width, a
+   rule, then the profile links further down; centred in the first screen. Its entrance: all the text rises at once as
+   the rules draw, and the portrait paints down from its top edge from .35s. */
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import gsap from 'gsap';
@@ -11,6 +14,7 @@ import { Pic } from '@/components/media/Pic';
 import { TopBar } from '@/components/nav/TopBar';
 import { SplitText } from '@/components/text/SplitText';
 import { fontReady, motionOn } from '@/lib/motion/env';
+import { EIO, EO, anim, draw, isPhone, motionSet, rise, wipe } from '@/lib/motion/phone';
 import './hero.css';
 
 const ext = { target: '_blank', rel: 'noopener' } as const;
@@ -68,6 +72,29 @@ export function Hero() {
     el.classList.add('go');
   };
 
+  /* phones: their own layout and entrance; the desktop entrance is marked as played so it never runs */
+  useEffect(() => {
+    const el = root.current;
+    const ph = el?.querySelector<HTMLElement>('.phx');
+    if (!el || !ph || !isPhone()) return;
+    played.current = true;
+    if (!motionOn()) { el.classList.add('go'); return; }
+    const set = motionSet();
+    ph.querySelectorAll<HTMLElement>('.pnm .l').forEach((l) => {
+      const mi = document.createElement('span');
+      mi.className = 'li';
+      while (l.firstChild) mi.appendChild(l.firstChild);
+      l.appendChild(mi);
+      anim(set, mi, [{ transform: 'translateY(1.35em)' }, { transform: 'none' }], { duration: 1000, easing: EO });
+    });
+    ph.querySelectorAll<HTMLElement>('.pfx dt:not(.vh), .pfx dd').forEach((x) => rise(set, x, 0, 900, x.querySelector('a') ? .3 : 0));
+    ph.querySelectorAll<HTMLElement>('.pfx .hr').forEach((h) => draw(set, h, 0, 1000, EIO));
+    wipe(set, ph.querySelector('.fr'), .35, 'top', 1200, EIO);
+    el.classList.add('go');
+    const raf = requestAnimationFrame(() => set.play());
+    return () => { cancelAnimationFrame(raf); set.cancel(); };
+  }, []);
+
   /* the bar's hairline fills left to right as the page goes down */
   useEffect(() => {
     let q = 0;
@@ -89,8 +116,8 @@ export function Hero() {
       <div className="hold">
         <TopBar home progressRef={progress} />
       </div>
+      <h1 className="vh">{person.name}, {person.role}</h1>
       <div className="st">
-        <h1 className="vh">{person.name}, {person.role}</h1>
         <SplitText as="p" className="bl xl just" variant="pl" text={person.blurb} cut={cut} onLines={entrance} />
         <figure className="ph">
           <span className="fr"><Pic media={img.portrait} r={0.8} eager sizes="(max-width: 760px) 260px, 20vw" /></span>
@@ -107,6 +134,16 @@ export function Hero() {
               <dd>{m(v)}</dd>
             </div>
           ))}
+        </dl>
+      </div>
+      <div className="phx">
+        <div className="ptop">
+          <p className="pnm" aria-hidden="true"><span className="l">{person.first}</span><span className="l">{person.last}</span></p>
+          <figure className="pph"><span className="fr"><Pic media={img.portrait} r={0.8} eager sizes="40vw" /></span></figure>
+        </div>
+        <dl className="pfx">
+          <div className="r w"><i className="hr" aria-hidden="true" /><dt>Currently</dt><dd>{person.now.role} at <a href={person.now.href} {...ext}>{person.now.co}</a></dd></div>
+          <div className="r pr"><i className="hr" aria-hidden="true" /><dt className="vh">Profiles</dt><dd><span className="ln"><a href={links.linkedin} {...ext}>LinkedIn</a><a href={links.x} {...ext}>X</a><a href={links.github} {...ext}>GitHub</a></span></dd></div>
         </dl>
       </div>
     </section>
