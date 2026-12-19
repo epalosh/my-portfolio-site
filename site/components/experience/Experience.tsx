@@ -1,8 +1,8 @@
 'use client';
 
 /* Experience: five uprights, oldest to newest left to right, each a little taller than the last (12.5rem, rising
-   2.25rem a step), standing on one ground line that runs off the page's right edge. Spacing is anchored on the right:
-   the last upright sits 72.5469rem from the left margin and the set steps leftward 12.5rem at a time. The logo, the
+   2.25rem a step; 1.5× on desktop), standing on one ground line that runs off the page's right edge. On desktop the set
+   starts on the left margin and steps 17.5rem at a time (experience.css). The logo, the
    company (the only link: no line at rest, the site's fill on hover), the role and the dates hang beside each upright.
    Hovering an upright's box lifts it. Phones: one column, newest first, no ground. */
 
