@@ -3,11 +3,6 @@
 ### Hero
 <img width="1512" height="860" alt="image" src="https://github.com/user-attachments/assets/a14a6c6b-9f3c-47aa-97bc-fbce1823ab9e" />
 
-### Experience
-<img width="1512" height="789" alt="Screenshot 2026-12-19 at 1 31 11 AM" src="https://github.com/user-attachments/assets/5289c37a-1931-48ad-9a37-940ff109480b" />
-
-### Footer
-<img width="1512" height="799" alt="Screenshot 2026-12-19 at 1 32 48 AM" src="https://github.com/user-attachments/assets/34c225db-5a04-4ed5-88ff-ea58e38eca83" />
 
 
 
