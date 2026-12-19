@@ -1,11 +1,12 @@
 # AGENTS.md
 
-ethanpalosh.com. Two independently deployed projects:
+ethanpalosh.com. Two independently deployed projects, plus tooling:
 
 | Folder | Contents | Guide |
 | --- | --- | --- |
 | `site/` | The live site (Next.js 16, React 19): the home page and `/stats` | [`site/AGENTS.md`](site/AGENTS.md) |
 | `archive/` | Retired versions and old product sites, static, served at `/archive/*` | [`archive/AGENTS.md`](archive/AGENTS.md) |
+| `seo/` | Findability tooling (audit, AI-visibility probe), not deployed | [`seo/README.md`](seo/README.md) |
 
 Design system: [`site/DESIGN.md`](site/DESIGN.md). Read it before any visual change.
 

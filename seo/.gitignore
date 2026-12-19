@@ -1,0 +1,8 @@
+# This repo is public. Kept on this machine only:
+# raw runs (full AI answers about you, fetched pages)
+runs/*/
+# searches captured from your own ChatGPT and Claude, and the comprehension prompt
+runs/searches.txt
+runs/comprehend-prompt.txt
+# the action plan
+PLAN.md
