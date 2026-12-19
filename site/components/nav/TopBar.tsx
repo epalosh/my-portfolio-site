@@ -10,12 +10,14 @@ import { links, nav } from '@/content/site';
 import { toggleTheme } from '@/lib/theme';
 import './topbar.css';
 
-type Props = { home?: boolean; current?: 'stats'; progressRef?: Ref<HTMLElement> };
+type Props = { home?: boolean; current?: 'stats' | 'advanced'; progressRef?: Ref<HTMLElement> };
 
 export function TopBar({ home = false, current, progressRef }: Props) {
   const at = (href: string) => (home ? href : '/' + href);
-  const stats = current === 'stats';
+  const stats = current === 'stats' || current === 'advanced';
   const [open, setOpen] = useState(false);
+  /* the statistics page's hidden corner: a double-click there reveals "Advanced" (desktop) */
+  const [adv, setAdv] = useState(false);
   const bar = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -37,7 +39,7 @@ export function TopBar({ home = false, current, progressRef }: Props) {
   const menu = [
     { href: home ? '#top' : '/', label: 'Home', cur: false },
     ...nav.map((n) => ({ href: at(n.href), label: n.label, cur: false })),
-    { href: '/stats', label: 'Statistics', cur: stats, dim: true },
+    { href: '/stats', label: 'Statistics', cur: current === 'stats', dim: true },
   ];
 
   return (
@@ -52,7 +54,7 @@ export function TopBar({ home = false, current, progressRef }: Props) {
       <a className="mask desk hmd" href={home ? '#top' : '/'} style={{ gridColumn: '1/4' }} onDoubleClick={toggleTheme}><span>Home</span></a>
       {stats ? (
         /* the statistics page: one large title in place of the links; no LinkedIn (Home on the right on phones) */
-        <p className="sttl desk" aria-hidden="true">Page Statistics</p>
+        <p className="sttl desk" aria-hidden="true">{current === 'advanced' ? 'Advanced Statistics' : 'Page Statistics'}</p>
       ) : (
         <div className="grp sl desk">
           {nav.map((n) => (
@@ -69,6 +71,12 @@ export function TopBar({ home = false, current, progressRef }: Props) {
           ? <a className="mask r on-phone hm" href={home ? '#top' : '/'}><span>Home</span></a>
           : <a className="mask r" href={links.linkedin} target="_blank" rel="noopener"><span>LinkedIn</span></a>}
       </div>
+      {current === 'stats' && (
+        <span className="advz desk" onDoubleClick={() => setAdv(true)}>
+          {adv && <a className="mask" href="/stats/advanced"><span>Advanced</span></a>}
+        </span>
+      )}
+      {current === 'advanced' && <span className="advz desk"><a className="mask" href="/stats"><span>Statistics</span></a></span>}
       <i className={progressRef ? 'pl' : 'pl full'} aria-hidden="true" ref={progressRef} />
       <div id="menu" className="menu on-phone" inert={!open}>
         <ul>

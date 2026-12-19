@@ -41,6 +41,14 @@
 html.dark .topbar.inv { --paper: #F7F7F7; --ink: #1A1A1A; --rule: rgba(0, 0, 0, .2); color-scheme: light; }
 /* its title, in place of the links: the bar's own text size (as Home), centred on the screen and in the bar's height,
    taken out of the flow so the bar keeps its height */
+/* the statistics page's top-right corner: double-click it and "Advanced" rises there, plain like Home (on the advanced
+   page, "Statistics" leads back). Out of the flow, so the bar keeps its height */
+.topbar .advz {
+  position: absolute; top: 0; right: 0; bottom: 0; width: 16rem; display: flex; justify-content: flex-end;
+  padding: 1.25rem var(--mx, 1.25rem) 0 0; user-select: none; -webkit-user-select: none;
+}
+.topbar .advz > a > span { animation: tb-up .9s var(--eo) both; }
+@keyframes tb-up { from { transform: translateY(105%); } }
 .topbar .sttl { position: absolute; left: 50%; top: 50%; translate: -50% -50%; margin: 0; font-size: inherit; line-height: inherit; white-space: nowrap; }
 /* phones: Home on the right; it steps aside while the menu (which has Home) is open */
 .topbar .hm { transition: opacity .3s var(--p2o); }

@@ -6,6 +6,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { links } from '@/content/site';
 import { Line } from '@/components/text/Line';
+import { track } from '@/components/stats/Tracker';
 import './contact.css';
 
 const HOLD = 1200; /* the roll back starts 1.2s after the click */
@@ -59,6 +60,7 @@ export function Contact() {
       clearTimeout(timer.current);
       timer.current = window.setTimeout(() => { if (k === n.current) setState('idle'); }, good ? HOLD : 3200);
     };
+    track('copy');
     copy().then(() => show(true), () => show(false));
   };
 

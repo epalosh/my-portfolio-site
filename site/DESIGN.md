@@ -62,6 +62,7 @@ Everything is sized in `rem`. The phone hero also uses container units (`cqw`) s
 - **Project card.** A 2:1 frame; a head (logo, title, role); the description with its stats; links; dim tags.
 - **Top bar.** Desktop: Home, section links, Statistics, LinkedIn, with a hairline that fills as you scroll. Phones: light (dark on the stats page), with a menu button that turns the bar black and drops a black full-width menu. Stats page: inverted, no hairline, "Page Statistics" centred.
 - **Stats page.** Totals in a hairline grid (four across on desktop, 2×2 on phones); a 400×152 dot map; ink city dots, ringed for a visit in the last 24 hours.
+- **Advanced statistics** (`/stats/advanced`, hidden: double-click the empty top-right corner of the stats bar and "Advanced" rises there). Built from the stats page's parts: an eight-cell totals grid, group titles, ranked bar lists (leader in ink) and column charts (grey columns, the tallest in ink). Counts come from `lib/stats/details.ts` (every label server-derived or whitelisted) and `lib/stats/advanced.ts`.
 
 ## Imagery
 

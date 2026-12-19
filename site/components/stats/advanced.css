@@ -1,0 +1,68 @@
+/* /stats/advanced, on top of the stats page's parts (stats.css): group titles, a 16-column row for each group,
+   column charts, and small fact cells. Desktop sizes in rem (1rem = page width / 90), phones in px. */
+
+.s-adv .totals.t2 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.s-adv .totals.t2 > div:nth-child(4n + 1) { padding-left: 0; border-left: 0; }
+.s-adv .totals.t2 > div:nth-child(n + 5) { border-top: 1px solid var(--rule); }
+.s-adv .totals.t2 dd { font-size: 3rem; }
+.s-adv .since { margin: .875rem 0 0; font-size: .8125rem; color: var(--mute); }
+
+/* a group: its title (as the home page's section titles, smaller), then its row */
+.s-adv .gh { margin: 6rem 0 1.75rem; font-size: 2.25rem; font-weight: 500; letter-spacing: -.03em; line-height: 1; }
+.s-adv .row { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 3rem .75rem; align-items: start; }
+.s-adv .row + .row { margin-top: 3rem; }
+/* Over time: chart 1–12, facts 13–16. When: hours 1–10, weekdays 11–16. On the page: sections 1–6, depth 8–11,
+   links 13–16. Where from, devices: four lists a row */
+.s-adv .span-12 { grid-column: 1 / 13; } .s-adv .side { grid-column: 13 / 17; }
+.s-adv .span-10 { grid-column: 1 / 11; } .s-adv .span-6 { grid-column: 11 / 17; }
+.s-adv .p-sec { grid-column: 1 / 7; } .s-adv .p-depth { grid-column: 8 / 12; } .s-adv .p-links { grid-column: 13 / 17; }
+.s-adv .quarters > * { grid-column: span 4; }
+
+/* a chart's title: the lists' heading size, with a grey note */
+.s-adv .ch { margin: 0 0 .75rem; font-size: 1.375rem; font-weight: 500; letter-spacing: -.02em; }
+.s-adv .sub { color: var(--mute); font-weight: 400; }
+.s-adv .ch .sub { font-size: .9375rem; letter-spacing: 0; }
+
+/* column charts: grey columns rising from an ink baseline, the tallest in ink; a few labels under them */
+.s-adv .cols { border-top: 1px solid var(--ink); padding-top: 1.25rem; }
+.s-adv .plot { display: flex; align-items: flex-end; gap: 2px; height: 11rem; border-bottom: 1px solid var(--ink); }
+.s-adv .plot .c { flex: 1 1 0; height: 100%; display: flex; align-items: flex-end; min-width: 0; }
+.s-adv .plot .c > span { display: block; width: 100%; min-height: 0; background: var(--fill); transition: height .8s var(--eo); }
+.s-adv .plot .c.top > span { background: var(--ink); }
+@media (hover: hover) { .s-adv .plot .c:hover > span { background: var(--ink); } }
+.s-adv .tight .plot { gap: 4px; }
+.s-adv .wide .plot { gap: .75rem; }
+.s-adv .axis { display: flex; gap: 2px; margin-top: .5rem; font-size: .75rem; color: var(--mute); }
+.s-adv .tight .axis { gap: 4px; } .s-adv .wide .axis { gap: .75rem; }
+.s-adv .axis > span { flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: visible; }
+/* the last label ends at the chart's right edge */
+.s-adv .axis > span:last-child { display: flex; justify-content: flex-end; }
+
+/* small facts beside a chart: label over number, each under a hairline */
+.s-adv .facts { margin: 0; display: grid; gap: 0; }
+.s-adv .facts > div { border-top: 1px solid var(--rule); padding: .75rem 0 1rem; }
+.s-adv .facts > div:first-child { border-top-color: var(--ink); }
+.s-adv .facts dt { font-size: .8125rem; color: var(--mute); }
+.s-adv .facts dd { margin: .375rem 0 0; font-size: 2rem; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.s-adv .facts dd .sub { display: block; margin-top: .375rem; font-size: .8125rem; letter-spacing: 0; }
+.s-adv .facts.one { margin-top: 2.25rem; }
+
+/* sections reached: two values a row (share, time) */
+.s-adv .list li.sec3 { grid-template-columns: 1.625rem minmax(0, 1fr) 3rem 4.5rem; }
+.s-adv .list .rank { white-space: nowrap; }
+.s-adv .key { margin: .75rem 0 0; font-size: .8125rem; color: var(--mute); }
+.s-adv .p-depth li { grid-template-columns: 2.25rem minmax(0, 1fr) 3rem; }
+
+@media (max-width: 760px) {
+  .s-adv .totals.t2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .s-adv .totals.t2 > div:nth-child(n) { padding: 16px 18px 18px 0; border-left: 0; border-top: 0; border-bottom: 1px solid var(--rule); }
+  .s-adv .totals.t2 > div:nth-child(2n) { padding: 16px 0 18px 18px; border-left: 1px solid var(--rule); }
+  .s-adv .totals.t2 > div:nth-last-child(-n + 2) { border-bottom: 0; }
+  .s-adv .totals.t2 dd { font-size: 30px; }
+  .s-adv .gh { margin: 64px 0 20px; font-size: 30px; }
+  .s-adv .row { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .s-adv .row > * { grid-column: 1 / -1 !important; }
+  .s-adv .ch { font-size: 22px; }
+  .s-adv .plot { height: 140px; gap: 1px; }
+  .s-adv .axis { font-size: 11px; }
+}
