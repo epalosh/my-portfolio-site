@@ -61,7 +61,7 @@ Everything is sized in `rem`. The phone hero also uses container units (`cqw`) s
 - **Involvements card.** A hairline frame; the photo edge to edge; the logo exactly as tall as the title plus link (its top on the title's cap line, its foot on the link's underline); then the facts and the story, each under a rule. Desktop shows two cards side by side; phones show a snap rail with chevrons, progress bars and a counter.
 - **Project card.** A 2:1 frame; a head (logo, title, role); the description with its stats; links; dim tags.
 - **Top bar.** Desktop: Home, section links, Statistics, LinkedIn, with a hairline that fills as you scroll. Phones: light (dark on the stats page), with a menu button that turns the bar black and drops a black full-width menu. Stats page: inverted, no hairline, "Page Statistics" centred.
-- **Stats page.** Totals in a hairline grid (four across on desktop, 2×2 on phones); a 200×76 dot map; ink city dots, ringed for a visit in the last 24 hours.
+- **Stats page.** Totals in a hairline grid (four across on desktop, 2×2 on phones); a 400×152 dot map; ink city dots, ringed for a visit in the last 24 hours.
 
 ## Imagery
 
