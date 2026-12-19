@@ -1,6 +1,6 @@
 /* Involvements. Grid maths (1rem = page width / 90): column 4.7656rem, gutter .75rem, margin 1.25rem.
    14 columns = 14 × 4.7656 + 13 × .75 = 76.469rem, so the outer edges sit on columns 2 and 15; with a 4rem gutter
-   each block is 36.234rem. Rows (subgrid, shared by both blocks): head | rule + photo | rule + facts | rule + story. */
+   each block is 36.234rem. Rows (subgrid, shared by both blocks): head | photo (no rule above it) | rule + facts | rule + story. */
 
 .s-inv { --gut: 4rem; }
 .s-inv .lat {

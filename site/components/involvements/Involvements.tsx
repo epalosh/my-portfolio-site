@@ -45,7 +45,6 @@ export function Involvements() {
               </Line>
             </div>
             <div className="cl ph">
-              <i className="hr" aria-hidden="true" />
               <figure>
                 <span className="f" style={j(3)}>
                   <Pic media={v.photo} r={2.2} sizes="(max-width: 760px) 100vw, 41vw" />
