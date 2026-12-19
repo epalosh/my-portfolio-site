@@ -19,7 +19,8 @@
 .s-inv .hd .lk:hover { opacity: .5; transition: opacity .3s var(--p2o); }
 .s-inv .t { font-size: 2.25rem; line-height: 1; font-weight: 500; letter-spacing: -.025em; white-space: nowrap; }
 
-.s-inv .ph { padding-block: .75rem .85rem; }
+/* the photo rests under the head by the same .85rem that parts it from the facts rule below */
+.s-inv .ph { padding-block: 0 .85rem; }
 .s-inv .f { display: block; position: relative; overflow: hidden; }
 
 /* the story, closed by the block's own bottom rule */
