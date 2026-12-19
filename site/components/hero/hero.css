@@ -55,8 +55,8 @@
 /* ---------- phones: their own layout (.phx), centred in the first screen ----------
    The name over four of six columns, the portrait plate in the last two (the desktop crop); a rule; Currently filling
    the width (Inter Tight 500 at -.02em: the line is 14.40em long), capped for tablets; a rule; then, 5rem lower, the
-   profile links on the left. The rule under Currently stays where it is. The block is 7rem shorter than the screen,
-   so Experience's title shows at the foot of the first screen. Grid: 6 columns of 14cqw, 3.2cqw gutters;
+   profile links on the left. The rule under Currently stays where it is. The whole block, from the top of the name to
+   the foot of the links, is centred in the screen under the bar (equal padding above and below). Grid: 6 columns of 14cqw, 3.2cqw gutters;
    the name is sized so its two lines run from the plate's top to its foot (cap height .728em, lines .142em apart). */
 .s-hero .phx { display: none; }
 @media (max-width: 760px) {
@@ -64,7 +64,7 @@
   .s-hero .hold { min-height: 0; }
   .s-hero .st { display: none; }
   .s-hero .phx {
-    display: flex; flex-direction: column; min-height: calc(100svh - var(--bar) - 7rem); padding: 1.25rem 1.25rem 2.75rem;
+    display: flex; flex-direction: column; min-height: calc(100svh - var(--bar)); padding: 1.25rem;
     container-type: inline-size;
   }
   .s-hero .phx::before, .s-hero .phx::after { content: ''; flex: 1 1 0; }

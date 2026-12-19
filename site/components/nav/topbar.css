@@ -36,6 +36,11 @@
 /* the statistics page: the bar inverted (black, light text) with no hairline under it, so the page reads apart */
 .topbar.inv { --paper: #0E0E0E; --ink: #E9E9E9; --rule: rgba(255, 255, 255, .18); color-scheme: dark; }
 .topbar.inv .pl { display: none; }
+/* its large title, where the links stand on the other pages: the section titles' style, its cap line on Home's */
+.topbar .sttl { grid-column: 7 / 14; margin: 0; font-size: 2.5rem; line-height: 1; letter-spacing: -.03em; margin-top: -.2em; }
+/* phones: Home on the right; it steps aside while the menu (which has Home) is open */
+.topbar .hm { transition: opacity .3s var(--p2o); }
+.topbar.open .hm { opacity: 0; pointer-events: none; }
 .topbar .burger { justify-self: start; padding: 14px 16px; margin: -14px -16px; line-height: 0; }
 .topbar .burger > .mask > span { display: block; position: relative; width: 18px; height: 1.25em; font-size: .825rem; }
 .topbar .burger i {

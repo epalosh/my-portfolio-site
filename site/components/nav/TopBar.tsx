@@ -48,17 +48,24 @@ export function TopBar({ home = false, current, progressRef }: Props) {
         <span className="mask"><span><i /><i /></span></span>
       </button>
       <a className="mask desk" href={home ? '#top' : '/'} style={{ gridColumn: '1/4' }}><span>Home</span></a>
-      <div className="grp sl desk">
-        {nav.map((n) => (
-          <Fragment key={n.href}>
-            <a className="mask" href={at(n.href)}><span>{n.label}</span></a>
-            <i aria-hidden="true">/</i>
-          </Fragment>
-        ))}
-        <a className={`mask${stats ? ' cur' : ''}`} href="/stats" aria-current={stats ? 'page' : undefined}><span>Statistics</span></a>
-      </div>
+      {stats ? (
+        /* the statistics page: one large title in place of the links; no LinkedIn (Home on the right on phones) */
+        <p className="sttl desk" aria-hidden="true">Statistics</p>
+      ) : (
+        <div className="grp sl desk">
+          {nav.map((n) => (
+            <Fragment key={n.href}>
+              <a className="mask" href={at(n.href)}><span>{n.label}</span></a>
+              <i aria-hidden="true">/</i>
+            </Fragment>
+          ))}
+          <a className="mask" href="/stats"><span>Statistics</span></a>
+        </div>
+      )}
       <div className="grp rt">
-        <a className="mask r" href={links.linkedin} target="_blank" rel="noopener"><span>LinkedIn</span></a>
+        {stats
+          ? <a className="mask r on-phone hm" href={home ? '#top' : '/'}><span>Home</span></a>
+          : <a className="mask r" href={links.linkedin} target="_blank" rel="noopener"><span>LinkedIn</span></a>}
       </div>
       <i className={progressRef ? 'pl' : 'pl full'} aria-hidden="true" ref={progressRef} />
       <div id="menu" className="menu on-phone" inert={!open}>
