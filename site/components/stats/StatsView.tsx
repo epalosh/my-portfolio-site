@@ -155,13 +155,13 @@ export function StatsView() {
         ))}
       </dl>
 
-      <DotMap refEl={worldRef} viewBox={WORLD_VIEWBOX} pins={worldPins} label={mapLabel} stroke={phone ? 6.4 : 5.4} fontPx={13} />
+      <DotMap refEl={worldRef} viewBox={WORLD_VIEWBOX} pins={worldPins} label={mapLabel} stroke={phone ? 3.9 : 2.9} fontPx={13} />
       <div className="keyrow desk-only"><RingKey /></div>
 
       {/* phones only (hidden by CSS on desktop, where its width reads 0 and it places nothing) */}
       <section className="na">
           <h2>North America</h2>
-          <DotMap refEl={naRef} viewBox={NA_VIEWBOX} pins={naPins} label={`Close-up dot map of North America${naPins.length ? ' with ' + naPins.map((p) => p.text).join(', ') + ' marked' : ''}`} stroke={5.6} fontPx={12} />
+          <DotMap refEl={naRef} viewBox={NA_VIEWBOX} pins={naPins} label={`Close-up dot map of North America${naPins.length ? ' with ' + naPins.map((p) => p.text).join(', ') + ' marked' : ''}`} stroke={3} fontPx={12} />
           <div className="keyrow small"><RingKey /></div>
       </section>
 
