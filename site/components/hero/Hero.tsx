@@ -66,7 +66,7 @@ export function Hero() {
       tl.from($$('.fx .row > i'), { scaleX: 0, duration: 1, stagger: 0.035, ease: 'expo.inOut' }, 0.45);
       tl.from($$('.fx .mask > span'), { yPercent: 105, duration: 0.9, stagger: 0.035, ease: E }, '<+=0.1');
       tl.from(lines, { yPercent: 105, duration: 0.9, stagger: 0.045, ease: E }, 0.8);
-      tl.fromTo(el.querySelector('.fr'), { clipPath: TOP }, { clipPath: SHOW, duration: 1.2, ease: 'expo.inOut' }, 1.2);
+      tl.fromTo(el.querySelector('.fr'), { clipPath: TOP }, { clipPath: SHOW, duration: 1.2, ease: 'expo.inOut' }, 1);
     }, el);
     el.classList.add('go');
   };
