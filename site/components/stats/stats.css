@@ -1,6 +1,6 @@
 /* /stats. Desktop sizes in rem (1rem = page width / 90), phones in px (the site's rem is 15px there). */
 
-.s-stats { padding: calc(var(--bar) + 6rem) 1.25rem 5rem; font-size: .9375rem; line-height: 1.3; }
+.s-stats { padding: calc(var(--bar) + 4rem) 1.25rem 5rem; font-size: .9375rem; line-height: 1.3; }
 .s-stats .note { margin: 0 0 1.5rem; color: #666; }
 
 /* the four totals: a row of four cells boxed by hairlines (rules above and below, dividers between), like the phone's
@@ -59,15 +59,18 @@
 .s-stats .far .city { margin-top: .375rem; font-size: 1.375rem; letter-spacing: -.02em; line-height: 1.15; }
 .s-stats .far .d { margin-top: .25rem; font-size: .875rem; color: #666; }
 
-/* How does this work? A row under a hairline: the question and a chevron. Tapping it opens the answer beneath,
-   left-aligned with the question: the row's height eases open (grid rows 0fr → 1fr) and the text fades in. */
-.s-stats .faq { margin-top: 5rem; border-top: 1px solid var(--rule); }
+/* How does this work? A row under a hairline, as wide as the answer's measure: the question and a chevron at the row's
+   end. Tapping it opens the answer beneath, left-aligned with the question: the row's height eases open (grid rows
+   0fr → 1fr) and the text fades in. */
+.s-stats .faq { margin-top: 5rem; max-width: 38.75rem; border-top: 1px solid var(--rule); }
 .s-stats .faq h2 { margin: 0; font-size: .9375rem; font-weight: 500; }
 .s-stats .faq .q {
   display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; min-height: 44px;
   padding-top: .25rem; color: #9E9E9E; text-align: left; transition: color .4s var(--eo);
 }
-.s-stats .faq .q:hover, .s-stats .faq .q:focus-visible, .s-stats .faq .q[aria-expanded=true] { color: var(--ink); }
+/* the question stays grey when open; it darkens only under a mouse pointer or keyboard focus */
+@media (hover: hover) { .s-stats .faq .q:hover { color: var(--ink); } }
+.s-stats .faq .q:focus-visible { color: var(--ink); }
 .s-stats .faq .chev { flex: none; transition: transform .6s var(--eo); }
 .s-stats .faq .q[aria-expanded=true] .chev { transform: rotate(180deg); }
 .s-stats .faq .a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .7s var(--eo); }
