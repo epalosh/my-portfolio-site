@@ -16,7 +16,7 @@ export function isBot(headers: Headers): boolean {
 }
 
 /* today's anonymous visitor code: sha256(secret · date · ip · user agent), cut short */
-export function visitorCode(headers: Headers): string {
+function visitorCode(headers: Headers): string {
   const secret = process.env.STATS_SECRET;
   if (!secret) throw new Error('STATS_SECRET is not set');
   const ip = (headers.get('x-forwarded-for') ?? headers.get('x-real-ip') ?? '').split(',')[0].trim();

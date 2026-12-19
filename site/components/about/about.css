@@ -29,24 +29,3 @@
     left: calc(1.25rem + 3.8664 * ((100% - 13.75rem) / 16) + 3.8664 * .75rem); margin-top: 8.22rem;
   }
 }
-@media (max-width: 760px) {
-  .s-about .ab-st > .txt { margin-top: 2rem; padding-inline: 1.25rem; }
-  .s-about .say { font-size: 1.3rem; }
-  .s-about .ab-st > .ph { margin: 2.5rem 1.25rem 0; max-width: 16rem; }
-}
-
-/* ---------- phones: "Lede" (.pab) ----------
-   No visible title, no photo: the first sentence large as the lede; the rest small in a narrower column set to the
-   right, under an ink rule. */
-.s-about .pab { display: none; }
-@media (max-width: 760px) {
-  .sec.s-about { padding: 4.5rem 0 2.5rem; }
-  .s-about .ab-st { display: none; }
-  .s-about .pab { display: block; padding-inline: 1.25rem; }
-  .s-about .pab .lead { margin: 0; font-size: 1.9rem; line-height: 1.08; letter-spacing: -.035em; text-wrap: pretty; }
-  .s-about .pab .rest { position: relative; margin: 2rem 0 0 auto; width: min(16rem, 72%); padding-top: .9rem; font-size: .9rem; line-height: 1.45; }
-  .s-about .pab .rest .hr { position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--ink); }
-  .s-about .pab .rest p { margin: 0; text-wrap: pretty; }
-  .motion .s-about .pab.cutting :is(.lead, .rest p) { visibility: hidden; }
-}
-@media (max-width: 760px) and (min-width: 400px) { .s-about .pab .lead { font-size: 2.05rem; } }

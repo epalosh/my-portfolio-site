@@ -17,8 +17,9 @@
   transform: scaleX(0); transform-origin: left center;
 }
 .topbar .pl.full { transform: none; border-top-color: var(--rule); }
-/* LinkedIn and the page you're on keep the site's underline-to-box link; the rest are plain text */
-#page .topbar a.mask:not(.r):not(.cur) > span { background-image: none !important; color: inherit !important; }
+/* the right-hand link (LinkedIn, or Home on the statistics page) keeps the site's underline-to-box link; the rest are
+   plain text */
+#page .topbar a.mask:not(.r) > span { background-image: none !important; color: inherit !important; }
 /* phone-only pieces: the menu button and its menu (desktop has every link in the bar) */
 @media (min-width: 761px) { .topbar .on-phone { display: none; } }
 @media (max-width: 760px) {

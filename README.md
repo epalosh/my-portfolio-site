@@ -11,6 +11,12 @@
 
 
 
+## Working on it
+
+- [`AGENTS.md`](AGENTS.md): how the repo is organised and how changes ship.
+- [`site/DESIGN.md`](site/DESIGN.md): the design system.
+- [`site/README.md`](site/README.md) and [`archive/README.md`](archive/README.md): each project in detail.
+
 ## How the archive is wired
 
 The live site proxies every `/archive/*` request to the archive project (`site/next.config.ts`, `ARCHIVE_ORIGIN`),

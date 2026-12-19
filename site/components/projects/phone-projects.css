@@ -1,0 +1,34 @@
+/* Projects on phones (components/projects/PhoneProjects.tsx): "Scrubber". Hidden on desktop; on phones it replaces
+   the rows of cards (.rows).
+   Narrow cards (72%) in a snap rail with the next one peeking; a scrubber line under them (a 3px ink thumb on a
+   hairline) and two arrows. Screenshots letterboxed (never cropped). */
+.s-proj .psc { display: none; }
+@media (max-width: 760px) {
+  .s-proj .rows { display: none; }
+  .s-proj .psc { display: block; }
+  .s-proj .psc .trk {
+    display: flex; gap: 1rem; margin-top: 2.5rem; padding-inline: 1.25rem; scroll-padding-inline: 1.25rem;
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+  }
+  .s-proj .psc .trk::-webkit-scrollbar { display: none; }
+  .s-proj .psc .cd { flex: 0 0 72%; scroll-snap-align: start; display: flex; flex-direction: column; gap: .65rem; }
+  .s-proj .psc .fr { margin-bottom: .2rem; }
+  .s-proj .psc .hd { display: flex; align-items: center; gap: .55rem; margin: 0; }
+  .s-proj .psc .tt { display: flex; flex-direction: column; }
+  .s-proj .psc .ti { font-size: 1rem; line-height: 1.1; font-weight: 600; letter-spacing: -.01em; }
+  .s-proj .psc .ro { font-size: .72rem; }
+  .s-proj .psc .bl { margin: 0; font-size: .78rem; line-height: 1.3; }
+  .s-proj .psc .lks { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin: 0; padding: 0; font-size: .78rem; }
+  .s-proj .psc .tg { margin: 0; font-size: .7rem; }
+  .s-proj .psc .sb { display: flex; align-items: center; gap: .5rem; margin: 1.4rem .55rem 0 1.25rem; }
+  .s-proj .psc .rail { position: relative; flex: 1; height: 44px; touch-action: none; cursor: grab; }
+  .s-proj .psc .rail::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--rule); }
+  .s-proj .psc .th { position: absolute; left: 0; top: calc(50% - 1px); height: 3px; width: 30%; background: var(--ink); will-change: transform; }
+  .s-proj .psc .bts { display: flex; }
+  .s-proj .psc .ar {
+    width: 44px; height: 44px; display: grid; place-items: center; flex: none; -webkit-tap-highlight-color: transparent;
+    transition: background-color .45s var(--eo), color .45s var(--eo), opacity .3s;
+  }
+  .s-proj .psc .ar:active:not(:disabled) { background: var(--ink); color: var(--paper); }
+  .s-proj .psc .ar:disabled { opacity: .25; cursor: default; }
+}

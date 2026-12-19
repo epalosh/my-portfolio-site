@@ -65,35 +65,3 @@
 }
 .s-exp .up:has(.co:focus-visible) .bar { height: calc(100% + var(--lift)); }
 .s-exp .up:has(.co:focus-visible) .lb { transform: translateY(calc(-1 * var(--lift))); }
-
-/* phones: one column, newest first (Nominal → FRC), no ground line */
-@media (max-width: 760px) {
-  .s-exp { --tg: 3rem; --lg: 3rem; }
-  .s-exp .sky { display: flex; flex-direction: column-reverse; align-items: flex-start; row-gap: 1.75rem; padding-left: 0; }
-  .s-exp .up { min-height: 0; }
-  .s-exp .lb { padding-bottom: 0; }
-  .s-exp .gx { display: none; }
-}
-
-/* ---------- phones: "Escalator" (.esc) ----------
-   Rows that each start one step further in (--s steps of min(1.4rem, 5.5vw)), ruled in ink like a staircase: a rule
-   over each row and down its left side, one under the last. Each row is a link (no underline): the logo, the company
-   with the dates on the right, the role beneath. */
-.s-exp .esc { display: none; }
-@media (max-width: 760px) {
-  .sec.s-exp { padding: 2.5rem 0 4.5rem; }
-  .s-exp .wrap { display: none; }
-  .s-exp .esc { display: block; margin: 2rem 1.25rem 0; padding: 0; list-style: none; border-bottom: 1px solid var(--ink); --sx: min(1.4rem, 5.5vw); }
-  .s-exp .esc li { margin-left: calc(var(--s) * var(--sx)); border-top: 1px solid var(--ink); border-left: 1px solid var(--ink); }
-  #page .s-exp .esc a.row {
-    display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; grid-template-areas: "lg co wn" "lg rl rl";
-    align-items: baseline; column-gap: .75rem; row-gap: .2rem; min-height: 4rem; padding: .75rem 0 .8rem .7rem;
-    background-image: none; margin-block: 0; color: inherit; transition: background-color .4s var(--eo);
-  }
-  #page .s-exp .esc a.row:active { background-color: var(--tile); }
-  .s-exp .esc :is(.co, .rl, .wn) { margin: 0; padding: 0; line-height: 1.25; white-space: normal; cursor: inherit; }
-  .s-exp .esc .lg { grid-area: lg; align-self: center; width: 2rem; }
-  .s-exp .esc .co { grid-area: co; font-size: 1.05rem; line-height: 1.15; letter-spacing: -.015em; }
-  .s-exp .esc .rl { grid-area: rl; font-size: .825rem; }
-  .s-exp .esc .wn { grid-area: wn; white-space: nowrap; font-size: .825rem; }
-}

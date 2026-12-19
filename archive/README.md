@@ -65,8 +65,15 @@ Every archived page that had a hand-pasted `ep-portfolio-bar` now gets one
 shared frame instead: a paper (`#F7F7F7`) bar across the top with a
 `← ethanpalosh.com` link and the notice "Archived. This website is NOT
 up-to-date. It was live from <range>.", plus thin paper side and bottom
-frames with a hairline on their inner edge. On phones the notice wraps under
-the link. Sites with no `liveRange` get the link only.
+frames with a hairline on their inner edge. Sites with no `liveRange` get the
+link only.
+
+On phones (touch screens up to 600px wide) the archived sites render at
+desktop width, scaled to fit, like v1.0: each page sets a 1280px viewport (the
+Next.js exports carry it in their payloads too). The frame then becomes one
+plain white 150px bar (in desktop pixels, about 46px on a phone) with only the
+back link: no notice and no side or bottom frames. On narrow non-touch windows
+the notice wraps under the link.
 
 `scripts/frame.mjs` renders `frame/` and writes it between marker comments in
 each page listed in `frame/sites.json`. It is build-time injection, so there is
@@ -94,7 +101,8 @@ Both head and body regions are written without whitespace between tags.
 
 Pages offset their own content to sit inside the frame, so these numbers are a
 contract: bar 44px tall (72px at `max-width: 640px` when it carries a notice),
-side and bottom frames 20px. The offsets live in each page, outside the
+side and bottom frames 20px; on phones (the media query in `frame.css`) a
+150px bar and no frames. The offsets live in each page, outside the
 markers, because they are page layout: v1.0's `.navbar`/`body` padding,
 v2.0's and detailer's `.ep-stage`, detailer subpages' `.navbar-custom`, and
 the "Archive frame" block at the end of v3.0's CSS (body padding, sticky nav,

@@ -72,7 +72,7 @@ export function wipe(set: Set, el: Element | null, delay = 0, from: 'top' | 'bot
 }
 
 /* cut a plain paragraph into line masks (call once its typeface is ready); returns the lines' inner spans */
-export function cutLines(p: HTMLElement): HTMLElement[] {
+function cutLines(p: HTMLElement): HTMLElement[] {
   const text = p.textContent ?? '';
   p.innerHTML = text.split(/(\s+)/).map((w) => (/^\s+$/.test(w) ? w : `<span class="pw">${w}</span>`)).join('');
   const lines: string[][] = [];

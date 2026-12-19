@@ -157,7 +157,7 @@ export function StatsView() {
 
       <h2 className="ww">Worldwide</h2>
       <DotMap refEl={worldRef} viewBox={WORLD_VIEWBOX} pins={worldPins} label={mapLabel} stroke={phone ? 3.9 : 2.9} fontPx={13} />
-      <div className="keyrow desk-only"><RingKey /></div>
+      <div className="keyrow desk"><RingKey /></div>
 
       {/* phones only (hidden by CSS on desktop, where its width reads 0 and it places nothing) */}
       <section className="na">

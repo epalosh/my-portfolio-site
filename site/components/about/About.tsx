@@ -4,9 +4,7 @@
    Entrance: the photo leads, wiping down from its top edge (1s, expo in-out, no zoom) once it is 12% into the window;
    the paragraph's lines ripple up .6s after the photo starts (.8s each, .02s apart, expo out). If the paragraph comes
    on screen first, it waits for the photo up to 1s. The title rises with the reveal layer.
-   Phones show their own layout (.pab, "Lede"): no visible title and no photo; the first sentence set large, the rest
-   small in a narrower column to the right under a rule. Reveal: the lede's lines rise; then the rule draws and the
-   rest's lines rise (lib/motion/phone.ts). */
+   Phones show their own layout instead (PhoneAbout). */
 
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
@@ -15,8 +13,9 @@ import { Pic } from '@/components/media/Pic';
 import { SectionTitle } from '@/components/text/Line';
 import { SplitText } from '@/components/text/SplitText';
 import { fontReady, motionOn } from '@/lib/motion/env';
-import { draw, isPhone, lines, motionSet, triggers } from '@/lib/motion/phone';
 import './about.css';
+/* after about.css: the phone layout's rules override the desktop ones */
+import { PhoneAbout } from './PhoneAbout';
 
 const TOP = 'inset(0% 0% 100% 0%)';
 const SHOW = 'inset(0% 0% 0% 0%)';
@@ -135,30 +134,6 @@ export function About() {
     };
   }, []);
 
-  /* phones: the lede's lines rise (.8s, .02s apart) once it is in view; then the rest's rule draws and its lines rise */
-  const pab = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = pab.current;
-    if (!el || !isPhone() || !motionOn()) return;
-    const lead = el.querySelector<HTMLElement>('.lead'), rest = el.querySelector<HTMLElement>('.rest'), rp = rest?.querySelector<HTMLElement>('p') ?? null;
-    if (!lead || !rest || !rp) return;
-    el.classList.add('cutting');
-    const set = motionSet();
-    const t = triggers();
-    let alive = true;
-    document.fonts.ready.then(() => requestAnimationFrame(() => {
-      if (!alive) return;
-      const a = lines(set, lead, 0, .02, 800);
-      const b = [draw(set, rest.querySelector<HTMLElement>('.hr'), 0, 1400), ...lines(set, rp, .15, .02, 800)];
-      el.classList.remove('cutting');
-      t.when(lead, () => set.play(a));
-      t.when(rest, () => set.play(b));
-    }));
-    return () => { alive = false; t.stop(); set.cancel(); };
-  }, []);
-  const k = about.search(/\.\s/) + 1;
-  const lede = about.slice(0, k), rest = about.slice(k).trim();
-
   return (
     <section id="about" className="sec s-about">
       <div className="ab-st" ref={stage}>
@@ -170,11 +145,7 @@ export function About() {
           <span className="fr"><Pic media={img.portrait} r={0.8} sizes="(max-width: 760px) 260px, 16vw" /></span>
         </figure>
       </div>
-      <div className="pab" ref={pab}>
-        <h2 className="vh">About</h2>
-        <p className="lead">{lede}</p>
-        <div className="rest"><i className="hr" aria-hidden="true" /><p>{rest}</p></div>
-      </div>
+      <PhoneAbout />
     </section>
   );
 }

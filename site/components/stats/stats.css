@@ -87,7 +87,6 @@
 
 @media (max-width: 760px) {
   .s-stats { padding: calc(var(--bar) + 36px) 20px 56px; font-size: 15px; }
-  .desk-only { display: none !important; }
   /* a 2 × 2 block of totals split by hairlines */
   .s-stats .totals { grid-template-columns: repeat(2, minmax(0, 1fr)); border-bottom: 1px solid var(--rule); }
   .s-stats .totals > div, .s-stats .totals > div + div { padding: 16px 18px 18px 0; border-left: 0; }
