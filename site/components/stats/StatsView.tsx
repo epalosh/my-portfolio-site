@@ -104,13 +104,13 @@ export function StatsView() {
     if (!stats || !worldW) return [];
     const marks = cities.map((c) => {
       const p = world(c.lat!, c.lon!);
-      const you = isMe(c.city, c.country), farthest = farIsTop && far!.city === c.city && far!.country === c.country;
-      const text = phone ? (you ? 'You' : farthest ? 'Farthest' : '') : [c.city, you && 'you', farthest && 'the farthest'].filter(Boolean).join(', ');
+      const you = isMe(c.city, c.country);
+      const text = phone ? (you ? '(you)' : '') : you ? `${c.city} (you)` : c.city;
       return { ...p, d: phone ? dotSize(c.visits, max, 3, 7) : dotSize(c.visits, max, 5, 12), text, ringed: !phone && c.recent, hollow: false };
     });
     if (far && !farIsTop) {
       const p = world(far.lat, far.lon);
-      marks.push({ ...p, d: phone ? 6 : 9, text: phone ? 'Farthest' : `${far.city}, the farthest`, ringed: false, hollow: true });
+      marks.push({ ...p, d: phone ? 6 : 9, text: phone ? '' : far.city, ringed: false, hollow: true });
     }
     const placed = placeLabels(marks, worldW, phone ? 13 : 13);
     return placed.map((p, i) => ({ ...p, ringed: marks[i].ringed, hollow: marks[i].hollow }));
@@ -121,7 +121,7 @@ export function StatsView() {
     if (!stats || !naW) return [];
     const marks = cities.filter((c) => inNorthAmerica(c.lat!, c.lon!)).map((c) => ({
       ...northAmerica(c.lat!, c.lon!), d: dotSize(c.visits, max, 5, 9),
-      text: isMe(c.city, c.country) ? `${c.city}, you` : c.city, ringed: c.recent, hollow: false,
+      text: isMe(c.city, c.country) ? `${c.city} (you)` : c.city, ringed: c.recent, hollow: false,
     }));
     const placed = placeLabels(marks, naW, 12);
     return placed.map((p, i) => ({ ...p, ringed: marks[i].ringed, hollow: false }));
