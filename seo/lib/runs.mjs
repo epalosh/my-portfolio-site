@@ -8,7 +8,7 @@ const root = new URL('../runs/', import.meta.url);
 export function save(kind, data) {
   const now = new Date();
   const day = now.toISOString().slice(0, 10);
-  const time = now.toISOString().slice(11, 19).replace(/:/g, '');
+  const time = now.toISOString().slice(11, 23).replace(/[:.]/g, ''); /* HHMMSSmmm: two saves in one second stay apart */
   let commit = '';
   try { commit = execSync('git rev-parse --short HEAD', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch {}
   mkdirSync(new URL(`${day}/`, root), { recursive: true });

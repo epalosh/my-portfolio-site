@@ -2,7 +2,7 @@
      { text, queries[], citations[{url,title}], results[{url,title}] }
    text: the answer a person would read. queries: the searches the engine ran (its "query fan-out").
    citations: sources the answer cites. results: everything its searches returned (for plain search engines this is
-   the whole answer). An engine whose key is missing is skipped. Models are overridable from .env. */
+   the whole answer). An engine whose key is missing is skipped; paid engines also need --paid. Models are overridable from .env. */
 import Anthropic from '@anthropic-ai/sdk';
 
 const env = (k, d) => process.env[k] || d;
@@ -16,7 +16,7 @@ async function post(url, body, headers) {
 
 /* ChatGPT search's API twin: the Responses API with the web_search tool. */
 const openai = {
-  key: 'OPENAI_API_KEY',
+  key: 'OPENAI_API_KEY', paid: true,
   model: () => env('OPENAI_MODEL', 'gpt-5'),
   async ask(prompt) {
     const j = await post('https://api.openai.com/v1/responses', {
@@ -43,7 +43,7 @@ const openai = {
 
 /* Claude with its server-side web search tool. Refusals fall back server-side ("default" routing). */
 const anthropic = {
-  key: 'ANTHROPIC_API_KEY',
+  key: 'ANTHROPIC_API_KEY', paid: true,
   model: () => env('ANTHROPIC_MODEL', 'claude-opus-5-5'),
   async ask(prompt) {
     const client = new Anthropic({ baseURL: 'https://api.anthropic.com' }); /* pinned, see comprehend.mjs */
@@ -74,7 +74,7 @@ const anthropic = {
    links; their title is the site's domain, which is what we match on. */
 const gemini = {
   key: 'GEMINI_API_KEY',
-  model: () => env('GEMINI_MODEL', 'gemini-2.5-flash'),
+  model: () => env('GEMINI_MODEL', 'gemini-flash-latest'),
   async ask(prompt) {
     const j = await post(`https://generativelanguage.googleapis.com/v1beta/models/${this.model()}:generateContent`, {
       contents: [{ role: 'user', parts: [{ text: prompt }] }], tools: [{ google_search: {} }],
@@ -88,7 +88,7 @@ const gemini = {
 
 /* Perplexity's API (Sonar). It does not expose its search queries. */
 const perplexity = {
-  key: 'PERPLEXITY_API_KEY',
+  key: 'PERPLEXITY_API_KEY', paid: true,
   model: () => env('PERPLEXITY_MODEL', 'sonar-pro'),
   async ask(prompt) {
     const j = await post('https://api.perplexity.ai/chat/completions', {
@@ -131,4 +131,5 @@ const brave = {
 };
 
 export const PROVIDERS = { openai, anthropic, gemini, perplexity, exa, brave };
-export const available = () => Object.entries(PROVIDERS).filter(([, p]) => process.env[p.key]).map(([n]) => n);
+/* engines with a key; paid ones (no free allowance) only when asked for */
+export const available = (paid = false) => Object.entries(PROVIDERS).filter(([, p]) => process.env[p.key] && (paid || !p.paid)).map(([n]) => n);

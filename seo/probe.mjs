@@ -1,60 +1,32 @@
 #!/usr/bin/env node
-/* AI-visibility probe: run the prompt panel through every engine with a key in seo/.env and measure whether you show up.
-   node probe.mjs                          all prompts, all engines, 1 run each
-   node probe.mjs --runs 5                 repeat each prompt (answers vary run to run; mention RATE is the metric)
+/* AI-visibility probe: run the prompt panel through the search APIs with a key in seo/.env and measure whether you show up.
+   Free engines by default (Gemini, Exa, Brave). Paid answer engines (OpenAI, Claude, Perplexity) only with --paid or --only.
+   For ChatGPT and Claude, the apps you already pay for are the better probe: see manual.mjs.
+   node probe.mjs                          all prompts, free engines, 1 run each
+   node probe.mjs --runs 3                 repeat each prompt (answers vary run to run; mention RATE is the metric)
    node probe.mjs --tier entity,niche      only some tiers
-   node probe.mjs --only openai,exa        only some engines
+   node probe.mjs --only gemini,exa        only some engines (naming a paid engine turns it on)
+   node probe.mjs --paid                   add every paid engine that has a key
    node probe.mjs --dry                    show what would run and the call count, then stop */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { writeFileSync } from 'node:fs';
 import { loadEnv, save } from './lib/runs.mjs';
+import { cfg, panel, host, score } from './lib/score.mjs';
 loadEnv();
 const { PROVIDERS, available } = await import('./lib/providers.mjs');
 
-const cfg = JSON.parse(readFileSync(new URL('./config.json', import.meta.url)));
-const panel = JSON.parse(readFileSync(new URL('./prompts.json', import.meta.url)));
 const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`); return i < 0 ? d : process.argv[i + 1]; };
 const runs = +arg('runs', 1);
 const tiers = arg('tier', '')?.split(',').filter(Boolean);
 const only = arg('only', '')?.split(',').filter(Boolean);
-const engines = available().filter((e) => !only.length || only.includes(e));
+const engines = only.length ? available(true).filter((e) => only.includes(e)) : available(process.argv.includes('--paid'));
 const prompts = panel.prompts.filter((p) => !tiers.length || tiers.includes(p.tier));
 
 if (!engines.length) {
-  console.log('No engine keys found. Copy seo/.env.example to seo/.env and add at least one key.');
+  console.log('No engine keys found. Copy seo/.env.example to seo/.env and add GEMINI_API_KEY, EXA_API_KEY or BRAVE_API_KEY.');
   process.exit(1);
 }
 console.log(`Engines: ${engines.join(', ')}  ·  ${prompts.length} prompts × ${runs} run(s) = ${engines.length * prompts.length * runs} calls`);
 if (process.argv.includes('--dry')) process.exit(0);
-
-const nameRx = new RegExp(cfg.nameRegex, 'i');
-const host = (u) => { try { const x = new URL(u); return (x.hostname.replace(/^www\./, '') + x.pathname).toLowerCase(); } catch { return String(u).toLowerCase(); } };
-const kind = (u) => {
-  const h = host(u);
-  for (const [k, list] of Object.entries(cfg.own)) if (list.some((d) => h.startsWith(d.toLowerCase()))) return k;
-  return null;
-};
-
-/* Where in a list-style answer the name appears: 1-based item number among the list's items, or null. */
-function position(text) {
-  const items = text.split('\n').filter((l) => /^\s*(\d+[.)]|[-*•]|#{2,4})\s+/.test(l));
-  const i = items.findIndex((l) => nameRx.test(l));
-  return { pos: i < 0 ? null : i + 1, listLength: items.length };
-}
-
-function score(p, r) {
-  const mentioned = nameRx.test(r.text);
-  const own = { cited: [...new Set(r.citations.map((c) => kind(c.url)).filter(Boolean))], retrieved: [...new Set(r.results.map((c) => kind(c.url)).filter(Boolean))] };
-  const firstOwnResult = r.results.findIndex((c) => kind(c.url));
-  const facts = p.tier === 'entity'
-    ? Object.entries(cfg.facts).filter(([k]) => !k.startsWith('_')).map(([k, f]) => ({ k, hit: new RegExp(f.match, 'i').test(r.text) }))
-    : null;
-  return {
-    mentioned, ...position(r.text),
-    citedOwn: own.cited.length > 0, citedKinds: own.cited,
-    retrievedOwn: own.retrieved.length > 0, retrievedKinds: own.retrieved, resultRank: firstOwnResult < 0 ? null : firstOwnResult + 1,
-    factRecall: facts ? facts.filter((f) => f.hit).length / facts.length : null,
-  };
-}
 
 const rows = [];
 await Promise.all(engines.map(async (e) => {

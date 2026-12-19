@@ -9,7 +9,7 @@
     "comprehend": "node comprehend.mjs",
     "comprehend:local": "node comprehend.mjs http://localhost:3000",
     "probe": "node probe.mjs",
-    "probe:weekly": "node probe.mjs --runs 3",
+    "manual": "node manual.mjs",
     "report": "node report.mjs"
   },
   "dependencies": {
