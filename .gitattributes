@@ -1,0 +1,2 @@
+# The archive is frozen builds of earlier sites, not source: keep it out of GitHub's language stats.
+archive/public/** linguist-vendored
