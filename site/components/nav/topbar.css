@@ -37,6 +37,8 @@
 /* the statistics page: the bar inverted (black, light text) with no hairline under it, so the page reads apart */
 .topbar.inv { --paper: #0E0E0E; --ink: #E9E9E9; --rule: rgba(255, 255, 255, .18); color-scheme: dark; }
 .topbar.inv .pl { display: none; }
+.topbar .hmd { user-select: none; -webkit-user-select: none; }
+html.dark .topbar.inv { --paper: #F7F7F7; --ink: #1A1A1A; --rule: rgba(0, 0, 0, .2); color-scheme: light; }
 /* its title, in place of the links: the bar's own text size (as Home), centred on the screen and in the bar's height,
    taken out of the flow so the bar keeps its height */
 .topbar .sttl { position: absolute; left: 50%; top: 50%; translate: -50% -50%; margin: 0; font-size: inherit; line-height: inherit; white-space: nowrap; }

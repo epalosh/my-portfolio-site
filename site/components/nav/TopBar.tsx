@@ -7,6 +7,7 @@
 
 import { Fragment, useEffect, useRef, useState, type CSSProperties, type Ref } from 'react';
 import { links, nav } from '@/content/site';
+import { toggleTheme } from '@/lib/theme';
 import './topbar.css';
 
 type Props = { home?: boolean; current?: 'stats'; progressRef?: Ref<HTMLElement> };
@@ -47,7 +48,8 @@ export function TopBar({ home = false, current, progressRef }: Props) {
       >
         <span className="mask"><span><i /><i /></span></span>
       </button>
-      <a className="mask desk" href={home ? '#top' : '/'} style={{ gridColumn: '1/4' }}><span>Home</span></a>
+      {/* double-click: the hidden dark theme */}
+      <a className="mask desk hmd" href={home ? '#top' : '/'} style={{ gridColumn: '1/4' }} onDoubleClick={toggleTheme}><span>Home</span></a>
       {stats ? (
         /* the statistics page: one large title in place of the links; no LinkedIn (Home on the right on phones) */
         <p className="sttl desk" aria-hidden="true">Page Statistics</p>

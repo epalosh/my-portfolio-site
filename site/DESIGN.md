@@ -16,16 +16,20 @@ Everything is sized in `rem`. The phone hero also uses container units (`cqw`) s
 
 ## Colour
 
-| Token | Light (default) | Inverted (`.inverted`: Contact, footer, phone top bar, stats bar) |
+| Token | Light (default) | Inverted (`.inverted`: Contact, footer, phone menu, stats bar) |
 | --- | --- | --- |
 | `--paper` | `#F7F7F7` | `#0E0E0E` |
 | `--ink` | `#1A1A1A` | `#E9E9E9` |
 | `--rule` (hairlines) | `rgba(0,0,0,.2)` | `rgba(255,255,255,.18)` |
 | `--rule2` (faint rules) | `rgba(0,0,0,.1)` | `rgba(255,255,255,.09)` |
 | `--tile` (image ground) | `#E9E9E9` | `#1B1B1B` |
+| `--mute` (stats labels) | `#666` | `#9A9A9A` |
+| `--faint` (stats FAQ question) | `#9E9E9E` | `#6E6E6E` |
+| `--fill` / `--track` (stats bars) | `#9A9A9A` / `rgba(0,0,0,.08)` | `#6E6E6E` / `rgba(255,255,255,.1)` |
+| `--dots` (map land) | `#BDBDBD` | `#3A3A3A` |
 
-- Secondary text uses `.dim` (opacity .45), never a new grey. The stats page uses `#666` for labels and `#9E9E9E` for the FAQ question.
-- Map land dots are `#BDBDBD`.
+- Secondary text uses `.dim` (opacity .45), never a new grey; the stats page's greys are the tokens above. Never hard-code a colour: use a token so both themes follow.
+- **Dark theme** (hidden: double-click Home in the desktop bar; `lib/theme.ts`): `html.dark` gives the page the inverted values and `.inverted` sections the light ones, so the whole site is an exact swap. Kept in localStorage and restored before first paint. Brand logos and photos are unchanged.
 - On phones the page canvas is `#0E0E0E` (it shows past the footer and under the browser bars) and the paper is painted on `#page`.
 
 ## Type
@@ -56,7 +60,7 @@ Everything is sized in `rem`. The phone hero also uses container units (`cqw`) s
 - **Facts.** A dim label above its value, each row under a hairline (hero facts, Involvements' Role / Period / Focus).
 - **Involvements card.** A hairline frame; the photo edge to edge; the logo exactly as tall as the title plus link (its top on the title's cap line, its foot on the link's underline); then the facts and the story, each under a rule. Desktop shows two cards side by side; phones show a snap rail with chevrons, progress bars and a counter.
 - **Project card.** A 2:1 frame; a head (logo, title, role); the description with its stats; links; dim tags.
-- **Top bar.** Desktop: Home, section links, Statistics, LinkedIn, with a hairline that fills as you scroll. Phones: always dark, with a menu button that drops a black full-width menu. Stats page: inverted, no hairline, "Page Statistics" centred.
+- **Top bar.** Desktop: Home, section links, Statistics, LinkedIn, with a hairline that fills as you scroll. Phones: light (dark on the stats page), with a menu button that turns the bar black and drops a black full-width menu. Stats page: inverted, no hairline, "Page Statistics" centred.
 - **Stats page.** Totals in a hairline grid (four across on desktop, 2×2 on phones); a 200×76 dot map; ink city dots, ringed for a visit in the last 24 hours.
 
 ## Imagery

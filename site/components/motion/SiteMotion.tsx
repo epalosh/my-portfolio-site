@@ -20,7 +20,7 @@ export function SiteMotion() {
     const foot = document.getElementById('footer');
     const tone = () => {
       q = 0;
-      html.style.backgroundColor = scrollY > (html.scrollHeight - innerHeight) / 2 ? '#0E0E0E' : '';
+      html.style.backgroundColor = scrollY > (html.scrollHeight - innerHeight) / 2 ? getComputedStyle(foot!).backgroundColor : '';
     };
     const h = () => { if (!q) q = requestAnimationFrame(tone); };
     if (foot) { addEventListener('scroll', h, { passive: true }); tone(); }

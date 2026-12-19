@@ -1,7 +1,7 @@
 /* /stats. Desktop sizes in rem (1rem = page width / 90), phones in px (the site's rem is 15px there). */
 
 .s-stats { padding: calc(var(--bar) + 4rem) 1.25rem 5rem; font-size: .9375rem; line-height: 1.3; }
-.s-stats .note { margin: 0 0 1.5rem; color: #666; }
+.s-stats .note { margin: 0 0 1.5rem; color: var(--mute); }
 
 /* the four totals: a row of four cells boxed by hairlines (rules above and below, dividers between), like the phone's
    2 × 2 block */
@@ -9,7 +9,7 @@
 .s-stats .totals > div { padding: 1rem 1.25rem 1.25rem; }
 .s-stats .totals > div:first-child { padding-left: 0; }
 .s-stats .totals > div + div { border-left: 1px solid var(--rule); }
-.s-stats .totals dt { display: flex; align-items: center; gap: .4375rem; font-size: .8125rem; color: #666; }
+.s-stats .totals dt { display: flex; align-items: center; gap: .4375rem; font-size: .8125rem; color: var(--mute); }
 .s-stats .totals dd { margin: .5rem 0 0; font-size: 3.5rem; line-height: 1; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
 .s-stats .live { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--ink); flex: none; animation: s-live 2s ease-in-out infinite; }
 @keyframes s-live { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
@@ -23,7 +23,7 @@
 .s-stats .pin.hollow { background: transparent; }
 .s-stats .lab { position: absolute; transform: translateY(-50%); white-space: nowrap; line-height: 1.25; background: var(--paper); padding: 0 3px; }
 .s-stats .keyrow { display: flex; justify-content: flex-end; margin-top: .875rem; }
-.s-stats .key { display: flex; align-items: center; gap: .5rem; font-size: .8125rem; color: #666; }
+.s-stats .key { display: flex; align-items: center; gap: .5rem; font-size: .8125rem; color: var(--mute); }
 .s-stats .keyring { position: relative; width: 16px; height: 16px; flex: none; box-sizing: border-box; border-radius: 50%; border: 1px solid var(--ink); }
 .s-stats .keyring > span { position: absolute; left: 4px; top: 4px; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }
 .s-stats .na, .s-stats .ww { display: none; }
@@ -35,29 +35,29 @@
 .s-stats .list h2 { margin: 0 0 .75rem; font-size: 1.375rem; font-weight: 500; letter-spacing: -.02em; }
 .s-stats .list ol { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
 .s-stats .list li { display: grid; grid-template-columns: 1.625rem minmax(0, 1fr) 3.25rem; align-items: center; column-gap: .75rem; padding: .625rem 0 .6875rem; border-bottom: 1px solid var(--rule2); font-size: .9375rem; }
-.s-stats .list li.empty { display: block; color: #666; }
+.s-stats .list li.empty { display: block; color: var(--mute); }
 .s-stats .dot { justify-self: center; border-radius: 50%; background: var(--ink); }
-.s-stats .rank { font-size: .75rem; color: #666; font-variant-numeric: tabular-nums; }
+.s-stats .rank { font-size: .75rem; color: var(--mute); font-variant-numeric: tabular-nums; }
 .s-stats .nm { display: block; min-width: 0; }
 .s-stats .nm .t { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.s-stats .you { color: #666; font-weight: 500; }
-.s-stats .bar { display: block; height: 2px; margin-top: .375rem; background: rgba(0, 0, 0, .08); }
-.s-stats .bar > span { display: block; height: 2px; background: #9A9A9A; }
-.s-stats .v { text-align: right; color: #666; font-variant-numeric: tabular-nums; }
+.s-stats .you { color: var(--mute); font-weight: 500; }
+.s-stats .bar { display: block; height: 2px; margin-top: .375rem; background: var(--track); }
+.s-stats .bar > span { display: block; height: 2px; background: var(--fill); }
+.s-stats .v { text-align: right; color: var(--mute); font-variant-numeric: tabular-nums; }
 /* each list's leader is set in ink; the rest step back to grey */
 .s-stats .lead .nm .t { font-weight: 600; }
 .s-stats .lead .bar > span { background: var(--ink); }
 .s-stats .lead .v { color: var(--ink); }
 .s-stats .l-arrivals li { grid-template-columns: 4.75rem minmax(0, 1fr); align-items: baseline; padding: .75rem 0; }
-.s-stats .when { display: flex; align-items: center; gap: .375rem; font-size: .8125rem; color: #666; white-space: nowrap; }
+.s-stats .when { display: flex; align-items: center; gap: .375rem; font-size: .8125rem; color: var(--mute); white-space: nowrap; }
 .s-stats .lead .when { color: var(--ink); }
 .s-stats .when .live { width: 6px; height: 6px; }
-.s-stats .dim2 { color: #666; }
+.s-stats .dim2 { color: var(--mute); }
 .s-stats .far { margin-top: 2.25rem; border-top: 1px solid var(--ink); padding-top: .75rem; }
 .s-stats .far p { margin: 0; }
-.s-stats .far .k { font-size: .8125rem; color: #666; }
+.s-stats .far .k { font-size: .8125rem; color: var(--mute); }
 .s-stats .far .city { margin-top: .375rem; font-size: 1.375rem; letter-spacing: -.02em; line-height: 1.15; }
-.s-stats .far .d { margin-top: .25rem; font-size: .875rem; color: #666; }
+.s-stats .far .d { margin-top: .25rem; font-size: .875rem; color: var(--mute); }
 
 /* How does this work? A row under a hairline, as wide as the answer's measure: the question and a chevron at the row's
    end. Tapping it opens the answer beneath, left-aligned with the question: the row's height eases open (grid rows
@@ -66,7 +66,7 @@
 .s-stats .faq h2 { margin: 0; font-size: .9375rem; font-weight: 500; }
 .s-stats .faq .q {
   display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; min-height: 44px;
-  padding-top: .25rem; color: #9E9E9E; text-align: left; transition: color .4s var(--eo);
+  padding-top: .25rem; color: var(--faint); text-align: left; transition: color .4s var(--eo);
 }
 /* the question stays grey when open; it darkens only under a mouse pointer or keyboard focus */
 @media (hover: hover) { .s-stats .faq .q:hover { color: var(--ink); } }

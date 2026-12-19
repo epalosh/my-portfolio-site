@@ -8,6 +8,8 @@
   --rule: rgba(0, 0, 0, .2);
   --rule2: rgba(0, 0, 0, .1);
   --tile: #E9E9E9;
+  /* secondary greys (the stats page): labels, faint text, bar fills and tracks, the map's land dots */
+  --mute: #666; --faint: #9E9E9E; --fill: #9A9A9A; --track: rgba(0, 0, 0, .08); --dots: #BDBDBD;
   --ff: var(--font-inter-tight);
   /* eases: expo out, expo in-out, power3 out, power2 out */
   --eo: cubic-bezier(.19, 1, .22, 1);
@@ -22,15 +24,30 @@
 }
 
 /* Contact and the footer close the page inverted: dark paper, light ink */
-.inverted {
+.inverted, html.dark {
   --paper: #0E0E0E;
   --ink: #E9E9E9;
   --rule: rgba(255, 255, 255, .18);
   --rule2: rgba(255, 255, 255, .09);
   --tile: #1B1B1B;
+  --mute: #9A9A9A; --faint: #6E6E6E; --fill: #6E6E6E; --track: rgba(255, 255, 255, .1); --dots: #3A3A3A;
   color-scheme: dark;
-  background: var(--paper);
-  color: var(--ink);
+}
+.inverted { background: var(--paper); color: var(--ink); }
+/* The dark theme (a hidden switch: double-click Home in the desktop bar; lib/theme.ts): every token swaps, so the light
+   page turns dark and the inverted sections (Contact, the footer, the stats bar) turn light */
+html.dark .inverted {
+  --paper: #F7F7F7;
+  --ink: #1A1A1A;
+  --rule: rgba(0, 0, 0, .2);
+  --rule2: rgba(0, 0, 0, .1);
+  --tile: #E9E9E9;
+  --mute: #666; --faint: #9E9E9E; --fill: #9A9A9A; --track: rgba(0, 0, 0, .08); --dots: #BDBDBD;
+  color-scheme: light;
+}
+/* while the theme switches, colours ease across */
+html.theming, html.theming *, html.theming *::before, html.theming *::after {
+  transition: background-color .5s var(--p2o), color .5s var(--p2o), border-color .5s var(--p2o), fill .5s var(--p2o), stroke .5s var(--p2o) !important;
 }
 
 html { font-size: calc(100vw / 90); scrollbar-width: none; overflow-x: clip; }
@@ -40,6 +57,7 @@ html::-webkit-scrollbar { display: none; }
   /* phones: the canvas is black (the page ends on the black footer), so Safari's toolbars, the overscroll and anything
      past the footer read black; the paper is painted on the page itself */
   html { background: #0E0E0E; }
+  html.dark { background: #F7F7F7; }
   html > body { background: transparent; }
   #page { position: relative; background: var(--paper); }
   /* above the page, paper: pulling down at the top shows light under the light bar (it adds no scroll room) */

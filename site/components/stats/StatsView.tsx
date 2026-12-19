@@ -38,7 +38,7 @@ type Pin = Placed & { ringed: boolean; hollow: boolean };
 function DotMap({ viewBox, pins, label, stroke, fontPx, refEl }: { viewBox: string; pins: Pin[]; label: string; stroke: number; fontPx: number; refEl: React.Ref<HTMLElement> }) {
   return (
     <figure className="map" role="img" aria-label={label} ref={refEl}>
-      <svg viewBox={viewBox} aria-hidden="true"><path d={LAND_PATH} fill="none" stroke="#BDBDBD" strokeWidth={stroke} strokeLinecap="round" /></svg>
+      <svg viewBox={viewBox} aria-hidden="true"><path d={LAND_PATH} fill="none" style={{ stroke: 'var(--dots)' }} strokeWidth={stroke} strokeLinecap="round" /></svg>
       {pins.map((p, i) => (
         <span key={i} aria-hidden="true">
           <span className={`pin${p.hollow ? ' hollow' : ''}`} style={{ left: `${p.x}%`, top: `${p.y}%`, width: p.d, height: p.d, margin: `${-p.d / 2}px 0 0 ${-p.d / 2}px` }} />
