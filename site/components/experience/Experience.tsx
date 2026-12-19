@@ -60,14 +60,15 @@ export function Experience() {
   }, []);
 
   /* Reveal: one trigger per upright (its label rides with it) and one for the ground (lib/motion/items.ts). Each fires
-     once its foot (the <li>'s bottom, never transformed; the ground's top) is above 92% of the window; uprights firing
-     together go left to right, .12s apart. */
+     once its foot (the <li>'s bottom, never transformed; the ground's top) is within 6% of the window's height below its
+     bottom edge, so the uprights start rising as the set comes into view; uprights firing together go left to right,
+     .12s apart. */
   useEffect(() => {
     const w = wrap.current;
     if (!w) return;
     const motion = motionOn();
     if (motion) w.classList.add('arm');
-    return revealItems([...w.querySelectorAll<HTMLElement>('.u, .gr')], { motion });
+    return revealItems([...w.querySelectorAll<HTMLElement>('.u, .gr')], { motion, line: 1.06 });
   }, []);
 
   return (
