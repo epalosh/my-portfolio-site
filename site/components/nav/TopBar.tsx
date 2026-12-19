@@ -2,7 +2,7 @@
 
 /* The site's top bar: Home, the sections, Statistics and LinkedIn. On the home page the section links scroll within
    the page and the hairline fills with the scroll (Hero drives it); elsewhere they lead back to the home page.
-   On phones Home and the sections fold into a menu: the button at the left turns the bar black and drops a black
+   On phones Home, the sections and Statistics fold into a menu: the button at the left turns the bar black and drops a black
    sheet under it, the same links centred down it. A link, a tap outside, Escape or a wider window closes it. */
 
 import { Fragment, useEffect, useRef, useState, type CSSProperties, type Ref } from 'react';
@@ -33,7 +33,11 @@ export function TopBar({ home = false, current, progressRef }: Props) {
     };
   }, [open]);
 
-  const menu = [{ href: home ? '#top' : '/', label: 'Home' }, ...nav.map((n) => ({ href: at(n.href), label: n.label }))];
+  const menu = [
+    { href: home ? '#top' : '/', label: 'Home', cur: false },
+    ...nav.map((n) => ({ href: at(n.href), label: n.label, cur: false })),
+    { href: '/stats', label: 'Statistics', cur: stats },
+  ];
 
   return (
     <nav className={`g fixbar topbar${open ? ' open' : ''}`} aria-label="Main" ref={bar}>
@@ -54,7 +58,6 @@ export function TopBar({ home = false, current, progressRef }: Props) {
         <a className={`mask${stats ? ' cur' : ''}`} href="/stats" aria-current={stats ? 'page' : undefined}><span>Statistics</span></a>
       </div>
       <div className="grp rt">
-        <a className={`mask on-phone${stats ? ' cur' : ''}`} href="/stats" aria-current={stats ? 'page' : undefined}><span>Statistics</span></a>
         <a className="mask r" href={links.linkedin} target="_blank" rel="noopener"><span>LinkedIn</span></a>
       </div>
       <i className={progressRef ? 'pl' : 'pl full'} aria-hidden="true" ref={progressRef} />
@@ -62,7 +65,7 @@ export function TopBar({ home = false, current, progressRef }: Props) {
         <ul>
           {menu.map((m, k) => (
             <li key={m.href} style={{ '--k': k } as CSSProperties}>
-              <a href={m.href} onClick={() => setOpen(false)}><span><span>{m.label}</span></span></a>
+              <a href={m.href} aria-current={m.cur ? 'page' : undefined} onClick={() => setOpen(false)}><span><span>{m.label}</span></span></a>
             </li>
           ))}
         </ul>

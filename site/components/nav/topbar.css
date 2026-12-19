@@ -19,7 +19,7 @@
 .topbar .pl.full { transform: none; border-top-color: var(--rule); }
 /* LinkedIn and the page you're on keep the site's underline-to-box link; the rest are plain text */
 #page .topbar a.mask:not(.r):not(.cur) > span { background-image: none !important; color: inherit !important; }
-/* the phone-only copy of the Stats link (desktop has it among the section links) */
+/* phone-only pieces: the menu button and its menu (desktop has every link in the bar) */
 @media (min-width: 761px) { .topbar .on-phone { display: none; } }
 @media (max-width: 760px) {
   nav.topbar.g > * { grid-column: auto !important; }
@@ -29,7 +29,7 @@
 /* ---------- the phone menu ----------
    The button: two hairlines on the text's line that cross when the menu is open; its tap area reaches past it.
    Open, the bar turns black (Contact's paper and ink) and a black sheet wipes down under it from the hairline,
-   its links centred, one per row between faint rules, each rising out of its mask a beat after the one above. */
+   its links centred, one per row between faint rules that run the full width, each rising out of its mask a beat after the one above. */
 .topbar { color: var(--ink); transition: background-color .45s var(--eo), color .45s var(--eo); }
 .topbar.open { --paper: #0E0E0E; --ink: #E9E9E9; --rule: rgba(255, 255, 255, .18); }
 .topbar .burger { justify-self: start; padding: 14px 16px; margin: -14px -16px; line-height: 0; }
@@ -43,7 +43,7 @@
 .topbar.open .burger i + i { transform: rotate(-45deg); }
 
 .topbar .menu {
-  position: absolute; left: 0; right: 0; top: 100%; padding: .5rem 1.25rem 2rem;
+  position: absolute; left: 0; right: 0; top: 100%; padding: .5rem 0 2rem;
   background: #0E0E0E; color: #E9E9E9;
   clip-path: inset(0 0 100% 0); visibility: hidden;
   transition: clip-path .45s var(--eo), visibility 0s linear .45s;
