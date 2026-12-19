@@ -58,11 +58,11 @@
 
 /* How does this work? Collapsed by default; opens below, its answer starting on column 5 */
 .s-stats .faq { margin-top: 5rem; border-top: 1px solid var(--rule); }
-.s-stats .faq summary { display: flex; align-items: center; min-height: 44px; padding-top: .25rem; list-style: none; cursor: pointer; color: #666; }
+.s-stats .faq summary { display: flex; align-items: center; min-height: 44px; padding-top: .25rem; list-style: none; cursor: pointer; color: #9E9E9E; }
 .s-stats .faq summary::-webkit-details-marker { display: none; }
 .s-stats .faq summary:hover, .s-stats .faq summary:focus-visible { color: var(--ink); }
 .s-stats .faq h2 { margin: 0; font-size: .9375rem; font-weight: 500; color: inherit; }
-.s-stats .faq p { margin: .25rem 0 0 calc(25% + .1875rem); max-width: 38.75rem; font-size: .9375rem; line-height: 1.45; }
+.s-stats .faq p { color: var(--ink); margin: .25rem 0 0 calc(25% + .1875rem); max-width: 38.75rem; font-size: .9375rem; line-height: 1.45; }
 
 @media (max-width: 760px) {
   .s-stats { padding: calc(var(--bar) + 36px) 20px 56px; font-size: 15px; }

@@ -59,7 +59,7 @@
 }
 #page .topbar .menu a:active { opacity: .5; }
 /* Statistics, set apart from the sections: a little grey */
-#page .topbar .menu li.dim a { color: rgba(233, 233, 233, .5); }
+#page .topbar .menu li.dim a { color: rgba(233, 233, 233, .72); }
 .topbar .menu a > span { display: block; overflow: hidden; }
 .topbar .menu a > span > span {
   display: inline-block; transform: translateY(105%); transition: transform .3s var(--eo);

@@ -215,7 +215,7 @@ export function StatsView() {
       <footer className="faq">
         <details>
           <summary><h2>How does this work?</h2></summary>
-          <p>Visits are counted through Vercel, the service that hosts this site. It notes the city each visit comes from and nothing about who you are: no cookies, no IP addresses kept.</p>
+          <p>These statistics are tracked through my hosting service, Vercel. It’s kinda fun to see who’s visiting, and from where! To get this data, no cookies or IP addresses are involved.</p>
         </details>
       </footer>
     </div>
