@@ -11,15 +11,6 @@
 .s-proj .pt { position: relative; display: block; width: .5rem; height: .5rem; visibility: hidden; }
 .s-proj .u { grid-row: 1 / 7; display: grid; grid-template-rows: subgrid; row-gap: .75rem; align-items: start; }
 .s-proj .fr { margin-bottom: .3rem; }
-.s-proj .q { display: grid; place-items: center; width: 100%; background: var(--tile); }
-
-/* the open slot: frame in its first column, the words beside it, on the frame's foot */
-.s-proj .sn.wide { grid-template-columns: subgrid; }
-.s-proj .sn.wide > .pt { grid-column: 1; grid-row: 1; }
-.s-proj .sn.wide > .fr { grid-column: 1; grid-row: 2; }
-.s-proj .sn.wide > .cap { grid-column: 2 / -1; grid-row: 2; align-self: end; padding-bottom: .3rem; }
-.s-proj .cap { display: flex; flex-direction: column; gap: .25rem; }
-.s-proj .cw { font-size: 2.5rem; line-height: 1; letter-spacing: -.015em; }
 
 /* reveal, row by row, in two beats like Involvements (motion only). A row's cards get .on together once its pictures
    are decoded, each card .12s after the one to its left (--j).
@@ -32,7 +23,7 @@
   opacity: 0; transform: translateY(.75rem);
   transition: transform .75s var(--eo) calc(var(--c) + var(--k, 0) * .07s), opacity .6s var(--p2o) calc(var(--c) + var(--k, 0) * .07s);
 }
-.s-proj .hd, .s-proj .cap { --k: 0; } .s-proj .bl { --k: 1; } .s-proj .lks { --k: 2; } .s-proj .tg { --k: 3; }
+.s-proj .hd { --k: 0; } .s-proj .bl { --k: 1; } .s-proj .lks { --k: 2; } .s-proj .tg { --k: 3; }
 .s-proj.arm .u.on > * { opacity: 1; transform: none; }
 
 /* card head: the title 1.25rem / 600 over the role, centred beside a 2.25rem logo */

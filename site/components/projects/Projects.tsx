@@ -2,14 +2,14 @@
 
 /* Projects & ventures: rows of four cards, each a 2:1 frame (screenshots letterboxed, never cropped), then a head
    (logo, title, role), the description with its stats as a sentence, the links, and the tags in grey. The rows are
-   subgrids, so every part lines up across a row. A "Coming soon..." slot always ends the list (desktop only).
+   subgrids, so every part lines up across a row.
    Reveal (desktop, motion allowed), row by row like Involvements: once a row reaches 92% of the window and its pictures
    are decoded (or after 1.5s), each card's photo rises in first, then its head, description, links and tags follow in
    order (projects.css).
    Phones show their own layout instead (PhoneProjects). */
 
 import { useEffect, useRef, type CSSProperties } from 'react';
-import { comingSoon, projects, type Project } from '@/content/site';
+import { projects, type Project } from '@/content/site';
 import { Logo, Pic } from '@/components/media/Pic';
 import { SectionTitle } from '@/components/text/Line';
 import { motionOn } from '@/lib/motion/env';
@@ -42,24 +42,11 @@ function Card({ p, j }: { p: Project; j: number }) {
   );
 }
 
-/* the open slot spans the columns its row leaves: frame in its first column, the words beside it when there is room */
-function ComingSoon({ j }: { j: number }) {
-  const wide = PER_ROW - j > 1;
-  return (
-    <article className={`u sn${wide ? ' wide' : ''}`} style={{ gridColumn: `${j + 1}/${PER_ROW + 1}`, '--j': j } as CSSProperties}>
-      <i className="pt desk" aria-hidden="true" />
-      <div className="fr"><span className="q" style={{ aspectRatio: FRAME }}><span className="h3 dim">{comingSoon.mark}</span></span></div>
-      <h3 className="cap"><span className={wide ? 'cw' : 'ti'}>{comingSoon.text}</span></h3>
-    </article>
-  );
-}
-
 export function Projects() {
   const root = useRef<HTMLElement>(null);
-  /* the cards, then the open slot, four to a row */
-  const items: (Project | null)[] = [...projects, null];
-  const rows: (Project | null)[][] = [];
-  for (let i = 0; i < items.length; i += PER_ROW) rows.push(items.slice(i, i + PER_ROW));
+  /* the cards, four to a row */
+  const rows: Project[][] = [];
+  for (let i = 0; i < projects.length; i += PER_ROW) rows.push(projects.slice(i, i + PER_ROW));
 
   useEffect(() => {
     const el = root.current;
@@ -97,7 +84,7 @@ export function Projects() {
         {rows.map((r, i) => (
           <div className="rw" key={i}>
             <span className="ln desk" aria-hidden="true" />
-            {r.map((p, j) => (p ? <Card key={p.title} p={p} j={j} /> : <ComingSoon key="soon" j={j} />))}
+            {r.map((p, j) => <Card key={p.title} p={p} j={j} />)}
           </div>
         ))}
       </div>

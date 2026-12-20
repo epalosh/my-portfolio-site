@@ -105,7 +105,7 @@ export const involvements: Involvement[] = [
 export const about =
   'Hi, I’m Ethan Palosh, a software engineer who loves building at the frontier of technology. I’m currently finishing my B.S. and M.S. in Computer Engineering & Computer Science. Outside of work, you’ll find me eating food, taking pictures, playing racket sports, or diving into whatever hobby has my attention that month (lately, it’s been building AI agent competitions).';
 
-/* ---------- projects & ventures, in display order; the "coming soon" slot always ends the list ---------- */
+/* ---------- projects & ventures, in display order ---------- */
 export type Project = {
   title: string; role: string; sub?: string; shot: Shot; logo: StaticImageData; blurb: string; stats: string[]; tags: string[];
   links: { label: string; href: string }[];
@@ -137,7 +137,6 @@ export const projects: Project[] = [
     links: [{ label: 'App Store', href: 'https://apps.apple.com/us/app/detailer-stay-connected/id6504883187' }, { label: 'GitHub', href: 'https://github.com/epalosh/Detailer_Public' }],
   },
 ];
-export const comingSoon = { mark: '?', text: 'Coming soon...' };
 
 /* ---------- /experience: a plain text page of what was done in each role. Not linked from the home page; listed in
    the sitemap so search engines and AI readers find it. Copy is Ethan's, from his resume. ---------- */
