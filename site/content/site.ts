@@ -152,5 +152,5 @@ export const site = {
   updated: '2026-12-19',
   title: 'Ethan Palosh | Software Engineer',
   description:
-    'Full-stack software engineer with experience working on enterprise and consumer software. My particular interests include applied AI and frontier technologies. Additional expertise in embedded systems & robotics.',
+    'Ethan Palosh is a software engineer interested in applied AI and frontier technology for the physical world. Previously at a startup, Nominal, and at Microsoft.',
 };
