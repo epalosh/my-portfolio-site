@@ -6,7 +6,14 @@
 
 const MARK = /[^]*/g; /* ChatGPT inline citation markers */
 const PUA = /[-]/g;
-const clean = (s) => s.replace(MARK, '').replace(PUA, '').trim();
+const clean = (s) => s.replace(MARK, '').replace(PUA, '').replace(/<Cite\b[^>]*\/>/g, '').replace(/ +\n/g, '\n').trim();
+
+/* every object anywhere under v for which test() holds */
+function walk(v, test, out = []) {
+  if (Array.isArray(v)) v.forEach((x) => walk(x, test, out));
+  else if (v && typeof v === 'object') { if (test(v)) out.push(v); Object.values(v).forEach((x) => walk(x, test, out)); }
+  return out;
+}
 
 /* every {url,title} object anywhere under v */
 function links(v, out = []) {
@@ -33,18 +40,24 @@ function chatgptQueries(raw) {
 }
 
 function chatgpt(j, raw) {
-  /* the answer: the last assistant text message on the branch the page shows */
+  /* the answer: the last assistant text message on the branch the page shows. Older responses carry a tree
+     (mapping + current_node); newer ones (late 2026) a flat `messages` list in order. */
   const chain = [];
-  for (let id = j.current_node; id && j.mapping[id]; id = j.mapping[id].parent) chain.unshift(j.mapping[id].message);
+  if (j.mapping) for (let id = j.current_node; id && j.mapping[id]; id = j.mapping[id].parent) chain.unshift(j.mapping[id].message);
+  else chain.push(...j.messages);
   const msgs = chain.filter(Boolean);
   const answer = [...msgs].reverse().find((m) => m.author?.role === 'assistant' && m.content?.content_type === 'text' && (m.recipient ?? 'all') === 'all' && m.content.parts?.some((p) => typeof p === 'string' && p.trim()));
   const meta = msgs.filter((m) => m.author?.role !== 'user').map((m) => m.metadata ?? {});
+  /* newer format: citations are Cite/Link components of the rendered answer; searches are web_search steps in the
+     reasoning, each with its queries and the sources it returned */
+  const comps = walk(meta, (o) => o.componentName && o.state).filter((c) => /^(Cite|Link)$/.test(c.componentName));
+  const steps = walk(meta, (o) => o.type === 'web_search' && Array.isArray(o.queries));
   return {
-    app: 'chatgpt',
+    app: 'chatgpt', partial: answer?.status === 'in_progress',
     text: clean((answer?.content.parts ?? []).filter((p) => typeof p === 'string').join('\n')),
-    queries: chatgptQueries(raw),
-    citations: dedupe(meta.flatMap((m) => links([m.content_references, m.citations]))),
-    results: dedupe(meta.flatMap((m) => links([m.search_result_groups, m.content_references, m.citations]))),
+    queries: [...new Set([...chatgptQueries(raw), ...steps.flatMap((s) => s.queries)])],
+    citations: dedupe(meta.flatMap((m) => links([m.content_references, m.citations])).concat(links(comps.map((c) => c.state)))),
+    results: dedupe(meta.flatMap((m) => links([m.search_result_groups, m.content_references, m.citations])).concat(links(steps.map((s) => s.resources)))),
   };
 }
 
@@ -57,14 +70,23 @@ function claude(j) {
   return {
     app: 'claude', text: clean(text), queries,
     citations: dedupe(blocks.filter((b) => b.type === 'text').flatMap((b) => links(b.citations ?? []))),
-    results: dedupe(blocks.filter((b) => b.type === 'tool_result').flatMap((b) => links(b.content ?? []))),
+    /* results come as {url,title} objects, or (late 2026) as text blocks of "title\nurl" pairs */
+    results: dedupe([
+      /* pages it opened (web fetch) */
+      ...blocks.filter((b) => b.type === 'tool_use' && /fetch/i.test(b.name ?? '') && /^https?:/.test(b.input?.url ?? '')).map((b) => ({ url: b.input.url, title: 'opened' })),
+      ...blocks.filter((b) => b.type === 'tool_result').flatMap((b) => [
+      ...links(b.content ?? []),
+      ...(Array.isArray(b.content) ? b.content : []).filter((c) => typeof c?.text === 'string')
+        .flatMap((c) => [...c.text.matchAll(/(?:^|\n)([^\n]*)\nhttps?:\/\/(\S+)/g)].map((m) => ({ url: m[0].slice(m[0].indexOf('http')).trim(), title: m[1].trim() }))),
+      ]),
+    ]),
   };
 }
 
 export function parseCapture(raw) {
   let j = null;
   if (raw.trim().startsWith('{')) try { j = JSON.parse(raw); } catch {}
-  if (j?.mapping) return chatgpt(j, raw);
+  if (j?.mapping || (Array.isArray(j?.messages) && 'conversation_id' in j)) return chatgpt(j, raw);
   if (j?.chat_messages) return claude(j);
   /* plain answer text (copied with the app's copy button): no searches, links only as written */
   const urls = [...raw.matchAll(/https?:\/\/[^\s)\]>"']+/g)].map((m) => ({ url: m[0].replace(/[.,;]$/, ''), title: '' }));

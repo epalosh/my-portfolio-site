@@ -26,12 +26,23 @@ export function history() {
   return readFileSync(f, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
 }
 
-/* minimal .env loader (seo/.env, never committed) */
+/* minimal .env loader (seo/.env, never committed). In a git worktree without its own seo/.env, the main checkout's is
+   used, so keys live in one place and outlive worktrees. */
 export function loadEnv() {
-  const f = new URL('../.env', import.meta.url);
+  let f = new URL('../.env', import.meta.url);
+  if (!existsSync(f)) {
+    try {
+      const common = execSync('git rev-parse --path-format=absolute --git-common-dir', { cwd: new URL('..', import.meta.url), stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
+      f = new URL(`file://${common.replace(/\/\.git\/?$/, '')}/seo/.env`);
+    } catch { return; }
+  }
   if (!existsSync(f)) return;
   for (const line of readFileSync(f, 'utf8').split('\n')) {
     const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/);
-    if (m && !process.env[m[1]]) process.env[m[1]] = m[2].replace(/^["']|["']$/g, '');
+    if (!m || process.env[m[1]]) continue;
+    /* KEY="value" keeps everything inside the quotes; KEY=value   # note drops the trailing comment */
+    const q = m[2].match(/^(["'])(.*)\1/);
+    const v = q ? q[2] : m[2].replace(/(^|\s)#.*$/, '').trim();
+    if (v) process.env[m[1]] = v;
   }
 }

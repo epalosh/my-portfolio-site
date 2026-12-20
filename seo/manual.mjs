@@ -25,10 +25,11 @@ if (cmd === 'prompt') {
   const raw = readFileSync(file ?? 0, 'utf8');
   const r = parseCapture(raw);
   if (!r.text) { console.log(`Found no answer in what was pasted (read as: ${r.app}). Copy the conversation response again, or the answer text.`); process.exit(1); }
+  if (r.partial) console.log('\n  ⚠ copied while the answer was still being written: reload once it has finished and copy again for the full answer');
   const s = score(p, r);
   const visible = s.mentioned || s.citedOwn;
   console.log(`\n${app} · ${p.id} (${p.tier}) · read as ${r.app}`);
-  console.log(`  named ${s.mentioned ? `yes${s.pos ? `, item ${s.pos} of ${s.listLength}` : ''}` : 'no'} · your pages cited ${s.citedOwn ? s.citedKinds.join(', ') : 'no'}${s.factRecall != null ? ` · facts ${Math.round(s.factRecall * 100)}% (missed: ${s.factMisses.join(', ') || 'none'})` : ''}`);
+  console.log(`  named ${s.mentioned ? `yes${s.pos && /niche|broad/.test(p.tier) ? `, item ${s.pos} of ${s.listLength}` : ''}` : 'no'} · your pages cited ${s.citedOwn ? s.citedKinds.join(', ') : 'no'}${s.factRecall != null ? ` · facts ${Math.round(s.factRecall * 100)}% (missed: ${s.factMisses.join(', ') || 'none'})` : ''}`);
   if (r.queries.length) { console.log(`\n  Searches it ran (${r.queries.length}):`); r.queries.forEach((q) => console.log(`   · ${q}`)); }
   else if (r.app === 'text') console.log('\n  (answer text only: copy the conversation response from the Network tab to see its searches)');
   const cited = [...new Set(r.citations.map((c) => { try { return new URL(c.url).hostname.replace(/^www\./, ''); } catch { return null; } }).filter(Boolean))];
@@ -56,7 +57,8 @@ For each prompt
   1. Copy it: node manual.mjs prompt <id>   (or ask Claude Code to). New chat, paste, send, wait for the full answer.
   2. Reload the page (⌘R). In Network, type the filter:
        ChatGPT: backend-api/conversation      pick the one ending in the chat's id
-       Claude:  chat_conversations            pick the one with tree=True
+       Claude:  the chat's id                pick chat_conversations/<id>?tree=True, Copy URL, open it in a new tab with
+                                              &render_all_tools=true added (or ask Claude Code for it), ⌘A ⌘C
   3. Right-click it → Copy → Copy response.
   4. Run: pbpaste | node manual.mjs add <chatgpt|claude> <id>   (or tell Claude Code "chatgpt e1", and it runs this).
   Asked in the phone or desktop app? Open the same chat on the website afterwards and do steps 2–4. Or copy just the
