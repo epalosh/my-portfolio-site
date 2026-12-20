@@ -24,6 +24,8 @@ const nextConfig: NextConfig = {
       { source: '/archive', destination: '/', permanent: false },
       /* old path still linked from usc.so (USC Explore) */
       { source: '/grad', destination: '/', permanent: true },
+      /* the old resume path, still linked from the archived v1.0/v2.0 sites and old resumes */
+      { source: '/resume', destination: '/experience', permanent: true },
       { source: '/Detailer', destination: '/archive/detailer/', permanent: true },
       { source: '/Detailer/', destination: '/archive/detailer/', permanent: true },
       { source: '/satori-prod-demo', destination: '/archive/satori-prod-demo/', permanent: true },
