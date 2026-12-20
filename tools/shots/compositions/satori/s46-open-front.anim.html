@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/kit/kit.css"><link rel="stylesheet" href="/compositions/satori/laptop.css">
+<body data-duration="8000" data-fps="60" data-poster="4800"><div class="stage plate-brand" id="stage" style="--gy:52%"><div class="world" id="world"></div></div>
+<script src="/compositions/satori/laptop.js"></script>
+<script>
+// Front-on: the lid rises, the screen wakes on the throughput dashboard, the camera eases in; then it all reverses.
+const E = Laptop.ease;
+const lp = Laptop.create(world, { screen: '<img src="/src/satori/module1-dark.png" width="1440" height="900">', lid: 0, on: 0, grid: { cell: 150, outer: 40 } });
+const A = { yaw: 0, pitch: 16, dist: 6200, target: [0, -60, 0], lens: 3000, y: 20 };
+const B = { yaw: 0, pitch: 9, dist: 4900, target: [0, -470, -220], lens: 3000, y: 50 };
+window.seek = async (t) => {
+  const lid = 108 * (E.io(E.seg(t, 400, 2800)) - E.io(E.seg(t, 6000, 7700)));
+  lp.setLid(lid);
+  lp.setOn(Math.max(0, E.out(E.seg(t, 2200, 3200)) - E.io(E.seg(t, 5800, 6400))));
+  Laptop.camera(stage, world, Laptop.lerpCam(A, B, E.io(E.seg(t, 300, 3600)) - E.io(E.seg(t, 5700, 7900))));
+};
+seek(4800);
+</script>

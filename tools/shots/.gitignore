@@ -1,0 +1,12 @@
+# tooling installs and model weights
+node_modules/
+.venv/
+*.pt
+*.task
+# render scratch and outputs (regenerate with render.mjs / render-anim.mjs)
+.frames/
+out/
+retired/
+review.html
+# source material stays local: captures, stock photos, supplied photos and wallpapers (licences vary), videos
+src/

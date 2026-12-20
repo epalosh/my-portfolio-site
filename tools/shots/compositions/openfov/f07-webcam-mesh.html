@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/kit/kit.css">
+<style>
+  .ro { position:absolute; right:96px; top:50%; transform:translateY(-50%); font-family:var(--mono); font-size:24px; line-height:1.5; color:#E9E9E9; white-space:pre; text-align:left }
+  .ro i { font-style:normal; color:rgba(233,233,233,.45) }
+</style>
+<body data-wait="1"><div class="plate">
+  <svg id="s" style="position:absolute;inset:0" width="1200" height="600"></svg>
+  <div class="ro" id="ro"></div>
+</div>
+<script type="module">
+import { mk, getJSON, mesh } from '/compositions/openfov/of.js';
+const src = '/src/stock/u-1620855522342-de6d0ad7c3d7.jpg';
+const d = await getJSON(src + '.face.json');
+const crop = [144, 150, 2240, 1120], [cx, cy, cw, ch] = crop;
+const svg = document.getElementById('s'); svg.setAttribute('viewBox', crop.join(' ')); svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+// mirrored like the app's camera preview
+const g = mk('g', { transform: `translate(${2 * cx + cw} 0) scale(-1 1)` }, svg);
+mk('image', { href: src, x: 0, y: 0, width: d.w, height: d.h, style: 'filter:grayscale(1) brightness(.36) contrast(1.25)' }, g);
+await mesh(mk('g', {}, g), d, { edges: 'tess', color: '#52C4AE', width: 1.1, edgeOpacity: .8, contours: { color: '#A7F0E0', width: 2.6 } });
+const f = (v) => ((v >= 0 ? '+' : '-') + Math.abs(v).toFixed(2)).padStart(7) + '°';
+document.getElementById('ro').innerHTML = `<i>yaw  </i> ${f(d.yaw)}\n<i>pitch</i> ${f(d.pitch)}\n<i>roll </i> ${f(d.roll)}`;
+await document.fonts.ready; delete document.body.dataset.wait;
+</script>

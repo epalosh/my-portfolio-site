@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/kit/kit.css"><link rel="stylesheet" href="/src/detailer/r2.css">
+<body data-wait="1" data-duration="7000" data-fps="60" data-poster="2600"><div class="plate dark" id="plate">
+<div style="position:absolute;left:300px;top:0;width:600px;height:600px;background:radial-gradient(50% 50% at 50% 52%, rgba(113,90,196,.5), rgba(113,90,196,0))"></div></div>
+<script type="module">
+import { makeStage, makePhone, nav, bezier, seg, lerp } from '/src/detailer/phone3d.js';
+const plate = document.getElementById('plate');
+const stage = makeStage(plate, { perspective: 1500 });
+const sh = { color: 'rgba(0,0,0,.7)', blur: 36 };
+const scr = ['dashboard', 'reflect', 'compose'];
+const A = makePhone(stage, { w: 258, screens: scr, shadow: sh });
+const B = makePhone(stage, { w: 258, screens: scr, shadow: sh });
+await Promise.all([A.ready(), B.ready()]);
+const T = 7000;
+const easeOut = bezier(.16, 1, .3, 1), easeIn = bezier(.55, 0, .8, .25);
+const seq = ['dashboard', { s: 'reflect', at: 2000 }, { s: 'compose', at: 3900 }];
+// one phone's life in local time u (ms): swing in 200..1700, live, swing out T-900..T+500
+function pose(P, u) {
+  if (u < 150 || u > T + 520) { P.el.style.display = 'none'; P.setPose({ x: -2000 }); return; }
+  P.el.style.display = '';
+  const pin = easeOut(seg(u, 200, 1700)), pout = easeIn(seg(u, T - 900, T + 500));
+  const a = Math.PI * 2 * u / T;
+  let x = lerp(1520, 600, pin) + lerp(0, -1000, pout);
+  let ry = lerp(-75, 0, pin) + lerp(0, 70, pout) - 10 * Math.sin(a) * (1 - pout);
+  let rz = lerp(10, 0, pin) + lerp(0, -8, pout);
+  P.setPose({ x, y: 305 + 6 * Math.sin(a * 2), ry, rx: 6 + 2 * Math.sin(a), rz, z: lerp(-200, 0, pin) + lerp(0, -200, pout) });
+  nav(P, seq, u, 650);
+}
+window.seek = async (t) => { pose(A, t); pose(B, t + T); };
+await window.seek(2600);
+delete document.body.dataset.wait;
+</script>

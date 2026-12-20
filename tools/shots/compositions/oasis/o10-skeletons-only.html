@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/kit/kit.css"><link rel="stylesheet" href="/src/oasis/ui.css">
+<style>.pn{position:absolute;overflow:visible}.pn svg{overflow:visible}</style>
+<body data-wait="1"><div class="plate">
+  <div class="pn" id="a" style="left:106px;top:72px;width:330px;height:456px"></div>
+  <div class="pn" id="b" style="left:426px;top:328px;width:620px;height:200px"></div>
+  <div style="position:absolute;left:72px;right:72px;top:528px;border-top:1px solid var(--line)"></div>
+</div>
+<script type="module">
+import { scene } from '/kit/overlay.js'; import { mount, notif } from '/src/oasis/ui.js';
+const RUG='/src/stock/u-1758612898047-0647750d6dd9.jpg', VAC='/src/stock/u-1758691030988-c7c55ab2ba18.jpg', DEMO='/src/oasis/frames/f16.png';
+const G='grayscale(.85) brightness(.62) contrast(1.05)', RED='#FF453A', TEAL='#5EEAD4';
+const FALL={ color: TEAL, boxColor: RED, label: 'FALL DETECTED', labelInk: '#fff', only:[0] };
+await scene(a, { src: VAC, crop: [1365, 175, 868, 1200], grade: 'opacity(0)', pose: { label: 'PERSON 0.93', color: TEAL, lineW: 9.4, dot: 11.2, labelSize: 34 } });
+await scene(b, { src: DEMO, crop: [545, 415, 390, 126], grade: 'opacity(0)', pose: { ...FALL, lineW: 5, dot: 6, labelSize: 18 } });
+delete document.body.dataset.wait;
+</script>

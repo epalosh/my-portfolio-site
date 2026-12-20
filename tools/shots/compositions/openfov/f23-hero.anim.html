@@ -1,0 +1,44 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/compositions/openfov/brand.css">
+<!-- openfov.com's hero recomposed at 2:1: the site's header, headline, release panel and monitor, with its real
+     text, fonts and colours (src/openfov/site/site.css); the monitor plays the real demo loop. -->
+<style>
+  .hdr { position:absolute; left:0; top:0; width:1200px; height:56px; border-bottom:1px solid var(--line); background:linear-gradient(#081214c7, #050505b8);
+    display:flex; align-items:center; justify-content:space-between; padding:0 56px; }
+  .hdr::after { content:''; position:absolute; left:0; right:0; bottom:-1px; height:1px; opacity:.6; background:linear-gradient(90deg, #0000, #40c4c459 30%, #40c4c48c 50%, #40c4c459 70%, #0000); }
+  .gh { display:inline-flex; align-items:center; gap:7px; font-size:13px; color:var(--ink-dim); }
+  .gh svg { width:15px; height:15px; }
+  h1 { position:absolute; left:56px; top:108px; font-family:var(--display); font-weight:700; font-size:46px; line-height:1; letter-spacing:-.03em; color:var(--ink); }
+  h1 em { font-style:normal; font-weight:500; color:var(--ink-mute); }
+  .lede { position:absolute; left:56px; top:268px; width:400px; font-size:16px; line-height:26px; color:var(--ink-dim); }
+  .actions { left:56px; top:378px; width:420px; padding:18px 22px; display:flex; flex-direction:column; gap:14px; }
+  .rl { display:flex; justify-content:space-between; padding-bottom:12px; border-bottom:1px solid var(--line); font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-mute); }
+  .rl .v { font-family:var(--mono); color:var(--ink-dim); }
+  .dl { display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:14px; padding:15px 18px; background:var(--ink); color:var(--bg); font-size:15px; font-weight:600; letter-spacing:-.005em; box-shadow:0 8px 24px -8px #ffffff2e; }
+  .dl svg { width:16px; height:16px; } .dl .ar { width:14px; height:14px; }
+  .src { display:flex; align-items:center; gap:10px; font-size:12px; font-weight:500; color:var(--ink-dim); }
+  .src svg { width:14px; height:14px; } .src .ext { width:10px; height:10px; margin-left:auto; opacity:.5; }
+</style>
+<body data-wait="1" data-duration="6000" data-fps="30"><div class="stage">
+  <div class="aurora"></div><div class="dots"></div>
+  <div class="hdr"><span class="brand-mark"><img src="/src/openfov/site/logo.png" alt=""><span>OpenFOV</span></span>
+    <span class="gh"><svg viewBox="0 0 16 16" fill="currentColor"><path id="ghp" d="M8 .5C3.77.5.5 3.77.5 8c0 3.39 2.2 6.26 5.24 7.27.38.07.52-.17.52-.37 0-.18 0-.66-.01-1.3-2.13.46-2.58-1.03-2.58-1.03-.35-.89-.85-1.13-.85-1.13-.7-.47.05-.46.05-.46.77.05 1.18.79 1.18.79.68 1.17 1.79.83 2.23.64.07-.5.27-.84.49-1.03-1.71-.19-3.5-.85-3.5-3.8 0-.84.3-1.53.79-2.07-.08-.19-.34-.97.07-2.03 0 0 .65-.21 2.12.79.62-.17 1.27-.26 1.93-.26.65 0 1.31.09 1.93.26 1.47-1 2.11-.79 2.11-.79.42 1.06.16 1.84.08 2.03.49.54.79 1.23.79 2.07 0 2.96-1.8 3.61-3.51 3.79.28.24.52.71.52 1.43 0 1.04-.01 1.87-.01 2.13 0 .2.14.45.53.37C13.31 14.26 15.5 11.39 15.5 8 15.5 3.77 12.23.5 8 .5Z"/></svg>GitHub</span></div>
+  <h1>Webcam head<br>tracking<br><em>for iRacing.</em></h1>
+  <p class="lede">OpenFOV uses your webcam to control iRacing’s in‑game FOV. Unlocks VR‑style functionality for your monitor!</p>
+  <div class="panel actions">
+    <div class="rl"><span>Latest release</span><span class="v">v0.2.2</span></div>
+    <div class="dl"><svg viewBox="0 0 14 14" fill="currentColor"><rect width="6.4" height="6.4"/><rect x="7.6" width="6.4" height="6.4"/><rect y="7.6" width="6.4" height="6.4"/><rect x="7.6" y="7.6" width="6.4" height="6.4"/></svg><span>Download for Windows</span><svg class="ar" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10m0 0-4-4m4 4-4 4"/></svg></div>
+    <div class="src"><svg viewBox="0 0 16 16" fill="currentColor"><use href="#ghp"/></svg>View source on GitHub<svg class="ext" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 2h6v6M10 2 3 9"/></svg></div>
+  </div>
+  <div class="monitor" style="left:508px;top:118px;width:640px">
+    <div class="monitor-frame"><div class="monitor-bezel-top"></div><div class="monitor-screen"><canvas id="c"></canvas><div class="monitor-glare"></div></div></div>
+    <div class="monitor-neck"></div><div class="monitor-base"></div><div class="monitor-shadow"></div>
+  </div>
+</div>
+<script type="module">
+import { LOOPS, player, durationMs } from '/compositions/openfov/of-video.js';
+const L = LOOPS[new URLSearchParams(location.search).get('loop') || 'run2Left'];
+document.body.dataset.duration = durationMs(L); document.body.dataset.poster = L.poster;
+const p = await player(L, [{ canvas: document.getElementById('c'), sx: 0, sy: 0, sw: 1280, sh: 720 }]);
+window.seek = async (t) => { await p.draw(Math.round(t * 30 / 1000)); };
+await window.seek(L.poster); await document.fonts.ready; delete document.body.dataset.wait;
+</script>

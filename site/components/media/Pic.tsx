@@ -1,10 +1,12 @@
 /* Media. Photos crop only inside their allowed range, around their focal point.
-   Screenshots are never cropped: native ratio, or letterboxed into a frame on their own edge colour. */
+   Screenshots are never cropped: native ratio, or letterboxed into a frame on their own edge colour. A screenshot may
+   carry a muted loop (same 2:1 frame) that plays over its still when motion is allowed. */
 
 import Image from 'next/image';
 import type { CSSProperties, HTMLAttributes } from 'react';
 import type { StaticImageData } from 'next/image';
 import type { Media } from '@/content/site';
+import { Loop } from './Loop';
 
 type PicProps = {
   media: Media;
@@ -41,6 +43,7 @@ export function Pic({ media, r, frame, sizes, eager, className, alt }: PicProps)
         loading={eager ? 'eager' : 'lazy'}
         style={media.kind === 'photo' ? { objectPosition: `${media.fx}% ${media.fy}%` } : undefined}
       />
+      {media.kind === 'shot' && media.loop && <Loop src={media.loop} />}
     </span>
   );
 }

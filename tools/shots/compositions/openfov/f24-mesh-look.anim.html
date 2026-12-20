@@ -1,0 +1,47 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/compositions/openfov/brand.css">
+<!-- Round-1 f02 brought to life: the real per-frame MediaPipe face mesh and yaw (left) driving the iRacing view (right). -->
+<style>
+  #mesh { position:absolute; left:64px; top:64px; width:300px; height:340px; }
+  .ro { position:absolute; left:64px; top:428px; }
+  .ro b { display:block; margin-top:8px; font-family:var(--mono); font-weight:400; font-size:54px; letter-spacing:-.03em; color:var(--ink); font-variant-numeric:tabular-nums; }
+  .card { position:absolute; left:412px; top:64px; width:724px; height:472px; overflow:hidden; border:1px solid #2a3a3c; border-radius:6px; background:#000;
+    box-shadow:0 0 0 1px #40c4c40a, 0 10px 40px -10px #40c4c438; }
+  .card canvas { position:absolute; inset:0; width:100%; height:100%; }
+  .bar { position:absolute; left:64px; top:528px; width:300px; height:8px; }
+</style>
+<body data-wait="1" data-duration="6000" data-fps="30"><div class="stage">
+  <div class="aurora"></div><div class="dots"></div>
+  <svg id="mesh"></svg>
+  <div class="ro"><span class="label">Head yaw</span><b id="yaw"></b></div>
+  <svg class="bar" id="bar" viewBox="0 0 300 8"></svg>
+  <div class="card"><canvas id="game"></canvas></div>
+</div>
+<script type="module">
+import { LOOPS, player, durationMs, face, poseAt, frameAt, fmtYaw } from '/compositions/openfov/of-video.js';
+import { mk, edges } from '/compositions/openfov/of.js';
+const L = LOOPS[new URLSearchParams(location.search).get('loop') || 'run2Left'];
+document.body.dataset.duration = durationMs(L); document.body.dataset.poster = L.poster;
+const fd = await face(), E = await edges(), N = L.k1 - L.k0;
+// one fixed viewBox for the whole loop (union of every frame's face box), so the mesh moves as the head does
+let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+for (let i = 0; i < N; i++) for (const [x, y] of poseAt(fd, frameAt(L, i)).pts) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+const H = (y1 - y0) * 1.04, W = H * 300 / 340, cx = (x0 + x1) / 2, ms = document.getElementById('mesh');
+ms.setAttribute('viewBox', `${cx - W / 2} ${y0 - H * .02} ${W} ${H}`);
+const sw = H / 340;
+const tess = mk('path', { fill: 'none', stroke: '#40c4c4', 'stroke-width': .9 * sw, opacity: .6, 'stroke-linejoin': 'round' }, ms);
+const cont = mk('path', { fill: 'none', stroke: '#a6ecec', 'stroke-width': 2.2 * sw, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, ms);
+const path = (P, list) => { let s = ''; for (const [a, b] of list) s += `M${P[a][0].toFixed(2)} ${P[a][1].toFixed(2)}L${P[b][0].toFixed(2)} ${P[b][1].toFixed(2)}`; return s; };
+// yaw bar: ±35° scale, centre tick, teal fill from centre
+const bar = document.getElementById('bar');
+mk('rect', { x: 0, y: 3, width: 300, height: 2, fill: '#1c1c1c' }, bar); mk('rect', { x: 149.5, y: 0, width: 1, height: 8, fill: '#5a5a5a' }, bar);
+const fill = mk('rect', { y: 3, height: 2, fill: '#40c4c4' }, bar), knob = mk('circle', { cy: 4, r: 4, fill: '#40c4c4' }, bar);
+const p = await player(L, [{ canvas: document.getElementById('game'), sx: 478, sy: 100, sw: 770, sh: 502 }]);
+window.seek = async (t) => {
+  const f = await p.draw(Math.round(t * 30 / 1000)), q = poseAt(fd, f);
+  tess.setAttribute('d', path(q.pts, E.tess)); cont.setAttribute('d', path(q.pts, E.contours));
+  document.getElementById('yaw').textContent = fmtYaw(q.yaw);
+  const x = 150 + Math.max(-1, Math.min(1, q.yaw / 35)) * 146;
+  fill.setAttribute('x', Math.min(150, x)); fill.setAttribute('width', Math.abs(x - 150)); knob.setAttribute('cx', x);
+};
+await window.seek(L.poster); await document.fonts.ready; delete document.body.dataset.wait;
+</script>

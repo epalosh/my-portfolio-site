@@ -1,0 +1,52 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/compositions/openfov/brand.css">
+<!-- The demo recomposed: webcam (with OpenFOV's own landmark preview) + the iRacing view it drives, clear of the
+     third-party HUD; live yaw and a scrolling yaw trace from MediaPipe run on every webcam frame. -->
+<style>
+  .card { position:absolute; overflow:hidden; border:1px solid #2a3a3c; background:#000; border-radius:6px; }
+  .card canvas { position:absolute; inset:0; width:100%; height:100%; }
+  .ro { position:absolute; left:40px; top:484px; width:308px; height:84px; }
+  .ro .label { position:absolute; left:0; top:4px; }
+  .ro b { position:absolute; left:-2px; top:22px; font-family:var(--mono); font-weight:400; font-size:46px; letter-spacing:-.03em; color:var(--ink); font-variant-numeric:tabular-nums; }
+  .ro i { position:absolute; left:170px; top:4px; font-style:normal; font-family:var(--mono); font-size:12px; letter-spacing:.06em; color:var(--teal); text-transform:uppercase; }
+  #trace { position:absolute; left:364px; top:482px; width:796px; height:88px; }
+</style>
+<body data-wait="1" data-duration="6000" data-fps="30"><div class="stage">
+  <div class="aurora"></div>
+  <div class="card" style="left:40px;top:32px;width:308px;height:436px"><canvas id="cam"></canvas></div>
+  <div class="card" style="left:364px;top:32px;width:796px;height:436px"><canvas id="game"></canvas></div>
+  <div class="ro"><span class="label">Head yaw</span><b id="yaw"></b><i id="dir"></i></div>
+  <svg id="trace"></svg>
+</div>
+<script type="module">
+import { LOOPS, player, durationMs, face, poseAt, frameAt, fmtYaw } from '/compositions/openfov/of-video.js';
+import { mk } from '/compositions/openfov/of.js';
+const L = LOOPS[new URLSearchParams(location.search).get('loop') || 'run2Left'];
+document.body.dataset.duration = durationMs(L); document.body.dataset.poster = L.poster;
+const fd = await face(), N = L.k1 - L.k0;
+const yawI = (i) => poseAt(fd, frameAt(L, i)).yaw;
+const p = await player(L, [
+  { canvas: document.getElementById('cam'), sx: 100, sy: 6, sw: 220, sh: 312 },
+  { canvas: document.getElementById('game'), sx: 452, sy: 102, sw: 828, sh: 453, filter: 'saturate(.92)' },
+]);
+// trace: last 3 s of yaw, newest at the right edge
+const svg = document.getElementById('trace'), W = 796, H = 88, win = 90, sy = (v) => H / 2 - v / 36 * (H / 2 - 6);
+svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+for (const v of [-30, 0, 30]) mk('line', { x1: 0, x2: W, y1: sy(v), y2: sy(v), stroke: v ? '#1c1c1c' : '#2a3a3c', 'stroke-dasharray': v ? '2 4' : '' }, svg);
+for (const [v, t] of [[30, 'R 30°'], [-30, 'L 30°']]) mk('text', { x: 0, y: sy(v) - 5, fill: '#5a5a5a', 'font-family': 'Geist Mono', 'font-size': 10, 'letter-spacing': '.06em' }, svg).textContent = t;
+const glow = mk('path', { fill: 'none', stroke: '#40c4c4', 'stroke-width': 6, opacity: .18, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, svg);
+const line = mk('path', { fill: 'none', stroke: '#40c4c4', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, svg);
+const dot = mk('circle', { r: 4.5, fill: '#40c4c4' }, svg), halo = mk('circle', { r: 10, fill: '#40c4c4', opacity: .2 }, svg);
+const X0 = 60, X1 = W - 12;
+window.seek = async (t) => {
+  const i = Math.round(t * 30 / 1000);
+  const f = await p.draw(i);
+  let d = '';
+  for (let j = 0; j <= win; j++) { const x = X0 + (X1 - X0) * j / win, y = sy(yawI(i - win + j)); d += (j ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); }
+  line.setAttribute('d', d); glow.setAttribute('d', d);
+  const y = poseAt(fd, f).yaw;
+  for (const c of [dot, halo]) { c.setAttribute('cx', X1); c.setAttribute('cy', sy(y)); }
+  document.getElementById('yaw').textContent = fmtYaw(y);
+  document.getElementById('dir').textContent = Math.abs(y) < 6 ? 'centre' : y < 0 ? '← looking left' : 'looking right →';
+};
+await window.seek(L.poster); await document.fonts.ready; delete document.body.dataset.wait;
+</script>

@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/kit/kit.css"><link rel="stylesheet" href="/compositions/satori/laptop.css">
+<body data-duration="8000" data-fps="60" data-poster="4600"><div class="stage plate-brand" id="stage" style="--gy:46%"><div class="world" id="world"></div></div>
+<script src="/compositions/satori/laptop.js"></script>
+<script>
+const E = Laptop.ease;
+const lp = Laptop.create(world, { screen: '<img src="/src/satori/module1-dark.png" width="1440" height="900">', lid: 0, on: 0, grid: { cell: 150 } });
+const closed = Laptop.center({ yaw: -24, pitch: 22, dist: 6600, target: [0, -120, 60], lens: 3000 }, 0, 600, 320);
+const open = Laptop.center({ yaw: -20, pitch: 15, dist: 7900, target: [0, -430, 40], lens: 3000 }, 110, 600, 300);
+window.seek = async (t) => {
+  const kOpen = E.io(E.seg(t, 500, 2900)), kClose = E.io(E.seg(t, 6100, 7700));
+  const lid = 110 * (kOpen - kClose);
+  const on = E.out(E.seg(t, 2300, 3300)) - E.io(E.seg(t, 5900, 6500));
+  lp.setLid(lid); lp.setOn(Math.max(0, on));
+  Laptop.camera(stage, world, Laptop.lerpCam(closed, open, E.io(E.seg(t, 300, 3300)) - E.io(E.seg(t, 6000, 7900))));
+};
+seek(4600);
+</script>

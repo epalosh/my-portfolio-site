@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/kit/kit.css"><link rel="stylesheet" href="/src/detailer/r2.css">
+<body data-wait="1" data-duration="8000" data-fps="60" data-poster="2000"><div class="plate glow" id="plate"></div>
+<script type="module">
+import { makeStage, makePhone } from '/src/detailer/phone3d.js';
+const plate = document.getElementById('plate');
+const stage = makeStage(plate, { perspective: 1600 });
+const sh = { color: 'rgba(10,4,30,.55)', blur: 40 };
+const L = makePhone(stage, { w: 236, screens: ['reflect'], shadow: sh });
+const R = makePhone(stage, { w: 236, screens: ['compose'], shadow: sh });
+const C = makePhone(stage, { w: 250, screens: ['dashboard'], shadow: sh });
+await Promise.all([L.ready(), R.ready(), C.ready()]);
+for (const [p, n] of [[L, 'reflect'], [R, 'compose'], [C, 'dashboard']]) { p.only(n); p.screen(n); }
+const T = 8000, TAU = Math.PI * 2;
+window.seek = async (t) => {
+  const a = TAU * t / T;
+  L.setPose({ x: 318 + 10 * Math.sin(a + 2), y: 318 + 14 * Math.sin(a + .4), z: -190, ry: 24 + 6 * Math.sin(a + 1.2), rx: 5 + 2 * Math.cos(a), rz: -3 + 1.2 * Math.sin(a) });
+  R.setPose({ x: 882 + 10 * Math.sin(a + 4), y: 318 + 14 * Math.sin(a + 3.4), z: -190, ry: -24 + 6 * Math.sin(a + 4.2), rx: 5 + 2 * Math.cos(a + 3), rz: 3 + 1.2 * Math.sin(a + 3) });
+  C.setPose({ x: 600 + 6 * Math.sin(a + 1), y: 300 + 12 * Math.sin(a + 1.9), z: 30 + 12 * Math.sin(a), ry: 9 * Math.sin(a), rx: 6 + 2 * Math.sin(2 * a), rz: .8 * Math.sin(a + 2) });
+};
+await window.seek(2000);
+delete document.body.dataset.wait;
+</script>

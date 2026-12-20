@@ -23,19 +23,20 @@ import lDetailer from '@/assets/img/l-detailer.png';
 
 /* ---------- media ----------
    A photo may be cropped to any ratio between rMin and rMax (width / height), around its focal point fx/fy (%).
-   A shot (product screenshot) is never cropped: it shows at its own ratio, or letterboxed into a frame on bg. */
+   A shot (product screenshot) is never cropped: it shows at its own ratio, or letterboxed into a frame on bg.
+   A shot may also have a loop: a muted 2:1 MP4 in public/ that plays over the still (the still is its poster). */
 export type Photo = { kind: 'photo'; src: StaticImageData; alt: string; fx: number; fy: number; rMin: number; rMax: number };
-export type Shot = { kind: 'shot'; src: StaticImageData; alt: string; bg?: string };
+export type Shot = { kind: 'shot'; src: StaticImageData; alt: string; bg?: string; loop?: string };
 export type Media = Photo | Shot;
 
 export const img = {
   portrait: { kind: 'photo', src: portrait, alt: 'Ethan Palosh', fx: 50, fy: 30, rMin: 0.75, rMax: 1 },
   racing: { kind: 'photo', src: racing, alt: 'USC Racing car on track', fx: 50, fy: 50, rMin: 1.25, rMax: 2.4 },
   lavalab: { kind: 'photo', src: lavalab, alt: 'LavaLab cohort on the beach at sunset', fx: 50, fy: 72, rMin: 1.4, rMax: 2.6 },
-  satori: { kind: 'shot', src: satori, alt: 'Satori Inference agentic data layer', bg: '#050505' },
-  openfov: { kind: 'shot', src: openfov, alt: 'OpenFOV head tracking in a sim-racing cockpit' },
-  oasis: { kind: 'shot', src: oasis, alt: 'Oasis fall detection and app' },
-  detailer: { kind: 'shot', src: detailer, alt: 'Detailer iOS app screens', bg: '#292a2f' },
+  satori: { kind: 'shot', src: satori, alt: 'Satori Inference on a laptop: a question typed in plain English becomes a manufacturing throughput dashboard', bg: '#050505', loop: '/media/satori.mp4' },
+  openfov: { kind: 'shot', src: openfov, alt: 'OpenFOV tracking a driver’s head through a webcam and turning the sim-racing view to match', bg: '#050505', loop: '/media/openfov.mp4' },
+  oasis: { kind: 'shot', src: oasis, alt: 'Oasis detecting a fall in a living room, with the pose skeleton drawn over the person and an urgent alert arriving on a phone', bg: '#0f1b22', loop: '/media/oasis.mp4' },
+  detailer: { kind: 'shot', src: detailer, alt: 'Three iPhones floating on purple, showing Detailer’s Reflect, Dashboard and Compose screens', bg: '#5b45b0', loop: '/media/detailer.mp4' },
 } satisfies Record<string, Media>;
 
 export const logos = {
@@ -104,7 +105,7 @@ export const involvements: Involvement[] = [
 export const about =
   'Hi, I’m Ethan Palosh, a software engineer who loves building at the frontier of technology. I’m currently finishing my B.S. and M.S. in Computer Engineering & Computer Science. Outside of work, you’ll find me eating food, taking pictures, playing racket sports, or diving into whatever hobby has my attention that month (lately, it’s been building AI agent competitions).';
 
-/* ---------- projects & ventures, in display order; the "coming soon" slot always ends the list ---------- */
+/* ---------- projects & ventures, in display order ---------- */
 export type Project = {
   title: string; role: string; sub?: string; shot: Shot; logo: StaticImageData; blurb: string; stats: string[]; tags: string[];
   links: { label: string; href: string }[];
@@ -136,7 +137,6 @@ export const projects: Project[] = [
     links: [{ label: 'App Store', href: 'https://apps.apple.com/us/app/detailer-stay-connected/id6504883187' }, { label: 'GitHub', href: 'https://github.com/epalosh/Detailer_Public' }],
   },
 ];
-export const comingSoon = { mark: '?', text: 'Coming soon...' };
 
 /* ---------- /experience: a plain text page of what was done in each role. Not linked from the home page; listed in
    the sitemap so search engines and AI readers find it. Copy is Ethan's, from his resume. ---------- */
@@ -236,7 +236,7 @@ export const archive = [
 export const site = {
   url: 'https://www.ethanpalosh.com',
   /* when the content last changed (sitemap lastmod, structured data dateModified): bump it with content edits */
-  updated: '2026-12-19',
+  updated: '2026-12-20',
   title: 'Ethan Palosh | Software Engineer',
   description:
     'Ethan Palosh is a software engineer interested in applied AI and frontier technology for the physical world. Previously at a startup, Nominal, and at Microsoft.',

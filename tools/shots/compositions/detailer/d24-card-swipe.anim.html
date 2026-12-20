@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/kit/kit.css"><link rel="stylesheet" href="/src/detailer/r2.css">
+<body data-wait="1" data-duration="7000" data-fps="60" data-poster="1200"><div class="plate purple" id="plate"></div>
+<script type="module">
+import { makeStage, makePhone, bezier, seg } from '/src/detailer/phone3d.js';
+const plate = document.getElementById('plate');
+const stage = makeStage(plate, { perspective: 1800, ox: 600, oy: 200 });
+const P = makePhone(stage, { w: 400, screens: ['dashboard'], shadow: { color: 'rgba(36,18,96,.5)', blur: 44 } });
+await P.ready(); P.only('dashboard'); P.screen('dashboard');
+const cards = [...P.lays.dashboard.querySelectorAll('.dcard')];
+const T = 7000, TAU = Math.PI * 2, pitch = 317.5;
+window.seek = async (t) => {
+  const a = TAU * t / T;
+  // page to the second card and back, like a paging scroll view
+  const page = bezier(.3, 0, .15, 1);
+  const p = page(seg(t, 1600, 2600)) - page(seg(t, 4700, 5700));
+  for (const c of cards) c.style.transform = `translateX(${(-pitch * p).toFixed(2)}px)`;
+  P.setPose({ x: 600, y: 478, ry: -9 * Math.sin(a), rx: 9 + 2 * Math.sin(2 * a), rz: 1.2 * Math.sin(a + 1), z: 0 });
+};
+await window.seek(1200);
+delete document.body.dataset.wait;
+</script>
