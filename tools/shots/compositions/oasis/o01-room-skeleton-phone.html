@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/kit/kit.css"><link rel="stylesheet" href="/src/oasis/ui.css">
+<body data-wait="1"><div class="plate">
+  <div id="cam" style="position:absolute;left:0;top:0;width:820px;height:600px"></div>
+  <div class="phone" style="--w:210px;left:905px;top:72px"><div class="scr" id="p"></div></div>
+</div>
+<script type="module">
+import { scene } from '/kit/overlay.js';
+import { mount } from '/src/oasis/ui.js';
+mount(document.getElementById('p'), 'home');
+await scene(document.getElementById('cam'), { src: '/src/stock/u-1758691030988-c7c55ab2ba18.jpg', crop: [700, 0, 1913, 1400],
+  grade: 'grayscale(.85) brightness(.62) contrast(1.05)', pose: { label: 'PERSON 0.93', color: '#5EEAD4' } });
+delete document.body.dataset.wait;
+</script>

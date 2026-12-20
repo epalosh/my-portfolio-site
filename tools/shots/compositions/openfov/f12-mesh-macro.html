@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/kit/kit.css">
+<style>
+  .ro { position:absolute; left:72px; bottom:72px; font-family:var(--mono); font-size:24px; line-height:1.5; color:#E9E9E9; white-space:pre }
+  .ro i { font-style:normal; color:rgba(233,233,233,.45) }
+</style>
+<body data-wait="1"><div class="plate">
+  <svg id="s" style="position:absolute;inset:0" width="1200" height="600"></svg>
+  <div class="ro" id="ro"></div>
+</div>
+<script type="module">
+import { mk, getJSON, mesh } from '/compositions/openfov/of.js';
+const src = '/src/stock/u-1620855522342-de6d0ad7c3d7.jpg';
+const d = await getJSON(src + '.face.json');
+// landmarks only, no photo; mirrored like the app preview; face fills the right of the frame
+const P = d.pts, xs = P.map(p => p[0]), ys = P.map(p => p[1]);
+const y0 = Math.min(...ys), y1 = Math.max(...ys), H = (y1 - y0) * 1.16, W = H * 2, fx = (Math.min(...xs) + Math.max(...xs)) / 2;
+const svg = document.getElementById('s'); svg.setAttribute('viewBox', `${fx - W * .66} ${y0 - H * .07} ${W} ${H}`);
+const g = mk('g', { transform: `translate(${2 * fx} 0) scale(-1 1)` }, svg);
+await mesh(g, d, { edges: 'tess', color: '#52C4AE', width: .55, edgeOpacity: .75, contours: { color: '#A7F0E0', width: 1.3 }, dots: 'all', dot: .9, dotColor: '#A7F0E0', dotOpacity: .9 });
+const f = (v) => ((v >= 0 ? '+' : '-') + Math.abs(v).toFixed(2)).padStart(7) + '°';
+document.getElementById('ro').innerHTML = `<i>yaw  </i> ${f(d.yaw)}\n<i>pitch</i> ${f(d.pitch)}\n<i>roll </i> ${f(d.roll)}`;
+await document.fonts.ready; delete document.body.dataset.wait;
+</script>

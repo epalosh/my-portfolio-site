@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/kit/kit.css"><link rel="stylesheet" href="/src/detailer/r2.css">
+<body data-wait="1" data-duration="8000" data-fps="60" data-poster="900"><div class="plate dark" id="plate">
+<div style="position:absolute;left:640px;top:0;width:520px;height:600px;background:radial-gradient(50% 45% at 50% 52%, rgba(113,90,196,.55), rgba(113,90,196,0))"></div>
+<img src="/src/detailer/logo-text.svg" style="position:absolute;left:24px;top:110px;width:620px">
+</div>
+<script type="module">
+import { makeStage, makePhone, nav } from '/src/detailer/phone3d.js';
+const plate = document.getElementById('plate');
+const stage = makeStage(plate, { perspective: 1700, ox: 880, oy: 300 });
+const P = makePhone(stage, { w: 262, screens: ['dashboard', 'reflect', 'compose', 'message'], shadow: { color: 'rgba(0,0,0,.7)', blur: 36 } });
+await P.ready();
+const T = 8000, TAU = Math.PI * 2;
+const seq = ['dashboard', { s: 'reflect', at: 1500 }, { s: 'compose', at: 3500 }, { s: 'message', at: 5500 }, { s: 'dashboard', at: 7250, dir: 'pop' }];
+window.seek = async (t) => {
+  const a = TAU * t / T;
+  P.setPose({ x: 900, y: 304, ry: -22 * Math.sin(a) - 6, rx: 6 + 2.5 * Math.sin(2 * a), rz: 1.5 * Math.sin(a + 1), z: 8 * Math.cos(2 * a) });
+  nav(P, seq, t, 650);
+};
+await window.seek(900);
+delete document.body.dataset.wait;
+</script>

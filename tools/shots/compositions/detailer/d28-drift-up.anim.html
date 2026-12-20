@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/kit/kit.css"><link rel="stylesheet" href="/src/detailer/r2.css">
+<body data-wait="1" data-duration="8000" data-fps="60" data-poster="2000"><div class="plate purple" id="plate"></div>
+<script type="module">
+import { makeStage, makePhone } from '/src/detailer/phone3d.js';
+const plate = document.getElementById('plate');
+const stage = makeStage(plate, { perspective: 1500 });
+// columns of phones drifting upward at depth-dependent speeds (each travels a whole number of spans per loop)
+const sh = { color: 'rgba(36,18,96,.45)', blur: 30 };
+const spec = [
+  // x, z, screen, phase (0..1), laps per loop, ry
+  [262, -230, 'reflect', 0.00, 1, 18], [262, -230, 'message', 0.50, 1, 18],
+  [938, -230, 'compose', 0.25, 1, -18], [938, -230, 'reminder', 0.75, 1, -18],
+  [600, 30, 'dashboard', 0.12, 1, 0], [600, 30, 'compose', 0.62, 1, 0],
+];
+const phones = spec.map(([x, z, s]) => makePhone(stage, { w: 226, screens: [s], shadow: sh }));
+await Promise.all(phones.map((p) => p.ready()));
+phones.forEach((p, i) => { p.only(spec[i][2]); p.screen(spec[i][2]); });
+const T = 8000, TAU = Math.PI * 2;
+window.seek = async (t) => {
+  phones.forEach((P, i) => {
+    const [x, z, , ph, laps, ry] = spec[i];
+    const span = z > 0 ? 1240 : 1200;             // travel distance for one lap
+    const f = ((t / T) * laps + ph) % 1;
+    const y = 300 + span / 2 - f * span;
+    const a = TAU * (t / T + ph);
+    P.setPose({ x: x + 8 * Math.sin(a), y, z, ry: ry + 6 * Math.sin(a), rx: 8, rz: (ry > 0 ? -1 : 1) * 4 + Math.sin(a) });
+  });
+};
+await window.seek(2000);
+delete document.body.dataset.wait;
+</script>

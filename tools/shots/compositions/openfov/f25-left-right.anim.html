@@ -1,0 +1,44 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/compositions/openfov/brand.css">
+<!-- Round-1 f03 (three looks) animated as a pair: two real takes from the demo, played in sync. Left: a look left;
+     right: a look right. Each mesh/yaw is MediaPipe on that take's own webcam frames; each view is that take's game. -->
+<style>
+  .col { position:absolute; top:52px; width:520px; height:496px; }
+  .col svg.m { position:absolute; left:0; top:0; width:138px; height:160px; }
+  .col .ro { position:absolute; left:160px; top:58px; }
+  .col .ro b { display:block; margin-top:6px; font-family:var(--mono); font-weight:400; font-size:44px; letter-spacing:-.03em; color:var(--ink); font-variant-numeric:tabular-nums; }
+  .col svg.d { position:absolute; right:0; top:8px; width:144px; height:144px; }
+  .col .card { position:absolute; left:0; top:184px; width:520px; height:312px; overflow:hidden; border:1px solid #2a3a3c; border-radius:6px; background:#000; }
+  .col .card canvas { position:absolute; inset:0; width:100%; height:100%; }
+</style>
+<body data-wait="1" data-duration="5700" data-fps="30" data-poster="2170"><div class="stage">
+  <div class="aurora"></div><div class="dots"></div>
+</div>
+<script type="module">
+import { LOOPS, player, video, face, poseAt, frameAt, fmtYaw, fovDial } from '/compositions/openfov/of-video.js';
+import { mk, edges } from '/compositions/openfov/of.js';
+const fd = await face(), E = await edges(), st = document.querySelector('.stage');
+const path = (P, list) => { let s = ''; for (const [a, b] of list) s += `M${P[a][0].toFixed(2)} ${P[a][1].toFixed(2)}L${P[b][0].toFixed(2)} ${P[b][1].toFixed(2)}`; return s; };
+const cols = [], shared = [await video(), await video()];
+for (const [n, x] of [['run1Left', 64], ['run2Right57', 616]]) {
+  const L = LOOPS[n], N = L.k1 - L.k0, c = document.createElement('div'); c.className = 'col'; c.style.left = x + 'px'; st.appendChild(c);
+  c.innerHTML = `<svg class="m"></svg><div class="ro"><span class="label">Head yaw</span><b></b></div><svg class="d" viewBox="0 0 144 144"></svg><div class="card"><canvas></canvas></div>`;
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  for (let i = 0; i < N; i++) for (const [px, py] of poseAt(fd, frameAt(L, i)).pts) { x0 = Math.min(x0, px); x1 = Math.max(x1, px); y0 = Math.min(y0, py); y1 = Math.max(y1, py); }
+  const H = (y1 - y0) * 1.04, W = H * 138 / 160, m = c.querySelector('svg.m'), sw = H / 160;
+  m.setAttribute('viewBox', `${(x0 + x1) / 2 - W / 2} ${y0 - H * .02} ${W} ${H}`);
+  const tess = mk('path', { fill: 'none', stroke: '#40c4c4', 'stroke-width': .7 * sw, opacity: .6 }, m);
+  const cont = mk('path', { fill: 'none', stroke: '#a6ecec', 'stroke-width': 1.6 * sw, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, m);
+  const dial = fovDial(mk('g', {}, c.querySelector('svg.d')), 72, 84, 54);
+  const p = await player(L, [{ canvas: c.querySelector('canvas'), sx: 452, sy: 102, sw: 828, sh: 497 }], { videos: shared });
+  cols.push({ L, p, tess, cont, dial, b: c.querySelector('b') });
+}
+window.seek = async (t) => {
+  const i = Math.round(t * 30 / 1000);
+  for (const c of cols) {  // sequential: the two columns share one pair of <video>s
+    const f = await c.p.draw(i), q = poseAt(fd, f);
+    c.tess.setAttribute('d', path(q.pts, E.tess)); c.cont.setAttribute('d', path(q.pts, E.contours));
+    c.dial.set(q.yaw); c.b.textContent = fmtYaw(q.yaw);
+  }
+};
+await window.seek(2170); await document.fonts.ready; delete document.body.dataset.wait;
+</script>

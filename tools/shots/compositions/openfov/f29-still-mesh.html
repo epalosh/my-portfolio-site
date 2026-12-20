@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8">
+<!-- Still: f24-mesh-look frozen at t = 1000 ms (same real frames and MediaPipe data as the loop). -->
+<style>html,body{margin:0;width:1200px;height:600px;overflow:hidden;background:#050505}iframe{border:0;width:1200px;height:600px;display:block}</style>
+<body data-wait="1"><iframe src="/compositions/openfov/f24-mesh-look.anim.html"></iframe>
+<script>
+const f = document.querySelector('iframe');
+const iv = setInterval(async () => {
+  const w = f.contentWindow, b = f.contentDocument && f.contentDocument.body;
+  if (!b || b.dataset.wait !== undefined || !w.seek) return;
+  clearInterval(iv); await w.seek(1000); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  delete document.body.dataset.wait;
+}, 100);
+</script>

@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/kit/kit.css">
+<body data-wait="1"><div class="plate"><div id="h" style="position:absolute;left:0;top:0;width:1080px;transform-origin:0 0;transform:scale(1.25) translate(-121px,-58px)"></div></div>
+<script type="module">
+import { appWindow } from '/compositions/openfov/of-app.js';
+await document.fonts.ready;
+await appWindow(document.getElementById('h'), { src: '/src/stock/u-1620855522342-de6d0ad7c3d7.jpg', crop: [600, 140, 2000, 805], mirror: true, camh: 300 });
+delete document.body.dataset.wait;
+</script>

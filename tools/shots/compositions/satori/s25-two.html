@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/kit/kit.css"><link rel="stylesheet" href="/compositions/satori/laptop.css">
+<style>.half { position: absolute; top: 0; width: 1200px; height: 600px; z-index: 1; } #s1 { left: -300px; } #s2 { left: 300px; }</style>
+<body><div class="stage plate-brand" style="--gy:44%"><div class="half" id="s1"><div class="world" id="w1"></div></div><div class="half" id="s2"><div class="world" id="w2"></div></div></div>
+<script src="/compositions/satori/laptop.js"></script>
+<script>
+const IMG = (n) => '<img src="/src/satori/' + n + '.png" width="1440" height="900">';
+Laptop.create(w1, { screen: IMG('module1-dark'), lid: 108 });
+Laptop.create(w2, { screen: IMG('module3-dark'), lid: 108 });
+Laptop.camera(s1, w1, { yaw: 14, pitch: 12, dist: 9600, target: [0, -360, 0], lens: 3000 });
+Laptop.camera(s2, w2, { yaw: -14, pitch: 12, dist: 9600, target: [0, -360, 0], lens: 3000 });
+</script>

@@ -1,0 +1,62 @@
+/* Satori round 2: a CSS-3D MacBook Pro 14-style laptop (built by laptop.js) plus Satori brand plates.
+   Model units are px at 1 screen px = 1 CSS px of a 1440×900 capture, so the UI is never upscaled. */
+.stage { position: absolute; inset: 0; overflow: hidden; }
+.world, .lp, .lp-lid { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; }
+.lp-f { position: absolute; backface-visibility: hidden; transform-origin: 50% 50%; }
+
+/* finishes: --al aluminium, --al-d darker, --hi chamfer highlight. --shade is set per face by laptop.js */
+.lp { --al: #2c2d30; --al-d: #1d1e20; --hi: rgba(255,255,255,.16); --pad: #303134; --side: #26272a; --bot: #141415; }
+.lp.silver { --al: #d5d6d8; --al-d: #bfc0c3; --hi: rgba(255,255,255,.7); --pad: #d9dadc; --side: #c4c5c8; --bot: #a9aaad; }
+.lp-f.sh { background: color-mix(in srgb, var(--side), #000 var(--shade, 0%)); }
+
+/* deck */
+.lp-deck { background: linear-gradient(180deg, color-mix(in srgb, var(--al), #fff 3%) 0%, var(--al) 60%, color-mix(in srgb, var(--al), #000 6%) 100%);
+  box-shadow: inset 0 0 0 1.5px var(--hi), inset 0 0 0 4px color-mix(in srgb, var(--al), #000 12%); overflow: hidden; }
+.lp-deck .well { position: absolute; background: #050506; border-radius: 9px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.05); }
+.lp-deck .key { position: absolute; background: linear-gradient(180deg, #121214, #0b0b0c); border-radius: 6px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 1px 0 rgba(0,0,0,.6); color: rgba(235,235,240,.72);
+  font: 500 17px/1 -apple-system, 'SF Pro Text', 'Helvetica Neue', sans-serif; display: flex; align-items: center; justify-content: center; }
+.lp-deck .key.mod { font-size: 10.5px; align-items: flex-end; justify-content: flex-start; padding: 0 0 9px 9px; letter-spacing: .01em; }
+.lp-deck .key.mod.r { justify-content: flex-end; padding: 0 9px 9px 0; }
+.lp-deck .key.tid { background: radial-gradient(circle at 50% 50%, #0d0d0e 52%, #19191b 53%, #101011 62%); }
+.lp-deck .grille { position: absolute; background-image: radial-gradient(circle, rgba(0,0,0,.55) 1.4px, transparent 1.9px); background-size: 7px 7px; opacity: .9; }
+.lp.silver .lp-deck .grille { background-image: radial-gradient(circle, rgba(0,0,0,.35) 1.4px, transparent 1.9px); }
+.lp-deck .pad { position: absolute; border-radius: 22px; background: linear-gradient(180deg, color-mix(in srgb, var(--pad), #fff 2%), var(--pad));
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.35), inset 0 0 0 2px rgba(255,255,255,.04); }
+.lp.silver .lp-deck .pad { box-shadow: inset 0 0 0 1px rgba(0,0,0,.12), inset 0 0 0 2px rgba(255,255,255,.5); }
+.lp-deck .scoop { position: absolute; border-radius: 50% 50% 0 0 / 100% 100% 0 0; background: linear-gradient(180deg, transparent, rgba(0,0,0,.28)); }
+.lp-deck .spill { position: absolute; inset: 0; pointer-events: none; }
+
+/* lid */
+.lp-front { border-radius: 44px 44px 14px 14px; background: color-mix(in srgb, var(--al), #000 var(--shade, 0%)); }
+.lp-front .glass { position: absolute; inset: 5px 5px 5px 5px; border-radius: 40px 40px 10px 10px; background: #030303; overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.04); }
+.lp-front .scr { position: absolute; overflow: hidden; background: #000; border-radius: 17px 17px 3px 3px; }
+.lp-front .scr .app { position: absolute; left: 0; width: 1440px; height: 900px; overflow: hidden; background: #000; }
+.lp-front .scr .app img { display: block; }
+.lp-front .scr .dim { position: absolute; inset: 0; background: #000; pointer-events: none; }
+.lp-front .notch { position: absolute; background: #030303; border-radius: 0 0 14px 14px; }
+.lp-front .notch::after { content: ''; position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #1d2433, #07080b 70%); }
+.lp-front .sheen { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(118deg, rgba(255,255,255,.075) 0%, rgba(255,255,255,.025) 26%, rgba(255,255,255,0) 42%); }
+.lp-back { border-radius: 44px 44px 14px 14px; background: linear-gradient(160deg, color-mix(in srgb, var(--al), #fff 4%), var(--al) 55%, color-mix(in srgb, var(--al), #000 8%));
+  box-shadow: inset 0 0 0 1.5px var(--hi); }
+.lp-back::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: rgba(0,0,0,var(--shade-a, 0)); }
+.lp-bottom { border-radius: 44px; background: var(--bot); }
+.lp-hinge { background: color-mix(in srgb, #121213, #000 var(--shade, 0%)); }
+.lp.silver .lp-hinge { background: color-mix(in srgb, #2a2b2d, #000 var(--shade, 0%)); }
+.lp-floor { pointer-events: none; }
+
+/* ---- Satori brand plates ---- */
+.plate-brand { background: #050505; }
+.plate-brand::before { /* subtle grid, fading out from the centre */ content: ''; position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size: 40px 40px; background-position: -1px -1px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 80% at var(--gx, 50%) var(--gy, 45%), #000 10%, transparent 75%); }
+.plate-brand::after { /* soft teal glow */ content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 46% 58% at var(--gx, 50%) var(--gy, 45%), rgba(20,184,166,.20), rgba(20,184,166,.06) 45%, transparent 72%); }
+.plate-black { background: #050505; }
+.plate-light { background: radial-gradient(ellipse 80% 90% at 50% 40%, #f4f4f2, #e3e3e0 80%); }
+.plate-brand::before, .plate-brand::after { z-index: 0; pointer-events: none; }
+.stage > .world { z-index: 1; }

@@ -1,0 +1,33 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/kit/kit.css"><link rel="stylesheet" href="/compositions/satori/laptop.css">
+<style>.layer { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; } .tp { position: absolute; left: 418px; top: 160px; width: 828px; height: 268px; visibility: hidden; }</style>
+<style>/* make the Mac read at the closest point: a brighter aluminium rim and a glow behind the lid top */ .lp-front { box-shadow: inset 0 0 0 1.2px rgba(255,255,255,.2), inset 0 0 0 3px rgba(255,255,255,.04); } .plate-brand::after { background: radial-gradient(ellipse 50% 60% at 50% 22%, rgba(20,184,166,.24), rgba(20,184,166,.07) 45%, transparent 72%); } .lp-front .scr { background: #0f0f10; } /* menu-bar strip, so the notch reads as a cut-out */</style>
+<body data-duration="8000" data-fps="60" data-poster="3450" data-wait="1"><div class="stage plate-brand" id="stage" style="--gy:40%"><div class="world" id="world"></div></div>
+<script src="/compositions/satori/laptop.js"></script>
+<script>
+// Real captures only: the home page with the prompt box focused, the box re-captured after each typed character
+// of the real question (src/satori/r2/type/NNN.png), then the real throughput module.
+const E = Laptop.ease, LID = 108, N = 93;
+const lp = Laptop.create(world, { lid: LID, screen: (app) => {
+  app.innerHTML = '<img class="layer" src="/src/satori/r2/prompt-base.png">' +
+    Array.from({ length: N + 1 }, (_, i) => '<img class="tp" src="/src/satori/r2/type/' + String(i).padStart(3, '0') + '.png">').join('') +
+    '<img class="layer" id="dash" style="background:#000" src="/src/satori/module1-dark.png">';
+} });
+const tps = [...lp.app.querySelectorAll('.tp')], dash = lp.app.querySelector('#dash');
+Promise.all([...lp.app.querySelectorAll('img')].map((i) => i.decode())).then(() => { delete document.body.dataset.wait; });
+const M = { yaw: -10, pitch: 10, dist: 3000 / 0.42, target: Laptop.screenPoint(LID, 720, 560), lens: 3000 }; // start/end: zoomed out so the whole laptop shows
+// Closest point: square-on, the whole lid top in frame (rounded corners, notch, side bezels) with the prompt large below it.
+const C = { yaw: 0, pitch: LID - 90 + 1, dist: 3000 / 0.72, target: Laptop.screenPoint(LID, 720, 300), lens: 3000 };
+let last = -1;
+window.seek = async (t) => {
+  const k = E.io(E.seg(t, 300, 2700)) - E.io(E.seg(t, 3700, 5500));
+  Laptop.camera(stage, world, Laptop.lerpCam(M, C, k));
+  const n = t > 5000 ? 0 : Math.round(N * E.seg(t, 700, 3300));
+  if (n !== last) { tps.forEach((e, i) => e.style.visibility = i === n ? 'visible' : 'hidden'); last = n; }
+  // page change: fade the prompt page out, the generated module in (screen content only)
+  const out1 = E.io(E.seg(t, 3750, 4080)), in1 = E.io(E.seg(t, 4080, 4650)), out2 = E.io(E.seg(t, 7300, 7500)), in2 = E.out(E.seg(t, 7550, 7990));
+  const promptVis = t < 5000 ? 1 - out1 : in2, dashVis = t < 5000 ? in1 : 1 - out2;
+  lp.app.querySelector('.layer').style.opacity = promptVis; tps[n].style.opacity = promptVis;
+  dash.style.opacity = dashVis;
+};
+seek(3450);
+</script>

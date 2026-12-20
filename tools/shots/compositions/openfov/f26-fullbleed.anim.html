@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/compositions/openfov/brand.css">
+<!-- Full-bleed iRacing view (cropped clear of the demo's HUD and inset), the real webcam as a picture-in-picture,
+     and a logo-geometry view dial + yaw from MediaPipe on each webcam frame. OpenFOV mark bottom-right. -->
+<style>
+  #game { position:absolute; inset:0; width:1200px; height:600px; }
+  .shade { position:absolute; inset:0; background:linear-gradient(180deg, #05050500 55%, #050505d0 100%), linear-gradient(90deg, #050505a0 0%, #05050500 40%); }
+  .pip { position:absolute; left:36px; top:36px; width:232px; height:200px; border-radius:8px; overflow:hidden; border:1px solid #40c4c4aa;
+    box-shadow:0 0 0 4px #05050580, 0 10px 40px -8px #40c4c466; }
+  .pip canvas { width:100%; height:100%; display:block; }
+  .hud { left:36px; bottom:36px; width:232px; height:120px; padding:0; }
+  .hud svg { position:absolute; left:14px; top:12px; width:96px; height:96px; }
+  .hud .label { position:absolute; left:122px; top:28px; }
+  .hud b { position:absolute; left:120px; top:48px; font-family:var(--mono); font-weight:400; font-size:30px; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
+  .mark { position:absolute; right:36px; bottom:40px; }
+  .mark img { width:30px; height:30px; } .mark span { font-size:20px; }
+</style>
+<body data-wait="1" data-duration="6000" data-fps="30"><div class="stage">
+  <canvas id="game"></canvas><div class="shade"></div>
+  <div class="pip"><canvas id="cam"></canvas></div>
+  <div class="panel hud"><svg id="dial" viewBox="0 0 96 96"></svg><span class="label">Head yaw</span><b id="yaw"></b></div>
+  <span class="brand-mark mark"><img src="/src/openfov/site/logo.png" alt=""><span>OpenFOV</span></span>
+</div>
+<script type="module">
+import { LOOPS, player, durationMs, face, poseAt, fmtYaw, fovDial } from '/compositions/openfov/of-video.js';
+import { mk } from '/compositions/openfov/of.js';
+const L = LOOPS[new URLSearchParams(location.search).get('loop') || 'run2Left'];
+document.body.dataset.duration = durationMs(L); document.body.dataset.poster = L.poster;
+const fd = await face();
+const dial = fovDial(mk('g', {}, document.getElementById('dial')), 48, 58, 36);
+const p = await player(L, [
+  { canvas: document.getElementById('game'), sx: 452, sy: 104, sw: 828, sh: 414, filter: 'saturate(.95)' },
+  { canvas: document.getElementById('cam'), sx: 40, sy: 40, sw: 276, sh: 238 },
+]);
+window.seek = async (t) => {
+  const q = poseAt(fd, await p.draw(Math.round(t * 30 / 1000)));
+  dial.set(q.yaw); document.getElementById('yaw').textContent = fmtYaw(q.yaw);
+};
+await window.seek(L.poster); await document.fonts.ready; delete document.body.dataset.wait;
+</script>

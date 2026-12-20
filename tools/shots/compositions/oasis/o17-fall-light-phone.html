@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/kit/kit.css"><link rel="stylesheet" href="/src/oasis/ui.css">
+<body class="light" data-wait="1"><div class="plate">
+  <div class="frame" id="cam" style="left:72px;top:72px;width:684px;height:456px"></div>
+  <div class="phone" style="--w:210px;left:846px;top:72px"><div class="scr" id="p"></div></div>
+</div>
+<script type="module">
+import { scene } from '/kit/overlay.js'; import { mount, notif } from '/src/oasis/ui.js';
+const HER='/src/oasis/fall-livingroom.png', VAC='/src/stock/u-1758691030988-c7c55ab2ba18.jpg';
+const G='grayscale(.85) brightness(.62) contrast(1.05)', NAT='brightness(.92) contrast(1.02)', RED='#FF453A', TEAL='#5EEAD4';
+const FALL={ color: TEAL, boxColor: RED, label: 'FALL DETECTED', labelInk: '#fff' };
+mount(p, 'lock');
+await scene(cam, { src: HER, crop: [250, 40, 1206, 804], grade: NAT, pose: FALL });
+delete document.body.dataset.wait;
+</script>

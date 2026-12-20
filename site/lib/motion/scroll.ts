@@ -6,15 +6,15 @@
    where the page is headed and
      f(y) = 1 − a · (1 − x²)²,  x = |y − anchor| / (w · window height), for x < 1 (else 1; the lowest of all anchors)
    a smooth, flat-topped dip that is deepest at the anchor. A delta is integrated in small steps, so a big wheel notch
-   cannot jump over a dip: a steady scroll pauses briefly on Experience, Involvements, About and Contact, then picks up.
-   The hero and Projects have none. Lenis's virtualScroll hook rescales each wheel delta before Lenis adds it to its
+   cannot jump over a dip: a steady scroll pauses briefly on Experience, Involvements, About, Projects and Contact, then
+   picks up. The hero has none. Lenis's virtualScroll hook rescales each wheel delta before Lenis adds it to its
    target, so Lenis's own easing smooths the dip. Keys, jumps, the scrollbar and touch never pass through it.
    Dwell is off with reduced motion, on windows 760px wide or less, and on touch-first devices. */
 
 import Lenis from 'lenis';
 
 const DWELL = { a: 0.86, w: 0.34 }; /* "Strong" */
-const DWELL_SECTIONS = ['experience', 'involvements', 'about', 'contact'];
+const DWELL_SECTIONS = ['experience', 'involvements', 'about', 'projects', 'contact'];
 /* nav jumps: Lenis's glide, 1.2s ease in-out (cubic) */
 const INOUT = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 

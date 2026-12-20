@@ -69,6 +69,7 @@ Everything is sized in `rem`. The phone hero also uses container units (`cqw`) s
 - **Photos** crop only within their allowed ratio range, around a focal point (`Pic`; `rMin`, `rMax`, `fx`, `fy` in `content/site.ts`).
 - **The portrait** always uses the desktop crop: a 4:5 frame, scaled 1.4× from 49% 33%.
 - **Screenshots** are never cropped. They are letterboxed into their frame on their own edge colour.
+- **Project loops.** A project screenshot may carry a muted 2:1 MP4 loop (`loop` in `content/site.ts`, file in `public/media/`) that plays over its still once it is playing, only while on screen, and only when motion is allowed. The still is the loop's poster frame, so without JavaScript or motion the card is complete. Project images are each in their own project's brand, not the site's palette. Sources and tooling: `tools/shots/`.
 - **Logos** are square marks, drawn full size.
 
 ## Phone layouts (≤760px)

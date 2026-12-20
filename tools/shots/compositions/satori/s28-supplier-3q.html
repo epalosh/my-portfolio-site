@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/kit/kit.css"><link rel="stylesheet" href="/compositions/satori/laptop.css">
+<body><div class="stage plate-brand" id="stage" style="--gx:50%;--gy:44%"><div class="world" id="world"></div></div>
+<script src="/compositions/satori/laptop.js"></script>
+<script>
+const IMG = (n) => '<img src="/src/satori/' + n + '.png" width="1440" height="900">';
+const lp = Laptop.create(world, { screen: IMG('module3-dark'), lid: 108, grid: { cell: 150 } });
+Laptop.camera(stage, world, Laptop.center({ yaw: 30, pitch: 17, dist: 8000, target: [0, -470, 40], lens: 3000 }, 108));
+</script>

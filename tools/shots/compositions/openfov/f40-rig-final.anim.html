@@ -1,0 +1,40 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/compositions/openfov/brand.css">
+<!-- Final of f27-rig: the real webcam feed (OpenFOV's own landmark preview baked into the pixels), re-cropped so the head
+     is centred; a logo-geometry view dial + the measured yaw; the iRacing view in a plain panel-styled rectangle. -->
+<style>
+  .side { left:40px; top:78px; width:300px; height:443px; border-radius:6px; }
+  .side .cam { position:absolute; left:16px; top:16px; width:268px; height:268px; overflow:hidden; border-radius:3px; background:#000; }
+  .side .cam canvas { width:100%; height:100%; display:block; }
+  .side svg { position:absolute; left:6px; top:296px; width:130px; height:130px; }
+  .side .label.y { position:absolute; left:142px; top:322px; }
+  .side b { position:absolute; left:140px; top:342px; font-family:var(--mono); font-weight:400; font-size:36px; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
+  .screen { left:372px; top:78px; width:788px; height:443px; border-radius:6px; overflow:hidden; background:#000; }
+  .screen canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
+</style>
+<body data-wait="1" data-duration="6000" data-fps="30"><div class="stage">
+  <div class="aurora"></div><div class="dots"></div>
+  <div class="panel side">
+    <div class="cam"><canvas id="cam"></canvas></div>
+    <svg id="dial" viewBox="0 0 130 130"></svg><span class="label y">Head yaw</span><b id="yaw"></b>
+  </div>
+  <div class="panel screen"><canvas id="game"></canvas></div>
+</div>
+<script type="module">
+import { LOOPS, player, durationMs, face, poseAt, fmtYaw, fovDial } from '/compositions/openfov/of-video.js';
+import { mk } from '/compositions/openfov/of.js';
+const L = LOOPS[new URLSearchParams(location.search).get('loop') || 'run2Left'];
+document.body.dataset.duration = durationMs(L); document.body.dataset.poster = L.poster;
+const fd = await face();
+const dial = fovDial(mk('g', {}, document.getElementById('dial')), 65, 76, 48);
+// webcam crop: a 226 px square centred on the head (face-landmark centre over this loop ≈ x 205, y 189 in frame px;
+// crop centred at y 163 so hair-to-chin sits mid-square); it stays inside the inset and clear of the mouse cursor at x ≥ 328.
+const p = await player(L, [
+  { canvas: document.getElementById('game'), sx: 452, sy: 104, sw: 828, sh: 828 * 443 / 788 },
+  { canvas: document.getElementById('cam'), sx: 92, sy: 50, sw: 226, sh: 226 },
+]);
+window.seek = async (t) => {
+  const q = poseAt(fd, await p.draw(Math.round(t * 30 / 1000)));
+  dial.set(q.yaw); document.getElementById('yaw').textContent = fmtYaw(q.yaw);
+};
+await window.seek(L.poster); await document.fonts.ready; delete document.body.dataset.wait;
+</script>

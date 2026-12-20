@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/kit/kit.css"><link rel="stylesheet" href="/src/oasis/ui.css">
+<style>.hud{position:absolute;top:28px;font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.78)}
+.hud i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#34C759;margin-right:9px;vertical-align:1px}</style>
+<body data-wait="1"><div class="plate">
+  <div id="cam" style="position:absolute;inset:0"></div>
+  <div class="hud" style="left:32px"><i></i>Living Room · Vision Node</div>
+  <div class="hud" style="right:32px">Oasis Fall Detection v2.2</div>
+</div>
+<script type="module">
+import { scene } from '/kit/overlay.js'; import { mount, notif } from '/src/oasis/ui.js';
+const RUG='/src/stock/u-1758612898047-0647750d6dd9.jpg', VAC='/src/stock/u-1758691030988-c7c55ab2ba18.jpg', DEMO='/src/oasis/frames/f16.png';
+const G='grayscale(.85) brightness(.62) contrast(1.05)', RED='#FF453A', TEAL='#5EEAD4';
+const FALL={ color: TEAL, boxColor: RED, label: 'FALL DETECTED', labelInk: '#fff', only:[0] };
+await scene(cam, { src: VAC, crop: [400, 0, 2400, 1200], grade: G, pose: { label: 'PERSON 0.93', color: TEAL } });
+delete document.body.dataset.wait;
+</script>
