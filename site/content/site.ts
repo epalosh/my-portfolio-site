@@ -138,6 +138,85 @@ export const projects: Project[] = [
 ];
 export const comingSoon = { mark: '?', text: 'Coming soon...' };
 
+/* ---------- /experience: a plain text page of what was done in each role. Not linked from the home page; listed in
+   the sitemap so search engines and AI readers find it. Copy is Ethan's, from his resume. ---------- */
+export type ExperienceEntry = { co: string; role: string; when: string; where: string; href?: string; did: { text: string; href?: string }[] };
+export const experiencePage = {
+  title: 'Experience · Ethan Palosh',
+  description: 'Ethan Palosh’s experience: Nominal, Microsoft, ForeFlight, NASA, FRC robotics, USC Racing and LavaLab, with what he built in each role.',
+  heading: 'Ethan Palosh, Experience',
+  roles: [
+    {
+      co: 'LavaLab', role: 'Director of Engineering', when: 'Feb 2025 – Present', where: 'Los Angeles, CA', href: 'https://usclavalab.org',
+      did: [
+        { text: 'Lead technical mentor for all LavaLab developer teams. I teach students system architecture & product engineering.' },
+        { text: 'Direct a curriculum each semester to equip aspiring technical founders with the technical and operational skills to thrive in fast-paced startup environments.' },
+      ],
+    },
+    {
+      co: 'Nominal', role: 'Software Engineer Intern', when: 'Jun – Aug 2026', where: 'New York, NY', href: 'https://nominal.io/',
+      did: [
+        { text: 'Shipped a fleet-wide anomaly-detection & root-cause triage system for telemetry data for undisclosed satellite customers.' },
+        { text: 'Proposed & scoped a large undisclosed product initiative. Responsible for demoing to key customers and ensuring the prototype was validated. Work handed off to full-time engineers for further implementation at the conclusion of the internship.' },
+        { text: 'Led a six-person team driving product development on Nominal’s first motorsports customer; demo led to an active contract evaluation with further undisclosed motorsports customers.' },
+      ],
+    },
+    {
+      co: 'Microsoft', role: 'Software Engineer Intern', when: 'May – Aug 2025', where: 'Seattle, WA', href: 'https://www.microsoft.com/',
+      did: [
+        { text: 'Architected & scaled a modular Python framework for multi-agent AI systems, reducing on-call task resolution time by 70%.' },
+        { text: 'Developed a comprehensive unit-testing framework for agents; designed REST API endpoints; implemented an MCP interface.' },
+        { text: 'Delivered production C# code on the network pipeline serving over 4 trillion+ requests daily across OneDrive and SharePoint.' },
+      ],
+    },
+    {
+      co: 'ForeFlight', role: 'Software Engineer Intern', when: 'May – Aug 2024', where: 'Austin, TX', href: 'https://foreflight.com/',
+      did: [
+        { text: 'Developed scalable front-end & back-end production code in Swift and Objective-C, and wrote 100+ unit tests for their iOS app.' },
+        { text: 'Established the “model” data access layer and UI implementation template used by over 50 developers for a new internal API.' },
+        { text: 'Architected a robust internal data validation framework for FE data and implemented asynchronous networking infrastructure.' },
+      ],
+    },
+    {
+      co: 'USC Racing (Formula SAE)', role: 'Software Engineer, Driver', when: 'Aug 2023 – 2026', where: 'Los Angeles, CA', href: 'https://www.uscformulasae.com/',
+      did: [
+        { text: 'Led software development & supported integration of 1000+ electronic components across electronics (low-voltage) subsystems.' },
+        { text: 'Authored in-house ECU firmware in C and constructed a custom dashboard system. Programmed for CAN networking in C++.' },
+        { text: 'As the driver: comprehensive knowledge of the car and the mental agility to perform in high-stakes, zero-error environments.' },
+      ],
+    },
+    {
+      co: 'FRC Robotics (Team 2468)', role: 'Software Developer', when: 'Mar 2022 – May 2023', where: 'Austin, TX', href: 'https://www.thebluealliance.com/team/2468/2023',
+      did: [
+        { text: 'Designed all autonomous software and sensor integrations on robot. My work ranked 3rd in the world for autonomous control.' },
+        { text: 'Utilized sensor fusion localization, computer vision, and PID control theory to accurately traverse variable terrain mid-match.' },
+      ],
+    },
+    {
+      co: 'NASA', role: 'Research Intern', when: 'May – Aug 2022', where: 'Austin, TX', href: 'https://www.nasa.gov/',
+      did: [
+        { text: 'Analyzed millions of real-world satellite data points to train ML models in Python for forecasting imminent climate disasters.' },
+        { text: 'Published research: presented “Visualizing Two Decades of Climate Disaster Impacts…via Satellite Remote Sensing…” at AGU.', href: 'https://agu.confex.com/agu/fm22/meetingapp.cgi/Paper/1122339' },
+      ],
+    },
+  ] satisfies ExperienceEntry[],
+  education: {
+    school: 'University of Southern California, Viterbi School of Engineering',
+    lines: [
+      'B.S. and M.S. in Computer Engineering & Computer Science, graduating May 2027.',
+      'Areas of focus: Embodied AI, Autonomous Systems, Control Theory, Natural Language Processing (NLP), and Machine Learning.',
+      'Presidential Scholarship (merit), 6x Dean’s List Scholar. Teaching Assistant for the Venture Management course.',
+    ],
+  },
+  skills: 'Python, C++, C, C#, Java, TypeScript, Swift, SQL, React, Next.js, AWS/Azure/GCP, Docker, Linux, CAN, Sensor Integration & Embedded Systems, Computer Vision, Machine Learning.',
+  projects: [
+    'OpenFOV (founder): open-source webcam head tracking for sim racing. 100+ GitHub stars, 100k+ views, 850+ upvotes on forums.',
+    'Satori Inference (co-founder & CTO): production-deployed B2B data platform built for manufacturing companies.',
+    'Oasis (co-founding engineer): computer vision and edge AI that detects falls and distress for elderly people living at home.',
+    'Detailer (solo developer): published full-stack iOS app in Swift, JavaScript and Python, 6,000+ lines.',
+  ],
+};
+
 /* ---------- website archive: every earlier version, then this one ---------- */
 export const archive = [
   { label: 'v1.0', href: '/archive/v1.0/' },

@@ -1,6 +1,6 @@
 /* The machine-readable profile: JSON-LD for search engines and the text of /llms.txt for AI readers.
    Built only from content/site.ts, so it can never say something the page does not. */
-import { about, experience, img, involvements, links, person, projects, site } from '@/content/site';
+import { about, experience, experiencePage, img, involvements, links, person, projects, site } from '@/content/site';
 
 const abs = (href: string) => new URL(href, site.url).toString();
 const ID = { person: `${site.url}/#person`, site: `${site.url}/#website`, page: `${site.url}/#profile` };
@@ -58,6 +58,16 @@ export function jsonLd() {
   };
 }
 
+/* /experience: a WebPage about the same Person, so its details attach to the home page's profile */
+export function experienceJsonLd() {
+  const url = `${site.url}/experience`;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage', '@id': `${url}#page`, url, name: experiencePage.title, description: experiencePage.description,
+    isPartOf: { '@id': ID.site }, about: { '@id': ID.person }, inLanguage: 'en-US', dateModified: site.updated,
+  };
+}
+
 /* /llms.txt (llmstxt.org format): a plain-text copy of the page for AI readers */
 export function llmsTxt() {
   const L = (label: string, href: string) => `[${label}](${abs(href)})`;
@@ -84,6 +94,15 @@ export function llmsTxt() {
     '## Projects',
     '',
     ...projects.map((p) => `- ${p.title} — ${p.role}${p.sub ? `, ${p.sub}` : ''}: ${p.blurb}${p.stats.length ? ` ${p.stats.join(', ')}.` : ''} Tags: ${p.tags.join(', ')}. ${p.links.map((l) => L(l.label, l.href)).join(' · ')}`),
+    '',
+    `## Experience in detail (${L('full page', '/experience')})`,
+    '',
+    ...experiencePage.roles.flatMap((r) => [`### ${r.co}, ${r.role} (${r.when}, ${r.where})`, '', ...r.did.map((d) => `- ${d.text}`), '']),
+    `### ${experiencePage.education.school}`,
+    '',
+    ...experiencePage.education.lines.map((l) => `- ${l}`),
+    '',
+    `Skills: ${experiencePage.skills}`,
     '',
     '## Profiles',
     '',
