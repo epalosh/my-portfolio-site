@@ -147,10 +147,18 @@ export const experiencePage = {
   heading: 'Ethan Palosh, Experience',
   roles: [
     {
-      co: 'LavaLab', role: 'Director of Engineering', when: 'Feb 2025 – Present', where: 'Los Angeles, CA', href: 'https://usclavalab.org',
+      co: 'LavaLab', role: 'Director of Engineering', when: 'Jul 2025 – Present', where: 'Los Angeles, CA', href: 'https://usclavalab.org',
       did: [
         { text: 'Lead technical mentor for all LavaLab developer teams. I teach students system architecture & product engineering.' },
         { text: 'Direct a curriculum each semester to equip aspiring technical founders with the technical and operational skills to thrive in fast-paced startup environments.' },
+      ],
+    },
+    {
+      /* Ethan's role before Director (dates and text as on his LinkedIn) */
+      co: 'LavaLab', role: 'Software Engineer', when: 'Feb – Jul 2025', where: 'Los Angeles, CA', href: 'https://usclavalab.org',
+      did: [
+        { text: 'Leveraged academic research to develop and commercialize a vision-based fall detection algorithm. Further optimized for on-device compute in real-time.' },
+        { text: 'To demonstrate to consumers, I also built an iOS companion app & published it on the Apple App Store for live demonstration at the LavaLab pitch competition.' },
       ],
     },
     {
