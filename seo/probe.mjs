@@ -29,9 +29,11 @@ console.log(`Engines: ${engines.join(', ')}  ·  ${prompts.length} prompts × ${
 if (process.argv.includes('--dry')) process.exit(0);
 
 const rows = [];
+const off = new Set();
 await Promise.all(engines.map(async (e) => {
   const P = PROVIDERS[e];
   for (const p of prompts) for (let n = 0; n < runs; n++) {
+    if (off.has(e)) continue;
     const t = Date.now();
     try {
       const r = await P.ask(p.prompt, p);
@@ -39,6 +41,9 @@ await Promise.all(engines.map(async (e) => {
       rows.push({ engine: e, model: P.model(), id: p.id, tier: p.tier, run: n, ms: Date.now() - t, ...s, queries: r.queries, citations: r.citations, text: r.text });
       process.stdout.write(s.mentioned || s.retrievedOwn ? '●' : '·');
     } catch (err) {
+      /* a quota refusal won't clear mid-run: drop the engine instead of failing every call (Gemini's free tier refuses
+         Google Search grounding; turning on billing for the key's project lifts it) */
+      if (/\b429\b[\s\S]*quota/i.test(String(err))) { off.add(e); console.log(`\n${e}: quota refused (${String(err).slice(0, 120)}…); skipped this run`); continue; }
       rows.push({ engine: e, model: P.model(), id: p.id, tier: p.tier, run: n, error: String(err).slice(0, 400) });
       process.stdout.write('✗');
     }
@@ -56,14 +61,14 @@ for (const t of Object.keys(panel.tiers)) {
   if (!xs.length) continue;
   summary.tiers[t] = { visible: rate(xs, (r) => r.mentioned || r.citedOwn), mentioned: rate(xs, (r) => r.mentioned), citedOwn: rate(xs, (r) => r.citedOwn), n: xs.length };
 }
-for (const e of engines) {
+for (const e of engines.filter((x) => !off.has(x))) {
   summary.engines[e] = {};
   for (const t of Object.keys(panel.tiers)) {
     const xs = ok.filter((r) => r.engine === e && r.tier === t);
     if (xs.length) summary.engines[e][t] = PROVIDERS[e].search ? rate(xs, (r) => r.retrievedOwn) : rate(xs, (r) => r.mentioned || r.citedOwn);
   }
 }
-const ent = ok.filter((r) => r.factRecall != null);
+const ent = ok.filter((r) => r.factRecall != null && !PROVIDERS[r.engine].search); /* fact recall needs a written answer, not a result list */
 summary.overall = {
   visibility: rate(ok, (r) => r.mentioned || r.citedOwn || (PROVIDERS[r.engine].search && r.retrievedOwn)),
   unbrandedVisibility: rate(ok.filter((r) => r.tier !== 'entity'), (r) => r.mentioned || r.citedOwn || (PROVIDERS[r.engine].search && r.retrievedOwn)),
@@ -72,8 +77,8 @@ summary.overall = {
 };
 
 console.log('Visible = named in the answer, or one of your pages cited (answer engines) / returned (search engines).\n');
-console.log(`  ${'engine'.padEnd(12)} ${Object.keys(panel.tiers).map((t) => t.padStart(11)).join('')}`);
-for (const [e, v] of Object.entries(summary.engines)) console.log(`  ${e.padEnd(12)} ${Object.keys(panel.tiers).map((t) => pct(v[t]).padStart(11)).join('')}`);
+console.log(`  ${'engine'.padEnd(12)} ${Object.keys(panel.tiers).map((t) => t.padStart(13)).join('')}`);
+for (const [e, v] of Object.entries(summary.engines)) console.log(`  ${e.padEnd(12)} ${Object.keys(panel.tiers).map((t) => pct(v[t]).padStart(13)).join('')}`);
 console.log(`\n  overall visibility ${pct(summary.overall.visibility)} · unbranded ${pct(summary.overall.unbrandedVisibility)} · entity fact recall ${pct(summary.overall.entityFactRecall)} · ${summary.overall.errors} errors`);
 
 /* ---------- what the engines searched for, and who they cited instead ---------- */

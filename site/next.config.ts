@@ -22,6 +22,8 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: '/archive', destination: '/', permanent: false },
+      /* old path still linked from usc.so (USC Explore) */
+      { source: '/grad', destination: '/', permanent: true },
       { source: '/Detailer', destination: '/archive/detailer/', permanent: true },
       { source: '/Detailer/', destination: '/archive/detailer/', permanent: true },
       { source: '/satori-prod-demo', destination: '/archive/satori-prod-demo/', permanent: true },
