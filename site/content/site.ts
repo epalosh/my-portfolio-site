@@ -152,5 +152,5 @@ export const site = {
   updated: '2026-12-19',
   title: 'Ethan Palosh | Software Engineer',
   description:
-    'Ethan Palosh is a software engineer interested in applied AI and frontier technology for the physical world. Previously at Nominal, a startup, and Microsoft.',
+    'Ethan Palosh is a software engineer interested in applied AI and frontier technology for the physical world. Previously at a startup, Nominal, and at Microsoft.',
 };
