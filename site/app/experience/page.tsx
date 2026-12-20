@@ -28,7 +28,7 @@ export default function ExperiencePage() {
         </thead>
         <tbody>
           {xp.roles.map((r) => (
-            <tr key={r.co}>
+            <tr key={r.co + r.role}>
               <td>{r.href ? <a href={r.href} {...ext}>{r.co}</a> : r.co}</td>
               <td>{r.role}</td>
               <td>{r.when}</td>
@@ -39,7 +39,7 @@ export default function ExperiencePage() {
       </table>
 
       {xp.roles.map((r) => (
-        <section key={r.co}>
+        <section key={r.co + r.role}>
           <h2>{r.co}, {r.role}</h2>
           <p className="xp-meta">{r.when} · {r.where}</p>
           <ul>
