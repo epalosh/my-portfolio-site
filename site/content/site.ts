@@ -238,6 +238,9 @@ export const site = {
   /* when the content last changed (sitemap lastmod, structured data dateModified): bump it with content edits */
   updated: '2026-12-20',
   title: 'Ethan Palosh | Software Engineer',
+  /* the title in link previews (og:title, twitter:title). iMessage drops a "Name | " segment that matches the domain,
+     leaving only "Software Engineer"; no-break spaces around the pipe keep the whole title there, and read the same */
+  shareTitle: 'Ethan Palosh\u00A0|\u00A0Software Engineer',
   description:
     'Ethan Palosh is a software engineer interested in applied AI and frontier technology for the physical world. Previously at a startup, Nominal, and at Microsoft.',
 };

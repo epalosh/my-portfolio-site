@@ -12,8 +12,8 @@ export const metadata: Metadata = {
   title: site.title,
   description: site.description,
   alternates: { canonical: '/' },
-  openGraph: { title: site.title, description: site.description, type: 'website', url: '/' },
-  twitter: { card: 'summary_large_image', title: site.title, description: site.description },
+  openGraph: { title: site.shareTitle, description: site.description, type: 'website', url: '/' },
+  twitter: { card: 'summary_large_image', title: site.shareTitle, description: site.description },
 };
 
 export const viewport: Viewport = { themeColor: '#F7F7F7' };
