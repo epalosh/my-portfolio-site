@@ -141,11 +141,6 @@ img { display: block; max-width: 100%; }
 .motion .shead h2:not(.in)::after { transform: scaleX(0); }
 .motion .shead h2.in::after { transition: transform 1.4s var(--eo) calc(var(--d, 0s) + .25s); }
 
-/* hover isolation: siblings fade to .2 */
-.iso .it { transition: opacity .4s; }
-.iso:hover .it { opacity: .2; }
-.iso .it:hover, .iso .it:focus-within { opacity: 1; }
-
 /* ---------- media (components/media) ---------- */
 .pic { position: relative; display: block; overflow: hidden; background: var(--tile); width: 100%; }
 .pic > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }

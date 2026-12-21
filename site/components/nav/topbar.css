@@ -8,9 +8,21 @@
 .topbar a { width: max-content; }
 .topbar .mask > span { display: inline-block; }
 .topbar .grp { display: flex; align-items: flex-start; }
-.topbar .sl { grid-column: 7 / 14; gap: .6rem; }
+.topbar .sl { grid-column: 7 / 13; gap: .6rem; }
+/* desktop: the section links centred on the page (out of the flow, so the bar keeps its height); "(coming soon)" is a
+   raised note after Essays, out of the flow too, so the links centre as if it weren't there */
+@media (min-width: 761px) { .topbar .sl { grid-column: 1 / -1; position: absolute; left: 50%; top: 1.25rem; translate: -50% 0; } }
 .topbar .sl i { font-style: normal; opacity: .3; }
-.topbar .rt { grid-column: 14 / 17; justify-self: end; gap: 1.25rem; }
+.topbar .rt { grid-column: 13 / 17; justify-self: end; align-items: center; gap: 1.25rem; }
+/* Essays: no page yet, so plain grey text, not a link */
+.topbar .soon { position: relative; opacity: .35; white-space: nowrap; cursor: default; }
+.topbar .soon .sup { position: absolute; left: 100%; top: -.15em; margin-left: .3em; font-size: .62em; line-height: 1.2; }
+/* the profile marks, in the text colour, a little above the text's size; they dim on hover */
+.topbar .ics { display: flex; align-items: center; gap: .95rem; }
+#page .topbar a.ico { display: block; font-size: 1.05em; line-height: 0; }
+#page .topbar a.ico > span { display: block; background: none !important; color: inherit !important; }
+.topbar a.ico svg { display: block; transition: opacity .3s var(--p2o); }
+.topbar a.ico:hover svg, .topbar a.ico:focus-visible svg { opacity: .45; }
 .topbar .r { text-align: right; }
 .topbar .pl {
   position: absolute; left: 0; right: 0; bottom: 0; border-top: 1px solid currentColor;
@@ -73,6 +85,11 @@ html.dark .topbar.inv { --paper: #F7F7F7; --ink: #1A1A1A; --rule: rgba(0, 0, 0, 
 .topbar .menu li + li { border-top: 1px solid rgba(255, 255, 255, .18); }
 /* the first row has no rule above it: a pixel of room in its place, so every row is the same height */
 .topbar .menu li:first-child { padding-top: 1px; }
+#page .topbar .menu .soon { display: block; padding: 1.1rem 1.25rem; font-size: 2rem; line-height: 1.1; letter-spacing: -.015em; opacity: .35; }
+.topbar .menu .soon > span { display: block; overflow: hidden; }
+.topbar .menu .soon > span > span { display: inline-block; transform: translateY(105%); transition: transform .3s var(--eo); }
+.topbar.open .menu .soon > span > span { transform: none; transition: transform .9s var(--eo) calc(.12s + var(--k) * .05s); }
+.topbar .menu .soon small { font-size: .45em; letter-spacing: 0; vertical-align: .55em; }
 #page .topbar .menu a {
   display: block; width: auto; padding: 1.1rem 1.25rem; margin: 0; text-align: left; background: none; color: inherit;
   font-size: 2rem; line-height: 1.1; letter-spacing: -.015em; transition: opacity .3s var(--p2o);

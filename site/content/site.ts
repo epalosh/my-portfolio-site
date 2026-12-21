@@ -64,12 +64,13 @@ export const links = {
   email: 'ethanpalosh@gmail.com',
 };
 
-/* the top bar's section links (ids match the sections in app/page.tsx); Involvements keeps its section but no link */
-export const nav = [
-  { href: '#experience', label: 'Experience' },
+/* the top bar's section links (ids match the sections in app/page.tsx); Experience and Involvements keep their
+   sections but no link. `soon` items show greyed, without a link, until their page exists. */
+export const nav: { href: string; label: string; soon?: boolean }[] = [
   { href: '#about', label: 'About' },
   { href: '#projects', label: 'Projects' },
   { href: '#contact', label: 'Contact' },
+  { href: '/essays', label: 'Essays', soon: true },
 ];
 
 /* ---------- experience: left to right on desktop (oldest first), newest first on phones ---------- */
@@ -103,7 +104,7 @@ export const involvements: Involvement[] = [
 
 /* ---------- about ---------- */
 export const about =
-  'Hi, I’m Ethan Palosh. I’m currently finishing my B.S. and M.S. in Computer Engineering & Computer Science. Outside of work, you’ll find me trying new foods, taking pictures, playing racket sports, or diving into whatever hobby has my attention that month. Lately, it’s been building AI agent competitions.';
+  'Hi, I’m Ethan Palosh. I’m currently finishing my B.S. and M.S. in Computer Engineering & Computer Science. Outside of work, you’ll find me trying new foods, taking pictures, playing racket sports, or diving into whatever hobby has my attention that month! Lately, it’s been building AI agent competitions. I’m also big into motorsport, and love going skiing with my friends and family.';
 
 /* ---------- projects & ventures, in display order ---------- */
 export type Project = {
