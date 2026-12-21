@@ -78,8 +78,6 @@ html.dark .topbar.inv { --paper: #F7F7F7; --ink: #1A1A1A; --rule: rgba(0, 0, 0, 
   font-size: 2rem; line-height: 1.1; letter-spacing: -.015em; transition: opacity .3s var(--p2o);
 }
 #page .topbar .menu a:active { opacity: .5; }
-/* Statistics, set apart from the sections: a little grey */
-#page .topbar .menu li.dim a { color: rgba(233, 233, 233, .72); }
 .topbar .menu a > span { display: block; overflow: hidden; }
 .topbar .menu a > span > span {
   display: inline-block; transform: translateY(105%); transition: transform .3s var(--eo);

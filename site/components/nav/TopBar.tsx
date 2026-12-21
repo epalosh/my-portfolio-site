@@ -39,7 +39,7 @@ export function TopBar({ home = false, current, progressRef }: Props) {
   const menu = [
     { href: home ? '#top' : '/', label: 'Home', cur: false },
     ...nav.map((n) => ({ href: at(n.href), label: n.label, cur: false })),
-    { href: '/stats', label: 'Statistics', cur: current === 'stats', dim: true },
+    { href: '/stats', label: 'Statistics', cur: current === 'stats' },
   ];
 
   return (
@@ -81,7 +81,7 @@ export function TopBar({ home = false, current, progressRef }: Props) {
       <div id="menu" className="menu on-phone" inert={!open}>
         <ul>
           {menu.map((m, k) => (
-            <li key={m.href} className={'dim' in m ? 'dim' : undefined} style={{ '--k': k } as CSSProperties}>
+            <li key={m.href} style={{ '--k': k } as CSSProperties}>
               <a href={m.href} aria-current={m.cur ? 'page' : undefined} onClick={() => setOpen(false)}><span><span>{m.label}</span></span></a>
             </li>
           ))}
