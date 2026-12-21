@@ -1,7 +1,7 @@
 'use client';
 
 /* The hero on phones (≤760px; hidden on desktop): the name and the portrait plate, a rule, Currently filling the width,
-   a rule, then the profile links further down; the whole block centred in the first screen (phone-hero.css).
+   a rule, then the profile links right under it; the block near the top of the first screen (phone-hero.css).
    Entrance: all the text rises at once as the rules draw, and the portrait paints down from its top edge from .35s.
    `onStart` tells the hero the phone entrance has taken over (the desktop one must not run). */
 
