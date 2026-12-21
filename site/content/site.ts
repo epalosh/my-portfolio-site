@@ -103,7 +103,7 @@ export const involvements: Involvement[] = [
 
 /* ---------- about ---------- */
 export const about =
-  'Hi, I’m Ethan Palosh, a software engineer who loves building at the frontier of technology. I’m currently finishing my B.S. and M.S. in Computer Engineering & Computer Science. Outside of work, you’ll find me trying new foods, taking pictures, playing racket sports, or diving into whatever hobby has my attention that month. Lately, it’s been building AI agent competitions.';
+  'Hi, I’m Ethan Palosh. I’m currently finishing my B.S. and M.S. in Computer Engineering & Computer Science. Outside of work, you’ll find me trying new foods, taking pictures, playing racket sports, or diving into whatever hobby has my attention that month. Lately, it’s been building AI agent competitions.';
 
 /* ---------- projects & ventures, in display order ---------- */
 export type Project = {
@@ -236,7 +236,7 @@ export const archive = [
 export const site = {
   url: 'https://www.ethanpalosh.com',
   /* when the content last changed (sitemap lastmod, structured data dateModified): bump it with content edits */
-  updated: '2026-12-20',
+  updated: '2026-12-21',
   title: 'Ethan Palosh | Software Engineer',
   /* the title in link previews (og:title, twitter:title). iMessage drops a "Name | " segment that matches the domain,
      leaving only "Software Engineer"; no-break spaces around the pipe keep the whole title there, and read the same */
