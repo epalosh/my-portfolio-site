@@ -16,5 +16,5 @@ Builds the 2:1 images and muted loops for the home page's project cards. Not dep
 `src/` (captures, stock photos, supplied photos, wallpapers) is kept local and not committed; installs and outputs
 are ignored too. Setup: `npm install`, `python3 -m venv .venv && .venv/bin/pip install ultralytics mediapipe`.
 
-Live picks: OpenFOV `f40-rig-final`, Satori `s54-prompt-follow`, Oasis `o43-draw-then-alert-earth-nomoon`, Detailer
+Live picks: OpenFOV `f40-rig-final`, Satori `s54-prompt-follow`, Oasis `o44-blue-wake`, Detailer
 `d22-float-trio`, Peek `p23-flow-mac`.
