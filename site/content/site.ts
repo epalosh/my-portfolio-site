@@ -128,7 +128,7 @@ export const projects: Project[] = [
     title: 'Oasis', role: 'Co-Founding Engineer', shot: img.oasis as Shot, logo: logos.oasis,
     blurb: 'Oasis is a hardware product for the elderly living at home. It uses computer vision and AI to passively detect falls, respiratory distress, and calls for help with a high degree of accuracy.',
     stats: [], tags: ['Computer Vision', 'Edge AI', 'Hardware', 'Consumer'],
-    links: [{ label: 'Demo', href: 'https://drive.google.com/file/d/1wPBi1141VHwYWNmiUE421x3_ZUdiOig1/view' }, { label: 'GitHub', href: 'https://github.com/epalosh/Oasis/blob/main/2.2.py' }],
+    links: [{ label: 'Website', href: 'https://usclavalab.org/startup-directory/Oasis' }],
   },
   {
     title: 'Detailer', role: 'Solo Developer', sub: 'iOS app', shot: img.detailer as Shot, logo: logos.detailer,
