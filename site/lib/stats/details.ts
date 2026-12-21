@@ -104,7 +104,7 @@ export const regionOf = (cc: string, region: string | null) => (region && /^[A-Z
 
 /* the sections a visitor can reach, top to bottom */
 export const SECTIONS: Record<string, string> = {
-  top: 'Hero', experience: 'Experience', involvements: 'Involvements', about: 'About', projects: 'Projects', contact: 'Contact',
+  top: 'Hero', experience: 'Experience', involvements: 'Involvements', about: 'About', projects: 'Projects & Ventures', contact: 'Contact',
 };
 export const DEPTHS = ['25', '50', '75', '100'];
 

@@ -1,9 +1,9 @@
-/* Projects. Three cards a row; a row is a grid of .5rem + five auto rows, and each card a subgrid of it, so the frame,
+/* Projects. Four cards a row; a row is a grid of .5rem + five auto rows, and each card a subgrid of it, so the frame,
    head, description, links and tags line up across the row. */
 
 .s-proj .rows { margin-top: 2rem; padding-inline: 1.25rem; display: flex; flex-direction: column; gap: 3.5rem; }
 .s-proj .rw {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: .5rem repeat(5, auto);
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: .5rem repeat(5, auto);
   column-gap: .75rem; row-gap: .75rem;
 }
 /* empty placeholders that keep their grid slots, so the rows still line up */

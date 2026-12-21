@@ -1,6 +1,6 @@
 'use client';
 
-/* Projects & ventures: rows of three cards, each a 2:1 frame (screenshots letterboxed, never cropped), then a head
+/* Projects & ventures: rows of four cards, each a 2:1 frame (screenshots letterboxed, never cropped), then a head
    (logo, title, role), the description with its stats as a sentence, the links, and the tags in grey. The rows are
    subgrids, so every part lines up across a row.
    Reveal (desktop, motion allowed), row by row like Involvements: once a row reaches 92% of the window and its pictures
@@ -18,13 +18,13 @@ import './projects.css';
 /* after projects.css: the phone layout's rules override the desktop ones */
 import { PhoneProjects } from './PhoneProjects';
 
-const PER_ROW = 3;
+const PER_ROW = 4;
 
 function Card({ p, j }: { p: Project; j: number }) {
   return (
     <article className="u" style={{ gridColumn: j + 1, '--j': j } as CSSProperties}>
       <i className="pt desk" aria-hidden="true" />
-      <div className="fr"><Pic media={p.shot} frame={FRAME} eager sizes="(max-width: 760px) 100vw, 32vw" /></div>
+      <div className="fr"><Pic media={p.shot} frame={FRAME} eager sizes="(max-width: 760px) 100vw, 24vw" /></div>
       <h3 className="hd">
         <Logo src={p.logo} size="2.25rem" />
         <span className="tt">
@@ -44,7 +44,7 @@ function Card({ p, j }: { p: Project; j: number }) {
 
 export function Projects() {
   const root = useRef<HTMLElement>(null);
-  /* the cards, three to a row */
+  /* the cards, four to a row */
   const rows: Project[][] = [];
   for (let i = 0; i < projects.length; i += PER_ROW) rows.push(projects.slice(i, i + PER_ROW));
 
@@ -79,7 +79,7 @@ export function Projects() {
 
   return (
     <section id="projects" className="sec s-proj" ref={root}>
-      <SectionTitle>Projects</SectionTitle>
+      <SectionTitle>Projects &amp; Ventures</SectionTitle>
       <div className="rows">
         {rows.map((r, i) => (
           <div className="rw" key={i}>
