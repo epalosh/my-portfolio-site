@@ -57,7 +57,7 @@ export default function ExperiencePage() {
         <p>{xp.skills}</p>
       </section>
       <section>
-        <h2>Projects</h2>
+        <h2>Projects &amp; Ventures</h2>
         <ul>{xp.projects.map((p) => <li key={p}>{p}</li>)}</ul>
       </section>
     </main>

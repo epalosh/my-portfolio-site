@@ -91,7 +91,7 @@ export function llmsTxt() {
     '',
     ...involvements.map((i) => `- ${i.role}, ${L(i.title, i.href)} (${i.when}): ${i.blurb} Focus: ${i.focus.join(', ')}.`),
     '',
-    '## Projects',
+    '## Projects & Ventures',
     '',
     ...projects.map((p) => `- ${p.title} — ${p.role}${p.sub ? `, ${p.sub}` : ''}: ${p.blurb}${p.stats.length ? ` ${p.stats.join(', ')}.` : ''} Tags: ${p.tags.join(', ')}. ${p.links.map((l) => L(l.label, l.href)).join(' · ')}`),
     '',
