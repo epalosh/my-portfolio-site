@@ -8,6 +8,7 @@ import satori from '@/assets/img/satori.jpg';
 import openfov from '@/assets/img/openfov.jpg';
 import oasis from '@/assets/img/oasis.jpg';
 import detailer from '@/assets/img/detailer.jpg';
+import peek from '@/assets/img/peek.jpg';
 
 import lNominal from '@/assets/img/l-nominal.png';
 import lMicrosoft from '@/assets/img/l-microsoft.png';
@@ -20,6 +21,7 @@ import lSatori from '@/assets/img/l-satori.png';
 import lOasis from '@/assets/img/l-oasis.png';
 import lOpenfov from '@/assets/img/l-openfov.png';
 import lDetailer from '@/assets/img/l-detailer.png';
+import lPeek from '@/assets/img/l-peek.png';
 
 /* ---------- media ----------
    A photo may be cropped to any ratio between rMin and rMax (width / height), around its focal point fx/fy (%).
@@ -37,11 +39,12 @@ export const img = {
   openfov: { kind: 'shot', src: openfov, alt: 'OpenFOV tracking a driver’s head through a webcam and turning the sim-racing view to match', bg: '#050505', loop: '/media/openfov.mp4' },
   oasis: { kind: 'shot', src: oasis, alt: 'Oasis detecting a fall in a living room, with the pose skeleton drawn over the person and an urgent alert arriving on a phone', bg: '#0f1b22', loop: '/media/oasis.mp4' },
   detailer: { kind: 'shot', src: detailer, alt: 'Three iPhones floating on purple, showing Detailer’s Reflect, Dashboard and Compose screens', bg: '#5b45b0', loop: '/media/detailer.mp4' },
+  peek: { kind: 'shot', src: peek, alt: 'Peek on a MacBook: the camera mirror drops from the notch, is dragged, resized and takes a snapshot, then the screen becomes a ring light', bg: '#000000', loop: '/media/peek.mp4' },
 } satisfies Record<string, Media>;
 
 export const logos = {
   nominal: lNominal, microsoft: lMicrosoft, foreflight: lForeflight, nasa: lNasa, lavalab: lLavalab,
-  racing: lRacing, frc: lFrc, satori: lSatori, oasis: lOasis, openfov: lOpenfov, detailer: lDetailer,
+  racing: lRacing, frc: lFrc, satori: lSatori, oasis: lOasis, openfov: lOpenfov, detailer: lDetailer, peek: lPeek,
 } satisfies Record<string, StaticImageData>;
 
 /* ---------- who ---------- */
@@ -126,16 +129,22 @@ export const projects: Project[] = [
     links: [{ label: 'Demo', href: '/archive/satori-prod-demo/' }, { label: 'Website', href: '/archive/satori-inference/' }],
   },
   {
-    title: 'Oasis', role: 'Co-Founding Engineer', shot: img.oasis as Shot, logo: logos.oasis,
-    blurb: 'Oasis is a hardware product for the elderly living at home. It uses computer vision and AI to passively detect falls, respiratory distress, and calls for help with a high degree of accuracy.',
-    stats: [], tags: ['Computer Vision', 'Edge AI', 'Hardware', 'Consumer'],
-    links: [{ label: 'Website', href: 'https://usclavalab.org/startup-directory/Oasis' }],
-  },
-  {
     title: 'Detailer', role: 'Solo Developer', sub: 'iOS app', shot: img.detailer as Shot, logo: logos.detailer,
     blurb: 'A communication app built for college families, helping students and their loved ones keep a daily line of meaningful conversation. Built and published as a full-stack app before agentic coding was a thing.',
     stats: [], tags: ['Swift', 'JavaScript', 'Firebase', 'Cloud Functions', 'OpenAI API'],
     links: [{ label: 'App Store', href: 'https://apps.apple.com/us/app/detailer-stay-connected/id6504883187' }, { label: 'GitHub', href: 'https://github.com/epalosh/Detailer_Public' }],
+  },
+  {
+    title: 'Peek', role: 'Solo Developer', sub: 'macOS (open-source)', shot: img.peek as Shot, logo: logos.peek,
+    blurb: 'Peek is a mirror that lives behind the MacBook notch. Hover over it and your camera appears in a small card. Move away, and it’s gone. I designed it as a simple program with buttery smooth UX. Peek can also take photos and turn the screen into a ring light.',
+    stats: [], tags: ['Swift', 'AppKit', 'macOS'],
+    links: [{ label: 'GitHub', href: 'https://github.com/epalosh/Peek' }],
+  },
+  {
+    title: 'Oasis', role: 'Co-Founding Engineer', shot: img.oasis as Shot, logo: logos.oasis,
+    blurb: 'Oasis is a hardware product for the elderly living at home. It uses computer vision and AI to passively detect falls, respiratory distress, and calls for help with a high degree of accuracy.',
+    stats: [], tags: ['Computer Vision', 'Edge AI', 'Hardware', 'Consumer'],
+    links: [{ label: 'Website', href: 'https://usclavalab.org/startup-directory/Oasis' }],
   },
 ];
 
@@ -223,6 +232,7 @@ export const experiencePage = {
     'Satori Inference (co-founder & CTO): production-deployed B2B data platform built for manufacturing companies.',
     'Oasis (co-founding engineer): computer vision and edge AI that detects falls and distress for elderly people living at home.',
     'Detailer (solo developer): published full-stack iOS app in Swift, JavaScript and Python, 6,000+ lines.',
+    'Peek (solo developer): open-source macOS app in Swift: a camera mirror behind the MacBook notch that can take photos and turn the screen into a ring light.',
   ],
 };
 

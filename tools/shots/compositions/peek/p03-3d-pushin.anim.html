@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/kit/kit.css"><link rel="stylesheet" href="/compositions/satori/laptop.css"><link rel="stylesheet" href="/compositions/peek/peek.css">
+<style>.lp { --al: #3a3b3f; --al-d: #2a2b2e; --hi: rgba(255,255,255,.19); --pad: #404145; --side: #34353a; --bot: #1c1c1e; } .stage { background: #000; }
+.stage::after { content: ''; position: absolute; inset: 0; background: radial-gradient(60% 70% at 50% 35%, rgba(255,255,255,.06), transparent 70%); pointer-events: none; }</style>
+<body data-duration="8000" data-fps="60" data-poster="3600" data-wait="1"><div class="stage" id="stage"><div class="world" id="world"></div></div>
+<script src="/compositions/satori/laptop.js"></script><script src="/compositions/peek/peek.js"></script>
+<script>
+// The 3D MacBook, three-quarter, on black. The camera pushes in toward the notch as the pointer arrives and the mirror
+// opens, holds square-on, then pulls back as it closes.
+const P = Peek, E = P.ease, LID = 108;
+const { lp, screen: s } = P.mac3d(world, { lid: LID, wall: 'catalina' });
+Promise.all([...document.images].map((i) => i.decode())).then(() => delete document.body.dataset.wait);
+const cam = (z, x, y, yaw, pitch) => ({ yaw, pitch, dist: 3000 / z, target: P.point3d(LID, x, y), lens: 3000 });
+const WIDE = cam(0.46, 756, 470, -16, 12), CLOSE = cam(1.05, 756, 210, 0, LID - 90 + 1);
+const card = P.HOME, notch = { x: 762, y: 16 }, onCard = { x: 840, y: 190 }, rest = { x: 960, y: 520 };
+window.seek = async (t) => {
+  const k = E.io(E.seg(t, 300, 2400)) - E.io(E.seg(t, 5200, 7600));
+  Laptop.camera(stage, world, Laptop.lerpCam(WIDE, CLOSE, k));
+  const c = P.track(t, [[0, rest.x, rest.y], [1500, notch.x, notch.y], [2100, notch.x, notch.y], [2800, onCard.x, onCard.y], [4300, onCard.x, onCard.y],
+    [5100, 1120, 470], [8000, rest.x, rest.y]]);
+  s.set({ t, cursor: { ...c, a: 1 }, card: P.cardAt(t, card, 1600, 4800, { hover: P.ramp(t, 2550, 2750) * (1 - P.ramp(t, 4650, 4800)) }) });
+};
+seek(3600);
+</script>

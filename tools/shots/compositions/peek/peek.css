@@ -1,0 +1,104 @@
+/* Peek kit styles: a 14" MacBook Pro screen at 1512 × 982 points, drawn as in Peek's own Scene.swift
+   (AppStore/Tools in the Peek repo): menu bar 33pt, notch 186 × 33, card 400 × 250 at radius 16, the ring light's
+   band and glow, the hover-area editor and the status menu. Built by peek.js. */
+.pk-screen { position: absolute; left: 0; top: 0; width: 1512px; height: 982px; overflow: hidden; background: #000;
+  font-family: -apple-system, 'SF Pro Text', 'Helvetica Neue', sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+.pk-screen > * { position: absolute; }
+.pk-wall { inset: 0; overflow: hidden; }
+.pk-wall > img, .pk-wall > div { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pk-walldim, .pk-dim { inset: 0; background: #000; opacity: 0; pointer-events: none; }
+.pk-dim { top: 33px; }
+
+/* menu bar */
+.pk-bar { left: 0; top: 0; width: 1512px; height: 33px; background: rgba(0,0,0,.18); display: flex; align-items: center;
+  font-size: 13.5px; letter-spacing: -.005em; text-shadow: 0 0 1px rgba(0,0,0,.15); }
+.pk-bar .l { position: absolute; left: 20px; top: 0; height: 33px; display: flex; align-items: center; gap: 20px; }
+.pk-bar .l b { font-weight: 700; }
+.pk-bar .apple { font-size: 16px; margin-top: -2px; }
+.pk-bar .r { position: absolute; right: 16px; top: 0; height: 33px; display: flex; align-items: center; gap: 18px; }
+.pk-bar .r svg { display: block; }
+.pk-bar .ap { position: relative; }
+.pk-bar .ap.on::before { content: ''; position: absolute; left: -6px; top: -4px; right: -6px; bottom: -4px; border-radius: 6px; background: rgba(255,255,255,.22); }
+.pk-notch { left: 663px; top: -12px; width: 186px; height: 45px; background: #000; border-radius: 0 0 11px 11px; }
+
+/* desktop items (the ring light close-up) */
+.pk-note { left: 1148px; top: 43px; width: 350px; height: 68px; border-radius: 18px; background: rgba(51,51,54,.96);
+  box-shadow: 0 6px 22px rgba(0,0,0,.45), inset 0 0 0 .75px rgba(255,255,255,.12); }
+.pk-note .ic { position: absolute; left: 10px; top: 14px; width: 40px; height: 40px; }
+.pk-note .who { position: absolute; left: 60px; top: 15px; font-size: 13px; font-weight: 600; }
+.pk-note .msg { position: absolute; left: 60px; top: 35px; font-size: 13px; color: rgba(255,255,255,.85); }
+.pk-note .t { position: absolute; right: 14px; top: 15px; font-size: 12px; color: rgba(255,255,255,.5); }
+.pk-icon { width: 120px; text-align: center; }
+.pk-icon svg { display: block; margin: 0 auto; width: 64px; height: 64px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.4)); }
+.pk-icon span { display: inline-block; margin-top: 4px; font-size: 12px; font-weight: 500; text-shadow: 0 1px 3px rgba(0,0,0,.8); }
+
+/* the ring light: an SVG band with two blurred copies for its glow; masked around the pointer */
+.pk-ring { left: 0; top: 33px; width: 1512px; height: 949px; pointer-events: none; }
+.pk-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+
+/* the card */
+.pk-card { border-radius: 16px; background: #1a1a1a; box-shadow: 0 10px 34px rgba(0,0,0,.6); transform-origin: 50% 0; }
+.pk-card .ph { position: absolute; inset: 0; border-radius: 16px; overflow: hidden; }
+.pk-card .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pk-card .ph .warm { position: absolute; inset: 0; mix-blend-mode: soft-light; opacity: 0; }
+.pk-card .ph .flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+.pk-card .edge { position: absolute; inset: 0; border-radius: 16px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); pointer-events: none; }
+.pk-card .pin, .pk-card .shut { position: absolute; filter: drop-shadow(0 .5px 2.5px rgba(0,0,0,.55)); opacity: 0; }
+.pk-card .pin { right: 10px; top: 10px; width: 22px; height: 22px; }
+.pk-card .shut { right: 8px; bottom: 8px; width: 28px; height: 28px; }
+.pk-ghost { border-radius: 16px; outline: none; }
+.pk-ghost svg { position: absolute; inset: -2px; width: calc(100% + 4px); height: calc(100% + 4px); overflow: visible; }
+
+/* snapshot thumbnail, bottom-right */
+.pk-thumb { right: 20px; bottom: 20px; width: 180px; height: 112.5px; border-radius: 8px; overflow: hidden; background: #1a1a1a;
+  box-shadow: 0 6px 22px rgba(0,0,0,.6); opacity: 0; }
+.pk-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pk-thumb::after { content: ''; position: absolute; inset: 0; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); }
+
+/* guide (the safe triangle) */
+.pk-guide { left: 0; top: 0; width: 1512px; height: 982px; overflow: visible; pointer-events: none; }
+
+/* hover-area editor */
+.pk-editor { inset: 0; opacity: 0; pointer-events: none; }
+.pk-editor svg { position: absolute; inset: 0; }
+.pk-hud { position: absolute; left: 556px; top: 551px; width: 400px; height: 122px; border-radius: 14px; background: rgba(43,43,46,.96);
+  box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+.pk-hud h4 { position: absolute; left: 18px; top: 16px; font-size: 15px; font-weight: 600; }
+.pk-hud p { position: absolute; left: 18px; top: 40px; font-size: 13px; color: rgba(255,255,255,.55); }
+.pk-hud .b { position: absolute; bottom: 17px; height: 22px; line-height: 22px; padding: 0 12px; border-radius: 6px; background: rgba(255,255,255,.16); font-size: 13px; }
+.pk-hud .b.p { background: #0a84ff; }
+
+/* status menu */
+.pk-menu { width: 248px; border-radius: 11px; padding: 5px 0; background: rgba(38,38,40,.86); backdrop-filter: blur(30px) saturate(1.6);
+  box-shadow: 0 14px 40px rgba(0,0,0,.45), inset 0 0 0 .5px rgba(255,255,255,.2), 0 0 0 .5px rgba(0,0,0,.6);
+  font-size: 13.5px; opacity: 0; transform-origin: 50% 0; }
+.pk-menu .row { position: relative; height: 24px; margin: 0 5px; padding: 0 9px; display: flex; align-items: center; border-radius: 5px; }
+.pk-menu .row.hi { background: #0a64d8; }
+.pk-menu .row.sw { height: 30px; font-weight: 600; }
+.pk-menu .row.sl { height: 26px; font-size: 12px; color: rgba(255,255,255,.55); }
+.pk-menu .row.hd { height: 22px; font-size: 11.5px; font-weight: 600; color: rgba(255,255,255,.45); }
+.pk-menu .row.dis { color: rgba(255,255,255,.35); }
+.pk-menu .row .k { margin-left: auto; color: rgba(255,255,255,.45); }
+.pk-menu .row .chk { position: absolute; left: 0; width: 9px; text-align: center; font-size: 12px; }
+.pk-menu .sep { height: 1px; margin: 5px 14px; background: rgba(255,255,255,.12); }
+.pk-sw { margin-left: auto; position: relative; width: 32px; height: 18px; border-radius: 9px; background: rgba(255,255,255,.2); }
+.pk-sw i { position: absolute; left: 1.5px; top: 1.5px; width: 15px; height: 15px; border-radius: 50%; background: #fff; box-shadow: 0 .5px 2px rgba(0,0,0,.4); }
+.pk-sl { position: absolute; left: 95px; right: 14px; top: 50%; height: 4px; margin-top: -2px; border-radius: 2px; background: rgba(255,255,255,.18); }
+.pk-sl b { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; background: #0a84ff; }
+.pk-sl i { position: absolute; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: #e8e8e8; box-shadow: 0 .5px 2px rgba(0,0,0,.5); }
+
+.pk-cursor { left: 0; top: 0; width: 24px; height: 34px; overflow: visible; filter: drop-shadow(0 1.5px 2px rgba(0,0,0,.45)); pointer-events: none; }
+
+/* frames: a flat, front-on MacBook (like Peek's App Store screenshots) */
+.pk-flat { position: absolute; }
+.pk-flat .lid { position: absolute; border-radius: 26px 26px 0 0; background: #0b0b0c; box-shadow: inset 0 0 0 2px #2a2a2d, inset 0 0 0 3px #111; }
+.pk-flat .scrn { position: absolute; overflow: hidden; border-radius: 10px 10px 0 0; }
+.pk-flat .base { position: absolute; border-radius: 3px 3px 14px 14px;
+  background: linear-gradient(180deg, #3a3b3f 0%, #2a2b2e 40%, #1b1b1d 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.18); }
+.pk-flat .base i { position: absolute; left: 50%; top: 0; width: 15%; height: 42%; margin-left: -7.5%; border-radius: 0 0 8px 8px; background: #1c1c1e; }
+
+/* brand plate: Peek's site is black and white */
+.pk-plate { position: absolute; inset: 0; background: #000; overflow: hidden; }
+.pk-plate.grain::after { content: ''; position: absolute; inset: 0; opacity: .05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.pk-type { position: absolute; font-family: -apple-system, 'SF Pro Display', sans-serif; color: #fff; letter-spacing: -.02em; }

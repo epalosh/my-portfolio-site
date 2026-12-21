@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/kit/kit.css"><link rel="stylesheet" href="/compositions/peek/peek.css">
+<body data-duration="6000" data-fps="60" data-poster="2300" data-wait="1"><div class="pk-plate" id="plate"></div>
+<script src="/compositions/peek/peek.js"></script>
+<script>
+// The App Store framing: a front-on MacBook on black. The pointer goes up to the notch, the mirror drops open, the
+// pointer moves onto it (pin and shutter show), then away, and it closes. Motion follows Peek's hover animation.
+const P = Peek, E = P.ease;
+plate.insertAdjacentHTML('beforeend', '<div style="position:absolute;left:0;right:0;bottom:-40px;height:160px;background:radial-gradient(50% 60% at 50% 40%, rgba(255,255,255,.07), transparent 70%)"></div>');
+const mac = P.flat(plate, { width: 800, left: 163, top: 20, wall: 'catalina' });
+const s = mac.screen;
+Promise.all([...document.images].map((i) => i.decode())).then(() => delete document.body.dataset.wait);
+const card = P.HOME, notch = { x: 762, y: 16 }, onCard = { x: 826, y: 178 }, rest = { x: 900, y: 430 };
+window.seek = async (t) => {
+  const c = P.track(t, [[0, rest.x, rest.y], [1100, notch.x, notch.y], [1700, notch.x, notch.y], [2300, onCard.x, onCard.y], [3300, onCard.x, onCard.y],
+    [4100, 1130, 470], [6000, rest.x, rest.y]]);
+  s.set({ t, cursor: { ...c, a: 1 },
+    card: P.cardAt(t, card, 1200, 3700, { hover: P.ramp(t, 2050, 2250) * (1 - P.ramp(t, 3550, 3700)) }) });
+};
+seek(2300);
+</script>

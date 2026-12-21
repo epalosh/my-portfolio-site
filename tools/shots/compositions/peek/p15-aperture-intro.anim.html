@@ -1,0 +1,63 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/kit/kit.css"><link rel="stylesheet" href="/compositions/peek/peek.css">
+<style>
+  #ic { position: absolute; left: 600px; top: 300px; width: 0; height: 0; }
+  #ic svg { position: absolute; left: -150px; top: -150px; width: 300px; height: 300px; overflow: visible; }
+  #lens { position: absolute; overflow: hidden; background: #111; }
+  #lens img { position: absolute; left: 50%; top: 50%; width: 560px; height: 350px; margin: -175px 0 0 -280px; object-fit: cover; }
+  #lens .edge { position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); }
+  #rule { position: absolute; left: 0; right: 0; top: 92px; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.16) 18%, rgba(255,255,255,.16) 82%, transparent); }
+  #notch { position: absolute; left: 470px; top: 92px; width: 260px; height: 46px; background: #000; border-radius: 0 0 15px 15px; box-shadow: 0 1px 0 rgba(255,255,255,.16), 1px 0 0 rgba(255,255,255,.1), -1px 0 0 rgba(255,255,255,.1); }
+  #word { position: absolute; left: 0; right: 0; top: 520px; text-align: center; font: 600 15px -apple-system, 'SF Pro Display', sans-serif; letter-spacing: .32em; color: rgba(255,255,255,.55); text-indent: .32em; }
+</style>
+<body data-duration="8000" data-fps="60" data-poster="4400" data-wait="1"><div class="pk-plate" id="plate">
+  <div id="rule"></div><div id="notch"></div>
+  <div id="lens"><img src="/src/peek/portrait.jpg"><div class="edge"></div></div>
+  <div id="ic"><svg viewBox="-282 -282 564 564"><defs><clipPath id="inner"><circle r="236"/></clipPath></defs>
+    <circle id="ring" r="250" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round"/>
+    <g clip-path="url(#inner)"><g id="blades" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round"></g></g></svg></div>
+  <div id="word">PEEK</div></div>
+<script src="/compositions/peek/peek.js"></script>
+<script>
+// Brand opener, black and white like Peek's site: the aperture icon draws itself (ring, then its six blade edges), its
+// blades swing open and the opening shows the mirror; the opening becomes the card, which rises to sit under a notch.
+// Then it all runs back into the icon, which undraws, so the loop is seamless.
+const P = Peek, E = P.ease;
+Promise.all([...document.images].map((i) => i.decode())).then(() => delete document.body.dataset.wait);
+// the icon's six lines (aperture.svg), centred on 0,0
+const L = [[512, 407, 264.86, 549.69], [421.07, 459.5, 421.07, 744.88], [421.07, 564.5, 668.21, 707.19], [512, 617, 759.14, 474.31], [602.93, 564.5, 602.93, 279.12], [602.93, 459.5, 355.79, 316.81]]
+  .map((l) => l.map((v) => v - 512));
+const lines = L.map(([x1, y1, x2, y2]) => { const e = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+  Object.assign(e.dataset, { len: Math.hypot(x2 - x1, y2 - y1) }); e.setAttribute('x1', x1); e.setAttribute('y1', y1); e.setAttribute('x2', x2); e.setAttribute('y2', y2);
+  blades.appendChild(e); return e; });
+const C = 2 * Math.PI * 250;
+ring.setAttribute('stroke-dasharray', C); ring.setAttribute('transform', 'rotate(-90)');
+const K = 300 / 564;                  // svg units → px
+const CARD = { w: 560, h: 350, x: 320, y: 92 + 46 + 14 };   // 1.4× the real card, under the 1.4× notch
+// one master curve: 0 = blank, 1 = icon drawn, 2 = open (lens), 3 = card in place; out runs the same path back
+const phase = (t) => P.keys(t, [[0, 0], [1500, 1], [1800, 1], [2900, 2], [3800, 3], [5700, 3], [6500, 2], [7200, 1], [7300, 1], [8000, 0]], (x) => x);
+window.seek = async (t) => {
+  const p = phase(t);
+  const draw = E.io(Math.min(1, p)), open = E.io(Math.min(1, Math.max(0, p - 1))), card = E.io(Math.max(0, p - 2));
+  // drawing: the ring first, then each blade edge, a little after the one before
+  ring.setAttribute('stroke-dashoffset', C * (1 - E.seg(draw, 0, 0.6)));
+  lines.forEach((e, i) => { const len = +e.dataset.len, k = E.seg(draw, 0.35 + i * 0.08, 0.6 + i * 0.08);
+    e.setAttribute('stroke-dasharray', len); e.setAttribute('stroke-dashoffset', len * (1 - k)); });
+  // opening: the blades swing and slide out past the ring, the lens (the face) grows in the middle
+  blades.setAttribute('transform', `rotate(${-38 * open}) scale(${1 + 1.4 * open})`);
+  blades.style.opacity = 1 - E.seg(open, 0.55, 1);
+  const r0 = 236 * K * open;
+  // lens → card: centre, size and corner radius move together
+  const cx = 600, cy = E.lerp(300, CARD.y + CARD.h / 2, card);
+  const w = E.lerp(2 * r0, CARD.w, card), h = E.lerp(2 * r0, CARD.h, card), rad = E.lerp(r0, 16 * 1.4, card);
+  Object.assign(lens.style, { left: cx - w / 2 + 'px', top: cy - h / 2 + 'px', width: w + 'px', height: h + 'px', borderRadius: rad + 'px',
+    opacity: open > 0.001 ? 1 : 0, boxShadow: card > 0 ? `0 ${14 * card}px ${40 * card}px rgba(0,0,0,${0.6 * card})` : 'none' });
+  lens.querySelector('img').style.transform = `scale(${1.25 - 0.25 * card})`;
+  // the icon's ring hands over to the card's edge, and the icon rides up with it
+  ic.style.transform = `translateY(${(cy - 300)}px) scale(${1 + 0.15 * card})`;
+  ic.style.opacity = 1 - E.seg(card, 0, 0.45);
+  const n = E.seg(card, 0.25, 1);
+  notch.style.transform = `translateY(${-60 * (1 - n)}px)`; notch.style.opacity = n; rule.style.opacity = n;
+  word.style.opacity = E.seg(draw, 0.6, 1) * (1 - E.seg(card, 0, 0.5)); word.style.transform = `translateY(${8 * (1 - E.seg(draw, 0.6, 1))}px)`;
+};
+seek(4400);
+</script>
