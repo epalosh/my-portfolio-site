@@ -31,6 +31,7 @@ Next.js App Router site: the home page (`app/page.tsx`) and `/stats` (`app/stats
 | `components/text/`, `components/media/` | `Line`, `SectionTitle`, `SplitText`; `Pic`, `Logo`. |
 | `components/stats/`, `lib/stats/`, `app/api/stats/` | Visitor counting (Redis) and the `/stats` page. |
 | `lib/seo/`, `app/robots.ts`, `app/sitemap.ts`, `app/llms.txt/` | Machine-readable layer: JSON-LD, `/llms.txt`, robots, sitemap. Generated from `content/site.ts`; bump `site.updated` with content edits. Scored by `../seo/`. |
+| `app/tune/` | Phone spacing playground at `/tune` (`npm run dev` only; 404 in production): sliders for each vertical gap. |
 | `lib/motion/` | `reveal.ts` (scroll reveals), `items.ts` (per-item reveals), `scroll.ts` (Lenis, Dwell), `phone.ts` (phone animations). |
 
 ## Conventions

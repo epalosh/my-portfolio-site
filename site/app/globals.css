@@ -209,7 +209,7 @@ img { display: block; max-width: 100%; }
   /* one column: no forced screens, just steady room between sections */
   .sec { display: block; min-height: 0; padding-top: 4rem; padding-bottom: 1.5rem; }
   #projects { padding-bottom: 3rem; }
-  #contact { display: block; min-height: 0; padding-block: 8rem 7rem; }
+  #contact { display: block; min-height: 0; padding-block: 11.19rem 9.19rem; }
   /* section titles stay put on phones; only their hairline draws */
   .motion .shead [data-r=line] > .ln-i { transform: none !important; transition: none !important; }
   .shead h2 { font-size: 2rem; }
