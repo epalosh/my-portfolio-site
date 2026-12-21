@@ -1,12 +1,15 @@
 'use client';
 
-/* The site's top bar: Home, the sections, Statistics and LinkedIn. On the home page the section links scroll within
-   the page and the hairline fills with the scroll (Hero drives it); elsewhere they lead back to the home page.
-   On phones Home, the sections and Statistics fold into a menu: the button at the left turns the bar black and drops a black
-   sheet under it, the same links down it, left-aligned on the page's margin. A link, a tap outside, Escape or a wider window closes it. */
+/* The site's top bar: Home; About, Projects, Contact and Essays (greyed, coming soon); on the right the X, GitHub and
+   LinkedIn marks, then Statistics at the far right. On the home page the section links scroll within the page and
+   the hairline fills with the scroll (Hero drives it); elsewhere they lead back to the home page.
+   On phones the marks stay on the right and Home, the sections and Statistics fold into a menu: the button at the left
+   turns the bar black and drops a black sheet under it, the same links down it, left-aligned on the page's margin.
+   A link, a tap outside, Escape or a wider window closes it. */
 
 import { Fragment, useEffect, useRef, useState, type CSSProperties, type Ref } from 'react';
 import { links, nav } from '@/content/site';
+import { Mark } from './Icons';
 import { toggleTheme } from '@/lib/theme';
 import './topbar.css';
 
@@ -37,10 +40,11 @@ export function TopBar({ home = false, current, progressRef }: Props) {
   }, [open]);
 
   const menu = [
-    { href: home ? '#top' : '/', label: 'Home', cur: false },
-    ...nav.map((n) => ({ href: at(n.href), label: n.label, cur: false })),
-    { href: '/stats', label: 'Statistics', cur: current === 'stats' },
+    { href: home ? '#top' : '/', label: 'Home', cur: false, soon: false },
+    ...nav.map((n) => ({ href: n.soon ? n.href : at(n.href), label: n.label, cur: false, soon: !!n.soon })),
+    { href: '/stats', label: 'Statistics', cur: current === 'stats', soon: false },
   ];
+  const ext = { target: '_blank', rel: 'noopener' } as const;
 
   return (
     <nav className={`g fixbar topbar${open ? ' open' : ''}${stats ? ' inv' : ''}`} aria-label="Main" ref={bar}>
@@ -57,19 +61,27 @@ export function TopBar({ home = false, current, progressRef }: Props) {
         <p className="sttl desk" aria-hidden="true">{current === 'advanced' ? 'Advanced Statistics' : 'Page Statistics'}</p>
       ) : (
         <div className="grp sl desk">
-          {nav.map((n) => (
+          {nav.map((n, k) => (
             <Fragment key={n.href}>
-              <a className="mask" href={at(n.href)}><span>{n.label}</span></a>
-              <i aria-hidden="true">/</i>
+              {k > 0 && <i aria-hidden="true">/</i>}
+              {n.soon
+                ? <span className="soon"><span className="mask"><span>{n.label}</span></span><span className="mask sup"><span>(coming soon)</span></span></span>
+                : <a className="mask" href={at(n.href)}><span>{n.label}</span></a>}
             </Fragment>
           ))}
-          <a className="mask" href="/stats"><span>Statistics</span></a>
         </div>
       )}
       <div className="grp rt">
         {stats
           ? <a className="mask r on-phone hm" href={home ? '#top' : '/'}><span>Home</span></a>
-          : <a className="mask r" href={links.linkedin} target="_blank" rel="noopener"><span>LinkedIn</span></a>}
+          : <>
+              <span className="ics">
+                <a className="mask ico" href={links.x} aria-label="X" {...ext}><span><Mark name="x" /></span></a>
+                <a className="mask ico" href={links.github} aria-label="GitHub" {...ext}><span><Mark name="github" /></span></a>
+                <a className="mask ico" href={links.linkedin} aria-label="LinkedIn" {...ext}><span><Mark name="linkedin" /></span></a>
+              </span>
+              <a className="mask desk" href="/stats"><span>Statistics</span></a>
+            </>}
       </div>
       {current === 'stats' && (
         <span className="advz desk" onDoubleClick={() => setAdv(true)}>
@@ -82,7 +94,9 @@ export function TopBar({ home = false, current, progressRef }: Props) {
         <ul>
           {menu.map((m, k) => (
             <li key={m.href} style={{ '--k': k } as CSSProperties}>
-              <a href={m.href} aria-current={m.cur ? 'page' : undefined} onClick={() => setOpen(false)}><span><span>{m.label}</span></span></a>
+              {m.soon
+                ? <span className="soon"><span><span>{m.label} <small>(coming soon)</small></span></span></span>
+                : <a href={m.href} aria-current={m.cur ? 'page' : undefined} onClick={() => setOpen(false)}><span><span>{m.label}</span></span></a>}
             </li>
           ))}
         </ul>
