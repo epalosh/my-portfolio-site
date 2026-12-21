@@ -1,0 +1,56 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/kit/kit.css"><link rel="stylesheet" href="/compositions/satori/laptop.css">
+<style>.layer { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; } .tp { position: absolute; left: 418px; top: 160px; width: 828px; height: 268px; visibility: hidden; }</style>
+<style>/* make the Mac read at the closest point: a brighter aluminium rim and a glow behind the lid top */ .lp-front { box-shadow: inset 0 0 0 1.2px rgba(255,255,255,.2), inset 0 0 0 3px rgba(255,255,255,.04); } .plate-brand::after { background: radial-gradient(ellipse 50% 60% at 50% 22%, rgba(20,184,166,.24), rgba(20,184,166,.07) 45%, transparent 72%); } .lp-front .scr { background: #0f0f10; }
+/* a lighter space grey than laptop.css's dark finish */
+.lp { --al: #3a3b3f; --al-d: #2a2b2e; --hi: rgba(255,255,255,.19); --pad: #404145; --side: #34353a; --bot: #1c1c1e; }</style>
+<body data-duration="11000" data-fps="60" data-poster="7700" data-wait="1"><div class="stage plate-brand" id="stage" style="--gy:40%"><div class="world" id="world"></div></div>
+<script src="/compositions/satori/laptop.js"></script>
+<script>
+// s52 with a lighter body and a closer camera: from the wide shot it pushes in on the prompt box until the text is
+// large, pans with the caret as the real question is typed (caret x per character measured from the captures),
+// eases back until the whole question and its box are in frame and holds, then pulls back to the generated dashboard framed large (KPIs and both charts) for a beat before the wide
+// shot. Real captures only (src/satori/r2/type/NNN.png, src/satori/module1-dark.png).
+const E = Laptop.ease, LID = 108, N = 94; // the whole question, its "?" included
+const CARET = [485,499,507,511,520,528,528,542,548,556,565,574,583,588,591,600,609,609,616,620,629,638,646,646,654,663,671,676,676,686,694,702,702,720,729,737,742,742,754,764,772,779,786,786,796,804,804,817,826,836,838,847,856,865,874,882,882,896,906,918,926,932,935,948,957,957,964,973,973,983,991,1000,1000,1008,1016,1024,1030,1030,1039,1050,1050,1062,1071,1080,1088,1091,1091,1104,1113,1122,1122,1139,1148,1156,1164]; // app px, after character i
+const lp = Laptop.create(world, { lid: LID, screen: (app) => {
+  app.innerHTML = '<img class="layer" src="/src/satori/r2/prompt-base.png">' +
+    Array.from({ length: N + 1 }, (_, i) => '<img class="tp" src="/src/satori/r2/type/' + String(i).padStart(3, '0') + '.png">').join('') +
+    '<img class="layer" id="dash" style="background:#000" src="/src/satori/module1-dark.png">';
+} });
+const tps = [...lp.app.querySelectorAll('.tp')], dash = lp.app.querySelector('#dash');
+Promise.all([...lp.app.querySelectorAll('img')].map((i) => i.decode())).then(() => { delete document.body.dataset.wait; });
+
+const SQ = LID - 90 + 1;                    // square-on to the lid
+const cam = (s, u, v, yaw = 0, pitch = SQ) => ({ yaw, pitch, dist: 3000 / s, target: Laptop.screenPoint(LID, u, v), lens: 3000 });
+const M = cam(0.42, 720, 560, -10, 10);     // wide: the whole laptop
+const ZT = 2.6, VW = 1200 / ZT;             // typing zoom; visible width in app px
+const LINE_Y = 236;                          // the typed line (y 227) a little above centre, the chip below it
+const T_TYPE = [1900, 4600];                 // typing runs over these ms
+const DASH = cam(0.98, 832, 306);            // the dashboard: title, KPIs and both charts
+const FULL = cam(1.3, 832, 262);             // the whole prompt box, the full question across it
+const caretAt = (n) => { const i = Math.min(N - 1, Math.floor(n)), f = n - i; return CARET[i] + (CARET[i + 1] - CARET[i]) * f; };
+const typed = (t) => N * E.seg(t, T_TYPE[0], T_TYPE[1]);
+// the camera keeps the caret ~65% across, never left of the box's start; smoothed over ±150ms so per-letter jumps
+// become one steady pan
+const followX = (t) => { let s = 0; for (let j = -4; j <= 4; j++) s += Math.max(416, caretAt(typed(t + j * 37.5)) - 0.15 * VW); return s / 9; };
+const typeCam = (t) => cam(ZT, followX(t), LINE_Y);
+
+let last = -1;
+window.seek = async (t) => {
+  let c;
+  if (t < 2000) c = Laptop.lerpCam(M, typeCam(2000), E.io(E.seg(t, 300, 2000)));
+  else if (t < 4700) c = typeCam(t);
+  else if (t < 5900) c = Laptop.lerpCam(typeCam(4700), FULL, E.io(E.seg(t, 4700, 5400)));
+  else if (t < 8300) c = Laptop.lerpCam(FULL, DASH, E.io(E.seg(t, 5900, 7100)));
+  else c = Laptop.lerpCam(DASH, M, E.io(E.seg(t, 8300, 10000)));
+  Laptop.camera(stage, world, c);
+  const n = t > 8000 ? 0 : Math.round(typed(t));
+  if (n !== last) { tps.forEach((e, i) => e.style.visibility = i === n ? 'visible' : 'hidden'); last = n; }
+  // page change while the camera pulls back: prompt out, the generated module in; at the end, back to the prompt
+  const out1 = E.io(E.seg(t, 6000, 6300)), in1 = E.io(E.seg(t, 6300, 6850)), out2 = E.io(E.seg(t, 10300, 10500)), in2 = E.out(E.seg(t, 10550, 10990));
+  const promptVis = t < 8000 ? 1 - out1 : in2, dashVis = t < 8000 ? in1 : 1 - out2;
+  lp.app.querySelector('.layer').style.opacity = promptVis; tps[n].style.opacity = promptVis;
+  dash.style.opacity = dashVis;
+};
+seek(7700);
+</script>
