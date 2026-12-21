@@ -1,0 +1,37 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/kit/kit.css"><link rel="stylesheet" href="/compositions/peek/peek.css">
+<body data-duration="8000" data-fps="60" data-poster="3000" data-wait="1"><div class="pk-plate" id="plate"><div id="cam" style="position:absolute;left:0;top:0;transform-origin:0 0"></div></div>
+<script src="/compositions/peek/peek.js"></script>
+<script>
+// Pin it open: hover the notch and click it, the pin on the card fills, and the mirror stays put while the pointer
+// wanders the desktop. Back on the card, click the pin: it empties, and moving away closes the mirror.
+const P = Peek, E = P.ease;
+const s = P.screen(cam, { wall: 'catalina' });
+Promise.all([...document.images].map((i) => i.decode())).then(() => delete document.body.dataset.wait);
+// wide enough to see the pointer roam; pushes in on the pin as it's clicked on and off
+const WIDE = [756, 273, 1.1], NEAR = [850, 167, 1.8];
+const mixv = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
+const pinEl = s.el.querySelector('.pk-card .pin');
+const card = P.HOME, notch = { x: 762, y: 16 }, rest = { x: 1010, y: 390 };
+const pin = { x: card.x + card.w - 21, y: card.y + 21 };
+const shut = s.el.querySelector('.pk-card .shut');
+window.seek = async (t) => {
+  const kc = E.io(E.seg(t, 900, 1450)) - E.io(E.seg(t, 1900, 2700)) + E.io(E.seg(t, 4500, 5250)) - E.io(E.seg(t, 6000, 6800));
+  const [CX, CY, Z] = mixv(WIDE, NEAR, kc);
+  cam.style.transform = `translate(${600 - CX * Z}px,${300 - CY * Z}px) scale(${Z})`;
+  const c = P.track(t, [[0, rest.x, rest.y], [800, notch.x, notch.y], [1500, notch.x, notch.y], [2300, 420, 430], [3000, 330, 300],
+    [3700, 1160, 470], [4400, 1230, 240], [5200, pin.x + 3, pin.y + 3], [5900, pin.x + 3, pin.y + 3], [6800, 1110, 430], [8000, rest.x, rest.y]], 0.09);
+  const click = (a) => 1 - 0.12 * Math.sin(Math.PI * E.seg(t, a, a + 160));
+  const pinned = t > 1260 && t < 5660;
+  const onCard = P.ramp(t, 4900, 5100) * (1 - P.ramp(t, 6100, 6250));
+  // pinned: the filled pin shows on its own; on the card, the shutter shows too
+  const pinVis = Math.max(onCard, pinned ? P.ramp(t, 1260, 1420) : 0);
+  const cardNow = P.cardAt(t, card, 900, 6250, { hover: pinVis, pinned });
+  s.set({ t, cursor: { ...c, a: 1, scale: Math.min(click(1250), click(5650)) }, card: cardNow,
+    notchGlow: Math.sin(Math.PI * E.seg(t, 1250, 1650)) * 0.9 });
+  shut.style.opacity = onCard;
+  // the pin pops as it toggles
+  const pop = (a) => Math.sin(Math.PI * E.seg(t, a, a + 380));
+  pinEl.style.transform = `scale(${1 + 0.45 * Math.max(pop(1260), pop(5660))})`;
+};
+seek(3000);
+</script>

@@ -1,0 +1,37 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/kit/kit.css"><link rel="stylesheet" href="/compositions/satori/laptop.css"><link rel="stylesheet" href="/compositions/peek/peek.css">
+<style>.lp { --al: #3a3b3f; --al-d: #2a2b2e; --hi: rgba(255,255,255,.19); --pad: #404145; --side: #34353a; --bot: #1c1c1e; }
+.stage { background: #020202; }
+#air { position: absolute; left: 0; top: 0; width: 1200px; height: 600px; pointer-events: none; mix-blend-mode: screen; z-index: 2; }</style>
+<body data-duration="10000" data-fps="60" data-poster="5200" data-wait="1"><div class="stage" id="stage"><div class="world" id="world"></div><div id="air"></div></div>
+<script src="/compositions/satori/laptop.js"></script><script src="/compositions/peek/peek.js"></script>
+<script>
+// A dark room. The mirror is open; Ring Light comes up as a thick band and Dim Screen darkens the rest, so the screen
+// becomes the light on your face: the face in the mirror brightens, the keyboard and the desk in front of the laptop
+// catch the light, and a little of it hangs in the air. The camera drifts slowly around the laptop at desk height.
+const P = Peek, E = P.ease, LID = 108, D = Laptop.D;
+const { lp, screen: s } = P.mac3d(world, { lid: LID, wall: 'catalina', shadow: 0.9 });
+// light on the desk: a floor plane in front of the lid
+const desk = document.createElement('div');
+const DW = D.W * 3.2, DH = 2200, DZ = 700;
+desk.className = 'lp-f';
+desk.style.cssText = `width:${DW}px;height:${DH}px;left:${-DW / 2}px;top:${-DH / 2}px;transform:translate3d(0px,${D.T + 0.5}px,${DZ}px) rotateX(90deg);backface-visibility:visible;opacity:0;` +
+  `background:radial-gradient(ellipse 26% 30% at 50% ${((DH / 2 - DZ + D.D / 2) / DH * 100).toFixed(1)}%, rgba(255,238,220,.8), rgba(255,238,220,.22) 45%, transparent 75%)`;
+lp.root.insertBefore(desk, lp.root.children[1]);
+const deckSpill = lp.root.querySelector('.lp-deck .spill');
+Promise.all([...document.images].map((i) => i.decode())).then(() => delete document.body.dataset.wait);
+const TAU = Math.PI * 2;
+window.seek = async (t) => {
+  const ph = TAU * t / 10000;
+  const c = { yaw: -16 + 9 * Math.sin(ph), pitch: 10 + 0.8 * Math.cos(ph), dist: 3000 / (0.37 + 0.015 * Math.cos(ph)), target: Laptop.screenPoint(LID, 720, 760), lens: 3000, y: 62 };
+  Laptop.camera(stage, world, c);
+  const a = P.ramp(t, 900, 2300) * (1 - P.ramp(t, 8000, 9400));
+  const b = 0.12 + 0.43 * E.io(E.seg(t, 1500, 4200)) - 0.43 * E.io(E.seg(t, 6800, 9200));
+  const lit = a * Math.min(1, b / 0.55);
+  s.set({ t, ring: { b, a, warmth: 0.6 }, dim: 0.75 * lit, card: { ...P.HOME, a: 1, s: 1, light: lit } });
+  desk.style.opacity = lit;
+  deckSpill.style.background = `radial-gradient(ellipse 75% 70% at 50% 0%, rgba(255,240,226,${(0.32 * lit).toFixed(3)}), rgba(255,240,226,${(0.08 * lit).toFixed(3)}) 50%, transparent 85%)`;
+  const p = Laptop.project(c, Laptop.screenPoint(LID, 720, 430));
+  air.style.background = `radial-gradient(${(520 * p[2]).toFixed(0)}px ${(330 * p[2]).toFixed(0)}px at ${p[0].toFixed(1)}px ${p[1].toFixed(1)}px, rgba(255,236,220,${(0.1 * lit).toFixed(3)}), transparent 70%)`;
+};
+seek(5200);
+</script>

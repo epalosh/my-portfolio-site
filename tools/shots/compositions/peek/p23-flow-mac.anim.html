@@ -1,0 +1,49 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/kit/kit.css"><link rel="stylesheet" href="/compositions/peek/peek.css">
+<body data-duration="12100" data-fps="60" data-poster="9600" data-wait="1"><div class="pk-plate" id="plate"><div id="cam_" style="position:absolute;left:0;top:0;width:1200px;height:600px;transform-origin:0 0"></div><div id="glow" style="position:absolute;left:0;right:0;bottom:-60px;height:220px;pointer-events:none;opacity:0;background:radial-gradient(48% 55% at 50% 35%, rgba(255,238,220,.28), transparent 72%)"></div></div>
+<script src="/compositions/peek/peek.js"></script><script src="/compositions/peek/flow.js"></script>
+<script>
+// The whole of Peek on the front-on MacBook (Peek's App Store framing): the view leans in on the card for the drag,
+// resize and snapshot, eases back to the whole laptop for the ring light, whose light spills under it.
+const P = Peek, E = P.ease;
+const mac = P.flat(cam_, { width: 800, left: 163, top: 20, wall: 'catalina' }), s = mac.screen; Flow.install(s);
+Promise.all([...document.images].map((i) => i.decode())).then(() => delete document.body.dataset.wait);
+// The camera: [t, zoom, screen point to centre]. Each shot's centre is fitted at its own zoom, so the view never
+// shows past the screen's edge there, and zoom (in log space) and centre run on one monotone cubic curve through the
+// shots (PCHIP): no stops between them, no overshoot, nothing snapping into place mid-move.
+const TL = mac.at(0, 0), BR = mac.at(P.W, P.H);
+const SHOTS = [[0, 1], [900, 1], [1900, 1.6, 756, 230], [3300, 1.6, 420, 430], [5600, 1.6, 440, 500], [6700, 1.6, 560, 560],
+  [7600, 1.2, 756, 600], [8800, 1, null], [12100, 1, null]];
+const K = SHOTS.map(([t, z, x, y]) => {
+  if (x == null) return [t, Math.log(z), 600, 300];            // the whole laptop, as laid out
+  const p = mac.at(x, y), hw = 600 / z, hh = 300 / z;
+  const cx = BR.x - TL.x > 2 * hw ? Math.min(BR.x - hw, Math.max(TL.x + hw, p.x)) : (TL.x + BR.x) / 2;
+  const cy = BR.y - TL.y > 2 * hh ? Math.min(BR.y - hh, Math.max(TL.y + hh, p.y)) : (TL.y + BR.y) / 2;
+  return [t, Math.log(z), cx, cy];
+});
+// monotone cubic Hermite through the keys, per channel
+const T = K.map((k) => k[0]);
+const slopes = (c) => {
+  const v = K.map((k) => k[c]), d = v.slice(1).map((x, i) => (x - v[i]) / (T[i + 1] - T[i]));
+  return v.map((_, i) => {
+    if (i === 0 || i === v.length - 1) return 0;
+    const a = d[i - 1], b = d[i];
+    if (a * b <= 0) return 0;
+    const w1 = 2 * (T[i + 1] - T[i]) + (T[i] - T[i - 1]), w2 = (T[i + 1] - T[i]) + 2 * (T[i] - T[i - 1]);
+    return (w1 + w2) / (w1 / a + w2 / b);
+  });
+};
+const M = [1, 2, 3].map(slopes);
+function cam(t) {
+  let i = T.findIndex((x, k) => t >= x && t <= T[k + 1]); if (i < 0) i = T.length - 2;
+  const h = T[i + 1] - T[i], u = (t - T[i]) / h, u2 = u * u, u3 = u2 * u;
+  const h00 = 2 * u3 - 3 * u2 + 1, h10 = u3 - 2 * u2 + u, h01 = -2 * u3 + 3 * u2, h11 = u3 - u2;
+  return [1, 2, 3].map((c, j) => h00 * K[i][c] + h10 * h * M[j][i] + h01 * K[i + 1][c] + h11 * h * M[j][i + 1]);
+}
+window.seek = async (t) => {
+  const [lz, cx, cy] = cam(t), z = Math.exp(lz);
+  cam_.style.transform = `translate(${600 - cx * z}px,${300 - cy * z}px) scale(${z})`;
+  const st = Flow.state(t, { end: 12100 }); s.set(st);
+  glow.style.opacity = st.ringK;
+};
+seek(9600);
+</script>

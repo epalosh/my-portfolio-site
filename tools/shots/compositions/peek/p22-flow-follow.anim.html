@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/kit/kit.css"><link rel="stylesheet" href="/compositions/peek/peek.css">
+<body data-duration="13500" data-fps="60" data-poster="9600" data-wait="1"><div class="pk-plate" id="plate"><div id="cam" style="position:absolute;left:0;top:0;transform-origin:0 0"></div></div>
+<script src="/compositions/peek/peek.js"></script><script src="/compositions/peek/flow.js"></script>
+<script>
+// The whole of Peek, with a camera that follows the hand: close on the notch as the mirror opens, along with the
+// drag, in on the corner for the resize and on the shutter for the snapshot, across to the thumbnail, then wide for
+// the ring light, and back out.
+const P = Peek, E = P.ease, Z0 = 1200 / P.W;
+const s = P.screen(cam, { wall: 'catalina' }); Flow.install(s);
+Promise.all([...document.images].map((i) => i.decode())).then(() => delete document.body.dataset.wait);
+// [t, zoom, x, y] — eased between, zoom in log space, the view kept on the screen
+const K = [[0, Z0, 756, 378], [500, Z0, 756, 378], [1300, 1.45, 756, 230], [1700, 1.4, 756, 260], [3300, 1.25, 400, 470], [3700, 1.25, 400, 470],
+  [4300, 1.35, 470, 520], [5700, 1.3, 470, 540], [6200, 1.6, 560, 590], [6950, 1.6, 590, 600], [7800, Z0, 756, 604], [8500, Z0, 756, 604],
+  [9000, Z0, 756, 491], [11200, Z0, 756, 491], [12200, Z0, 756, 378], [13500, Z0, 756, 378]];
+const at = (t) => { for (let i = 1; i < K.length; i++) if (t <= K[i][0]) { const a = K[i - 1], b = K[i], k = E.io(E.seg(t, a[0], b[0]));
+  return [Math.exp(E.lerp(Math.log(a[1]), Math.log(b[1]), k)), E.lerp(a[2], b[2], k), E.lerp(a[3], b[3], k)]; } return K[K.length - 1].slice(1); };
+window.seek = async (t) => {
+  let [z, x, y] = at(t);
+  x = Math.min(P.W - 600 / z, Math.max(600 / z, x)); y = Math.min(P.H - 300 / z, Math.max(300 / z, y));
+  cam.style.transform = `translate(${600 - x * z}px,${300 - y * z}px) scale(${z})`;
+  const st = Flow.state(t); st.wallDim = 0.2; s.set(st);
+};
+seek(9600);
+</script>

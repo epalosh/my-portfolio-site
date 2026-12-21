@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/kit/kit.css"><link rel="stylesheet" href="/compositions/peek/peek.css">
+<body data-duration="13500" data-fps="60" data-poster="9400" data-wait="1"><div class="pk-plate" id="plate"><div id="cam" style="position:absolute;left:0;top:0;transform-origin:0 0"></div></div>
+<script src="/compositions/peek/peek.js"></script><script src="/compositions/peek/flow.js"></script>
+<script>
+// The whole of Peek, the ring light worked from Peek's own menu: after the snapshot the card is pinned, the menu
+// opens from the aperture icon, Ring Light is switched on (the face lights), then off; the card is unpinned and closes.
+const P = Peek, E = P.ease, Z = 1200 / P.W;
+const s = P.screen(cam, { wall: 'catalina' }); Flow.install(s);
+Promise.all([...document.images].map((i) => i.decode())).then(() => delete document.body.dataset.wait);
+window.seek = async (t) => {
+  const cy = P.keys(t, [[0, 378], [6700, 378], [7050, 604], [7350, 520], [7700, 378], [13500, 378]]);
+  cam.style.transform = `translate(0px,${300 - cy * Z}px) scale(${Z})`;
+  const st = Flow.state(t, { menu: true, ap: s.ap }); st.wallDim = 0.3; s.set(st);
+};
+seek(9400);
+</script>

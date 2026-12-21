@@ -1,0 +1,61 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/kit/kit.css"><link rel="stylesheet" href="/compositions/peek/peek.css">
+<style>/* the ghosts read at card size */ .pk-ghost rect { stroke: rgba(255,255,255,.55); stroke-width: 2; }</style>
+<body data-duration="9000" data-fps="60" data-poster="3000" data-wait="1"><div class="pk-plate" id="plate"><div id="cam" style="position:absolute;left:0;top:0;transform-origin:0 0"></div></div>
+<script src="/compositions/peek/peek.js"></script>
+<script>
+// Make it yours: the mirror is dragged from under the notch down to the lower left, faint dashed outlines trailing it
+// (Scene.swift's ghosts), then resized from its bottom-right corner (the app's two-headed resize hint). The pointer
+// leaves and it closes; the next peek opens it right where it was left. The screen fills the frame's width.
+const P = Peek, E = P.ease;
+const s = P.screen(cam, { wall: 'catalina' });
+Promise.all([...document.images].map((i) => i.decode())).then(() => delete document.body.dataset.wait);
+const Z = 1200 / P.W;
+cam.style.transform = `scale(${Z})`;
+// the resize hint, drawn as Scene.swift does: a two-headed arrow on the diagonal past the bottom-right corner
+const NS = 'http://www.w3.org/2000/svg';
+const hint = document.createElementNS(NS, 'svg');
+hint.setAttribute('viewBox', `0 0 ${P.W} ${P.H}`);
+hint.style.cssText = `position:absolute;left:0;top:0;width:${P.W}px;height:${P.H}px;overflow:visible;pointer-events:none;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))`;
+hint.innerHTML = '<path fill="none" stroke="rgba(255,255,255,.95)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>';
+s.el.insertBefore(hint, s.el.querySelector('.pk-cursor'));
+function drawHint(r, a) {
+  const A = [r.x + r.w + 22, r.y + r.h + 22], B = [r.x + r.w + 78, r.y + r.h + 78], h = 15;
+  const d = [(B[0] - A[0]) / Math.hypot(B[0] - A[0], B[1] - A[1]), (B[1] - A[1]) / Math.hypot(B[0] - A[0], B[1] - A[1])];
+  let p = `M${A}L${B}`;
+  for (const [tip, dir] of [[A, [-d[0], -d[1]]], [B, d]]) for (const turn of [Math.PI * 0.8, -Math.PI * 0.8]) {
+    const c = Math.cos(turn), sn = Math.sin(turn);
+    p += `M${tip}L${tip[0] + (dir[0] * c - dir[1] * sn) * h},${tip[1] + (dir[0] * sn + dir[1] * c) * h}`;
+  }
+  hint.firstChild.setAttribute('d', p); hint.style.opacity = a;
+}
+const HOME = P.HOME, MOVED = { x: 170, y: 352, w: 400, h: 250 }, BIG = { x: 170, y: 352, w: 480, h: 300 };
+const notch = { x: 762, y: 16 }, rest = { x: 1000, y: 330 };
+const grab = { x: HOME.x + 200, y: HOME.y + 125 }, drop = { x: MOVED.x + 200, y: MOVED.y + 125 };
+const lerpR = (a, b, k) => ({ x: E.lerp(a.x, b.x, k), y: E.lerp(a.y, b.y, k), w: E.lerp(a.w, b.w, k), h: E.lerp(a.h, b.h, k) });
+const dragK = (t) => E.io(E.seg(t, 1750, 3250)), sizeK = (t) => E.io(E.seg(t, 4450, 5550));
+const rectAt = (t) => t < 4000 ? lerpR(HOME, MOVED, dragK(t)) : lerpR(MOVED, BIG, sizeK(t));
+window.seek = async (t) => {
+  const c = P.track(t, [[0, rest.x, rest.y], [700, notch.x, notch.y], [1000, notch.x, notch.y], [1500, grab.x, grab.y], [1750, grab.x, grab.y],
+    [3250, drop.x, drop.y], [3550, drop.x, drop.y], [4100, MOVED.x + MOVED.w - 6, MOVED.y + MOVED.h - 6], [4450, MOVED.x + MOVED.w - 6, MOVED.y + MOVED.h - 6],
+    [5550, BIG.x + BIG.w - 6, BIG.y + BIG.h - 6], [5850, BIG.x + BIG.w - 6, BIG.y + BIG.h - 6], [6500, 1080, 300], [7150, notch.x, notch.y],
+    [7650, notch.x, notch.y], [8300, 1060, 380], [9000, rest.x, rest.y]], t > 1750 && t < 3250 || t > 4450 && t < 5550 ? 0 : 0.06);
+  // dragging and resizing follow the pointer exactly
+  if (t > 1750 && t < 3250) { const k = dragK(t); c.x = E.lerp(grab.x, drop.x, k); c.y = E.lerp(grab.y, drop.y, k); }
+  if (t > 4450 && t < 5550) { const r = rectAt(t); c.x = r.x + r.w - 6; c.y = r.y + r.h - 6; }
+  const press = (a, b) => (t > a && t < b ? 0.9 : 1);
+  const scale = Math.min(press(1750, 3250), press(4450, 5550));
+  // the card: opens on hover, moves and grows, closes when the pointer leaves; the next peek reopens it in place
+  let card = null;
+  if (t < 6300) card = P.cardAt(t, rectAt(t), 750, 6150, { hover: P.ramp(t, 1350, 1550) * (1 - P.ramp(t, 6000, 6150)) });
+  else card = P.cardAt(t, BIG, 7250, 8000);
+  // ghosts trail the drag, strongest while it moves fastest
+  const ghosts = [];
+  if (t > 1750 && t < 3500) {
+    const speed = Math.sin(Math.PI * E.seg(t, 1750, 3250));
+    for (let i = 1; i <= 4; i++) { const g = rectAt(Math.max(1750, t - i * 110)); ghosts.push({ ...g, a: speed * (1 - i * 0.2) * (1 - P.ramp(t, 3250, 3500)) }); }
+  }
+  drawHint(rectAt(t), P.ramp(t, 4000, 4250) * (1 - P.ramp(t, 5600, 5850)));
+  s.set({ t, cursor: { ...c, a: 1, scale }, card, ghosts, wallDim: 0.3 });
+};
+seek(3000);
+</script>
