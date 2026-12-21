@@ -4,6 +4,7 @@
    hairline) and two arrows. Screenshots letterboxed (never cropped). */
 .s-proj .psc { display: none; }
 @media (max-width: 760px) {
+  .sec.s-proj { padding-top: 3.86rem; }
   .s-proj .rows { display: none; }
   .s-proj .psc { display: block; }
   .s-proj .psc .trk {

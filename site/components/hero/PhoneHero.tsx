@@ -2,14 +2,15 @@
 
 /* The hero on phones (≤760px; hidden on desktop): the name and the portrait plate, a rule, Currently filling the width,
    a rule, then the profile links right under it; the block near the top of the first screen (phone-hero.css).
-   Entrance: all the text rises at once as the rules draw, and the portrait paints down from its top edge from .35s.
+   Entrance: all the text rises at once as the rules draw, and the portrait paints down from its top edge from .35s;
+   when it ends, Experience's reveal follows (heroEnded, lib/motion/phone.ts).
    `onStart` tells the hero the phone entrance has taken over (the desktop one must not run). */
 
 import { useEffect, useRef } from 'react';
 import { links, person, img } from '@/content/site';
 import { Pic } from '@/components/media/Pic';
 import { motionOn } from '@/lib/motion/env';
-import { EIO, EO, anim, draw, isPhone, motionSet, rise } from '@/lib/motion/phone';
+import { EIO, EO, anim, draw, heroEnded, isPhone, motionSet, rise } from '@/lib/motion/phone';
 import './phone-hero.css';
 
 const ext = { target: '_blank', rel: 'noopener' } as const;
@@ -20,7 +21,7 @@ export function PhoneHero({ onStart }: { onStart: () => void }) {
   useEffect(() => {
     const ph = box.current;
     if (!ph || !isPhone()) return;
-    if (!motionOn()) { onStart(); return; }
+    if (!motionOn()) { onStart(); heroEnded(); return; }
     const set = motionSet();
     /* the name's two lines rise from below their baseline (each line is clipped just under it) */
     ph.querySelectorAll<HTMLElement>('.pnm .l').forEach((l) => {
@@ -45,13 +46,17 @@ export function PhoneHero({ onStart }: { onStart: () => void }) {
     const t0 = performance.now();
     const raf = requestAnimationFrame(() => set.play(text));
     let alive = true;
+    /* the entrance ends with the portrait; what waits on it starts then, or at the first scroll (3s at most) */
+    photo?.finished.then(heroEnded, () => {});
+    addEventListener('scroll', heroEnded, { once: true, passive: true });
+    const late = setTimeout(heroEnded, 3000);
     const im = pph?.querySelector('img');
     (im?.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => {
       if (!alive || !photo) return;
       photo.effect?.updateTiming({ delay: Math.max(0, 350 - (performance.now() - t0)) });
       photo.play();
     });
-    return () => { alive = false; cancelAnimationFrame(raf); set.cancel(); cover.remove(); };
+    return () => { alive = false; cancelAnimationFrame(raf); clearTimeout(late); removeEventListener('scroll', heroEnded); set.cancel(); cover.remove(); };
   // onStart is stable for the hero's lifetime; the entrance plays once
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

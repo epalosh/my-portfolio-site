@@ -5,7 +5,7 @@
    with the dates on the right, the role beneath. */
 .s-exp .esc { display: none; }
 @media (max-width: 760px) {
-  .sec.s-exp { padding: 2.5rem 0 2.02rem; }
+  .sec.s-exp { padding: 2.5rem 0 0; }
   .s-exp .wrap { display: none; }
   .s-exp .esc { display: block; margin: 2rem 1.25rem 0; padding: 0; list-style: none; border-bottom: 1px solid var(--ink); --sx: min(1.4rem, 5.5vw); }
   .s-exp .esc li { margin-left: calc(var(--s) * var(--sx)); border-top: 1px solid var(--ink); border-left: 1px solid var(--ink); }

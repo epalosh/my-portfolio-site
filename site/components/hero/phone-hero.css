@@ -2,7 +2,7 @@
    replaces the desktop stage (.st).
    The name over four of six columns, the portrait plate in the last two (the desktop crop); a rule; Currently filling
    the width (Inter Tight 500 at -.02em: the line is 14.40em long), capped for tablets; a rule; then the profile links
-   on the left, directly under it. The name sits 4.88rem under the bar and Experience's title 5.59rem under the links
+   on the left, directly under it. The name sits 3rem under the bar and Experience's title 3.47rem under the links
    (set in the /tune playground). Grid: 6 columns of 14cqw, 3.2cqw gutters;
    the name is sized so its two lines run from the plate's top to its foot (cap height .728em, lines .142em apart). */
 .s-hero .phx { display: none; }
@@ -11,7 +11,7 @@
   .s-hero .hold { min-height: 0; }
   .s-hero .st { display: none; }
   .s-hero .phx {
-    display: flex; flex-direction: column; padding: 5.19rem 1.25rem 3.44rem;
+    display: flex; flex-direction: column; padding: 3.2rem 1.25rem 1.2rem;
     container-type: inline-size;
   }
   .s-hero .ptop { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: 3.2cqw; align-items: start; }

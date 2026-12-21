@@ -72,7 +72,7 @@ export function Experience() {
   }, []);
 
   return (
-    <section id="experience" className="sec s-exp">
+    <section id="experience" className="sec s-exp" data-after-hero>
       <SectionTitle>Experience</SectionTitle>
       <div className="wrap" ref={wrap}>
         <ol className="sky" aria-label="Experience" ref={sky}>

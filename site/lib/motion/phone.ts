@@ -91,6 +91,20 @@ export function lines(set: Set, p: HTMLElement | null, delay = 0, stagger = .045
   return cutLines(p).map((l, i) => anim(set, l, [{ transform: 'translateY(105%)' }, { transform: 'none' }], { duration: dur, delay: (delay + i * stagger) * 1000, easing: EO }));
 }
 
+/* The phone hero's entrance leads down the page: what waits on it (Experience, under it in the first screen) starts
+   the moment it ends, or at the visitor's first scroll. On desktop nothing waits. */
+let heroOver = false;
+const afterHeroQ: (() => void)[] = [];
+export function heroEnded() {
+  if (heroOver) return;
+  heroOver = true;
+  afterHeroQ.splice(0).forEach((f) => f());
+}
+export function afterHero(fn: () => void) {
+  if (heroOver || !isPhone()) fn();
+  else afterHeroQ.push(fn);
+}
+
 /* triggers: fn(k) runs once an element's top passes 92% of the window (or `at` of it) (or it is above it, or the page is at its end);
    elements firing in the same check get k = 0, 1, 2… in the order they were added. Returns a stop function. */
 export function triggers(at = .92) {
