@@ -6,7 +6,7 @@
 .s-inv { --gut: 2rem; --pad: 1.5rem; }
 .s-inv .lat {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, auto);
-  column-gap: var(--gut); margin-top: 6rem; width: min(100% - 2.5rem, 76.469rem); margin-inline: auto;
+  column-gap: var(--gut); margin-top: 3rem; width: min(100% - 2.5rem, 76.469rem); margin-inline: auto;
 }
 .s-inv .col { position: relative; grid-row: 1 / 5; display: grid; grid-template-rows: subgrid; }
 .s-inv .fm { position: absolute; inset: 0; border: 1px solid var(--rule); pointer-events: none; z-index: 1; }
