@@ -4,7 +4,7 @@
    right, under an ink rule. */
 .s-about .pab { display: none; }
 @media (max-width: 760px) {
-  .sec.s-about { padding: 4.5rem 0 2rem; }
+  .sec.s-about { padding: 2.23rem 0 0; }
   .s-about .ab-st { display: none; }
   .s-about .pab { display: block; padding-inline: 1.25rem; }
   .s-about .pab .lead { margin: 0; font-size: 1.9rem; line-height: 1.08; letter-spacing: -.035em; text-wrap: pretty; }

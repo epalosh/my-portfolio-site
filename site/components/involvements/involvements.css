@@ -65,6 +65,7 @@
 /* ---------- phones: the cards in a horizontal snap rail ---------- */
 @media (max-width: 760px) {
   .s-inv { --pad: 1rem; }
+  .sec.s-inv { padding-top: 3.73rem; }
   .s-inv .ph-only { display: flex; }
   .s-inv .shead { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
   .s-inv .nav { margin: 0 -.7rem -.2rem 0; }
