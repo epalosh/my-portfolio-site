@@ -35,6 +35,8 @@
 /* desktop: the owner's placement — paragraph top-left (1.25rem down, 6 columns wide), the portrait's left edge on
    column 9 and its centre 5rem above the stage's middle, the name on the bottom-left, the facts on the bottom-right */
 @media (min-width: 761px) {
+  /* the name and facts sit 2.5rem above the foot of the first screen; Experience's title starts right under it */
+  .s-hero { padding-bottom: 2.5rem; }
   .s-hero .st { display: block; }
   .s-hero .st > :is(.bl, .ph, .nm, .fx) { position: absolute; margin: 0; max-width: none; }
   .s-hero .st > .bl { left: 1.25rem; top: 1.25rem; width: calc(6 * ((100% - 13.75rem) / 16) + 5 * .75rem); }

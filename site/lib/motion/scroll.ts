@@ -1,8 +1,7 @@
 /* Scroll mechanics: Lenis smooth scrolling with Dwell, in-page jumps, and the closing screen's height.
 
    Dwell is a velocity modulation on free scrolling, never a move of its own. Each section with a dwell has an anchor:
-   the scroll position at which its centre sits on the centre of the window below the top bar (for the one-screen
-   sections that is the same place as "top under the bar"). Wheel input of u px moves the page by f(y)·u, where y is
+   the scroll position at which its centre sits on the centre of the window below the top bar. Wheel input of u px moves the page by f(y)·u, where y is
    where the page is headed and
      f(y) = 1 − a · (1 − x²)²,  x = |y − anchor| / (w · window height), for x < 1 (else 1; the lowest of all anchors)
    a smooth, flat-topped dip that is deepest at the anchor. A delta is integrated in small steps, so a big wheel notch

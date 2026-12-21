@@ -1,6 +1,7 @@
 /* About. Desktop placement (the owner's composition): the title on the left margin; the portrait 9.6875rem wide, its
-   left edge 3.8664 columns in and 8.22rem below the title's top; the paragraph 1.725rem over 8 columns, from column 7,
-   its cap line 15.75rem below the title's top. Phones stack title, paragraph and photo. */
+   left edge 2.8664 columns in and its top 3rem under the title's rule (the title block, to the foot of its rule, is
+   3.462rem: 6.46rem below the title's top); the paragraph 1.725rem over 8 columns, from column 6, its cap line 7.53rem
+   below the portrait's top (13.99rem below the title's top). Phones stack title, paragraph and photo. */
 
 /* the paragraph's margins are pulled in by its cap offset (.262em), so its box runs cap line to last baseline */
 .s-about .say { font-size: 1.725rem; line-height: 1.25; letter-spacing: 0; margin-block: -.262em; text-wrap: pretty; }
@@ -22,10 +23,10 @@
   .s-about .ab-st > .shead h2::after { width: calc((90rem - 13.75rem) / 16); }
   .s-about .ab-st > .txt {
     width: calc(8 * ((100% - 13.75rem) / 16) + 7 * .75rem);
-    left: calc(1.25rem + 6 * ((100% - 13.75rem) / 16) + 6 * .75rem); margin-top: 15.75rem;
+    left: calc(1.25rem + 5 * ((100% - 13.75rem) / 16) + 5 * .75rem); margin-top: 13.99rem;
   }
   .s-about .ab-st > .ph {
     width: 9.6875rem;
-    left: calc(1.25rem + 3.8664 * ((100% - 13.75rem) / 16) + 3.8664 * .75rem); margin-top: 8.22rem;
+    left: calc(1.25rem + 2.8664 * ((100% - 13.75rem) / 16) + 2.8664 * .75rem); margin-top: 6.46rem;
   }
 }

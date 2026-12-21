@@ -1,5 +1,5 @@
 /* Experience. Numbers (rem from the left margin; 1rem = page width / 90): on desktop everything is set 1.25× (see the
-   media block below): step 15rem, uprights at 10, 25, 40, 55 and 70rem; lines 1px; title 7rem above the timeline. */
+   media block below): step 15rem, uprights at 10, 25, 40, 55 and 70rem; lines 1px; title 3rem above the timeline. */
 
 .s-exp {
   --st: 12.5rem; --in: calc(72.5469rem - 4 * var(--st)); --tg: 9.25rem; --lw: 1px; --gw: 1px;
@@ -10,7 +10,7 @@
    time from 10rem in, the last upright at 70rem leaving 17.5rem for its label. */
 @media (min-width: 761px) {
   .s-exp {
-    --k: 1.25; --st: 15rem; --in: 10rem; --tg: 7rem; --gp: 1.09375rem; --pr: 1.09375rem; --lg: 4.0625rem; --g1: 1.40625rem;
+    --k: 1.25; --st: 15rem; --in: 10rem; --tg: 3rem; --gp: 1.09375rem; --pr: 1.09375rem; --lg: 4.0625rem; --g1: 1.40625rem;
     --nm: 2.03125rem; --g2: .46875rem; --tx: 1.171875rem; --td: 1.171875rem; --g3: .15625rem; --gb: 1.5625rem; --lift: .78125rem;
   }
 }
