@@ -1,4 +1,4 @@
-// Satori round 2: a CSS-3D MacBook Pro 14-style laptop with a real Satori capture on its screen.
+// Satori: a CSS-3D MacBook Pro 14-style laptop with a real Satori capture on its screen.
 // Usage:
 //   const lp = Laptop.create(worldEl, { finish: 'black'|'silver', lid: 110, screen: '<img src=…>' | (appEl) => {} , floor: true });
 //   lp.setLid(deg)        // 0 closed … ~112 open

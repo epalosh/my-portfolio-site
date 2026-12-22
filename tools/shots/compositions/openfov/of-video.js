@@ -1,4 +1,4 @@
-// OpenFOV round-2: frame-accurate loops cut from the real demo video (openfov.com/demo.mp4).
+// OpenFOV: frame-accurate loops cut from the real demo video (openfov.com/demo.mp4).
 // track.mp4 = demo.mp4 frames 103–398 + 502–909 re-encoded all-intra (the on-track footage; the pit-lane clip that
 // the site video shows twice is removed). Four source duplicate frames (k 312, 426, 592, 610) were replaced by
 // motion-interpolated in-betweens so playback never stutters. Continuous shots: k 0–87, 88–295, 296–498, 499–703;

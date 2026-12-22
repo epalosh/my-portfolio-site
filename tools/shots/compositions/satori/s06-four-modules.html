@@ -1,7 +1,0 @@
-<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/kit/kit.css"><style>.t{position:absolute;width:522px;height:225px;border:1px solid var(--line);border-radius:8px;overflow:hidden}</style>
-<body data-wait="1"><div class="plate">
-<div class="t" id="m1" style="left:72px;top:72px"></div><div class="t" id="m2" style="left:606px;top:72px"></div>
-<div class="t" id="m3" style="left:72px;top:303px"></div><div class="t" id="m4" style="left:606px;top:303px"></div></div>
-<script type="module">import { scene } from '/kit/overlay.js';
-for (const i of [1,2,3,4]) await scene(document.getElementById('m'+i), { src: '/src/satori/module'+i+'-dark.png', crop: [540, 190, 2260, 975] });
-delete document.body.dataset.wait;</script>

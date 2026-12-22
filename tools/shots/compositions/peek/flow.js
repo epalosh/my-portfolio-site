@@ -1,4 +1,4 @@
-// The whole-Peek story shared by p21–p25: hover the notch and the mirror opens; drag it down-left (dashed ghosts
+// The whole-Peek story behind p23: hover the notch and the mirror opens; drag it down-left (dashed ghosts
 // trailing); resize it from its corner (the app's two-headed hint); click the shutter (flash, thumbnail slides in);
 // the ring light turns on and lights the face, then turns off; the pointer leaves, the card closes, and it loops.
 //   Flow.install(screen)   adds the resize hint to a Peek.screen

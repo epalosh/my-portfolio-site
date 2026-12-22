@@ -1,4 +1,4 @@
-/* Builds one Oasis round-2 composition from a config, and (for .anim.html pages) a deterministic window.seek(t).
+/* Builds one Oasis composition from a config, and (for .anim.html pages) a deterministic window.seek(t).
    cfg: {
      bg: plate background CSS,
      cam: { x, y, w, h, crop, grade, style, src },          photo + real YOLO pose (src defaults to fall-livingroom.png)

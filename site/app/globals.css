@@ -107,7 +107,7 @@ img { display: block; max-width: 100%; }
 #page a:hover .dim, #page a:focus-visible .dim { opacity: .7; }
 
 /* ---------- section spacing ----------
-   No rules between sections: whitespace separates them. On desktop the sections stack (set in the /tune playground):
+   No rules between sections: whitespace separates them. On desktop the sections stack:
    Experience's title starts at the foot of the first screen, and each later section's top padding is the 5rem from
    the content above to its title; Projects keeps 5rem under its cards before the dark Contact block. */
 .sec { display: flex; flex-direction: column; }

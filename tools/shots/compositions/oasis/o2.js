@@ -1,4 +1,4 @@
-/* Oasis round-2 helpers (project-local copy; the shared kit/overlay.js draws one colour).
+/* Oasis helpers: the pose skeleton in its per-limb colours, the phone and its alert.
    skeleton(): draws the real YOLO pose output (src.pose.json from models.py) the way Oasis 2.2 renders it:
      Oasis calls `res[0].plot(boxes=False, line_width=4)` (Oasis repo, 2.2.py), i.e. the Ultralytics pose palette on a
      BGR frame. Colours verified by sampling site/assets/img/oasis.jpg and demo frames f15/f16:
