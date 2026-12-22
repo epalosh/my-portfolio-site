@@ -3,7 +3,7 @@
    The name over four of six columns, the portrait plate in the last two (the desktop crop); a rule; Currently filling
    the width (Inter Tight 500 at -.02em: the line is 14.40em long), capped for tablets; a rule; then the profile links
    on the left, directly under it. The name sits 1.75rem under the bar and Experience's title 3.47rem under the links
-   (set in the /tune playground). Grid: 6 columns of 14cqw, 3.2cqw gutters;
+   Grid: 6 columns of 14cqw, 3.2cqw gutters;
    the name is sized so its two lines run from the plate's top to its foot (cap height .728em, lines .142em apart). */
 .s-hero .phx { display: none; }
 @media (max-width: 760px) {

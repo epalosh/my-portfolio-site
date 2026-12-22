@@ -1,4 +1,4 @@
-/* Oasis round-2 local styles (on top of /kit/kit.css and /src/oasis/ui.css) */
+/* Oasis local styles (on top of /kit/kit.css and /src/oasis/ui.css) */
 :root { --oa-deep: #0E191E; --oa-slate: #16252C; --oa-teal: #7FA6B3; --oa-teal-2: #6F97A4; --oa-sky: #6AB4D2; --oa-mist: #E6EDEF; }
 .phone > .scr > .aod { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 5; }
 .phone { z-index: 3; }

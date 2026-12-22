@@ -1,4 +1,4 @@
-/* Satori round 2: a CSS-3D MacBook Pro 14-style laptop (built by laptop.js) plus Satori brand plates.
+/* Satori: a CSS-3D MacBook Pro 14-style laptop (built by laptop.js) plus Satori brand plates.
    Model units are px at 1 screen px = 1 CSS px of a 1440×900 capture, so the UI is never upscaled. */
 .stage { position: absolute; inset: 0; overflow: hidden; }
 .world, .lp, .lp-lid { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; }

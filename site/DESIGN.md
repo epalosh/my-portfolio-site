@@ -50,8 +50,8 @@ Everything is sized in `rem`. The phone hero also uses container units (`cqw`) s
 
 - **Desktop grid:** 16 columns, `.75rem` gutters, `1.25rem` margins. One column = `(100% − 13.75rem) / 16`. Pieces are placed by column (`.g` grid, or absolute positions computed from that formula).
 - **Top bar:** fixed, `--bar` = 3.5rem (1.25rem + one line + 1.25rem).
-- **Sections:** each desktop section fills one screen under the bar (`min-height: 100svh − --bar`), its title and body centred together, with 2.5rem above and below. About is the exception: it keeps its own height, with 5.5rem above and 9.5rem before Projects.
-- **Phones:** sections sit 4rem apart by default, with tuned exceptions in each section's phone CSS (Experience 2.5rem / 4.5rem; About 4.5rem / 2.5rem; Contact 8rem / 7rem).
+- **Sections (desktop):** the hero fills the first screen, with the name 2.5rem above its foot; Experience's title starts right under it. The sections then stack with fixed gaps: 5rem from one section's content to the next title, 3rem from a title to its content (2rem for Projects & Ventures), and 5rem under the project cards before the dark Contact block. Contact and the footer make one closing screen.
+- **Phones:** gaps are set in each section's phone CSS: 1.75rem from the bar to the hero's name, 3.47rem from the hero's links to Experience, then about 3.5rem between sections, and 7.5rem above and below Contact's heading.
 
 ## Components
 
