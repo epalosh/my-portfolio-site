@@ -14,6 +14,8 @@ Design system: [`site/DESIGN.md`](site/DESIGN.md). Read it before any visual cha
 ## Rules
 
 - Pushing to `main` deploys both Vercel projects; each skips its build when its folder is unchanged.
+- After each production deploy of `site/`, `.github/workflows/indexnow.yml` submits the sitemap's pages to IndexNow
+  (Bing and others; not Google). Its key file is `site/public/<key>.txt`; keep both.
 - Preserve look and behaviour unless asked otherwise. Check desktop (1440, 1024) and phone (380) widths.
 - Phones (≤760px) and desktop are separate layouts. See `site/AGENTS.md`.
 - Content lives only in `site/content/site.ts`.

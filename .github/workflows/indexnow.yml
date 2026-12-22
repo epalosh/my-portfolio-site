@@ -1,0 +1,53 @@
+# IndexNow: after each production deploy of the site, tell the search engines that take part (Bing, Yandex, Seznam,
+# Naver, Yep; Google does not) that its pages changed, so they re-crawl them sooner.
+#
+# Vercel reports deploys as commit statuses. A real site deploy on main ends with "Deployment has completed"; when
+# site/ is unchanged Vercel skips the build ("Canceled by Ignored Build Step"), so nothing is submitted. The pages are
+# the sitemap's. The key is public by design: search engines check it at https://<host>/<key>.txt
+# (site/public/<key>.txt). Run it by hand from the Actions tab with "Run workflow".
+name: IndexNow
+
+on:
+  status:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  submit:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.context == 'Vercel – my-portfolio-site' &&
+       github.event.state == 'success' &&
+       github.event.description == 'Deployment has completed' &&
+       contains(github.event.branches.*.name, 'main'))
+    runs-on: ubuntu-latest
+    env:
+      HOST: www.ethanpalosh.com
+      KEY: a90b218b7f7c60e9ab7da71828923947
+    steps:
+      - name: Wait for the key file to be served
+        run: |
+          for i in $(seq 1 18); do
+            if [ "$(curl -fsS "https://$HOST/$KEY.txt" 2>/dev/null | tr -d '[:space:]')" = "$KEY" ]; then echo "Key file is live."; exit 0; fi
+            sleep 10
+          done
+          echo "::error::https://$HOST/$KEY.txt does not serve the key"; exit 1
+
+      - name: Read the pages from the sitemap
+        run: |
+          curl -fsS "https://$HOST/sitemap.xml" | grep -o '<loc>[^<]*' | sed 's/<loc>//' > urls.txt
+          [ -s urls.txt ] || { echo "::error::no URLs in the sitemap"; exit 1; }
+          echo "Submitting:"; cat urls.txt
+
+      - name: Submit to IndexNow
+        run: |
+          jq -n --arg host "$HOST" --arg key "$KEY" --rawfile urls urls.txt \
+            '{host: $host, key: $key, keyLocation: "https://\($host)/\($key).txt", urlList: ($urls | split("\n") | map(select(length > 0)))}' > payload.json
+          code=$(curl -sS -o response.txt -w '%{http_code}' -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' --data @payload.json)
+          echo "IndexNow answered HTTP $code"; cat response.txt; echo
+          case "$code" in
+            200|202) echo "Accepted." ;;
+            *) echo "::error::IndexNow did not accept the submission (HTTP $code)"; exit 1 ;;
+          esac
