@@ -24,6 +24,9 @@ const role = (prop: 'alumniOf' | 'worksFor', name: string, href: string, roleNam
   };
 };
 
+/* structured data wants a full ISO 8601 datetime: the content date at midnight UTC */
+const modified = `${site.updated}T00:00:00Z`;
+
 export function jsonLd() {
   const current = involvements.filter((i) => /present/i.test(i.when));
   const past = involvements.filter((i) => !/present/i.test(i.when));
@@ -33,7 +36,7 @@ export function jsonLd() {
       { '@type': 'WebSite', '@id': ID.site, url: site.url, name: person.name, inLanguage: 'en-US', publisher: { '@id': ID.person } },
       {
         '@type': 'ProfilePage', '@id': ID.page, url: site.url, name: site.title, description: site.description,
-        isPartOf: { '@id': ID.site }, mainEntity: { '@id': ID.person }, dateModified: site.updated,
+        isPartOf: { '@id': ID.site }, mainEntity: { '@id': ID.person }, dateModified: modified,
       },
       {
         '@type': 'Person', '@id': ID.person, name: person.name, givenName: person.first, familyName: person.last,
@@ -64,7 +67,7 @@ export function experienceJsonLd() {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebPage', '@id': `${url}#page`, url, name: experiencePage.title, description: experiencePage.description,
-    isPartOf: { '@id': ID.site }, about: { '@id': ID.person }, inLanguage: 'en-US', dateModified: site.updated,
+    isPartOf: { '@id': ID.site }, about: { '@id': ID.person }, inLanguage: 'en-US', dateModified: modified,
   };
 }
 
