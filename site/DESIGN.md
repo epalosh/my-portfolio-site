@@ -59,7 +59,7 @@ Everything is sized in `rem`. The phone hero also uses container units (`cqw`) s
 - **Section title** (`SectionTitle`). Display size on the left margin, with a hairline one column wide drawn `.9rem` below it.
 - **Facts.** A dim label above its value, each row under a hairline (hero facts, Involvements' Role / Period / Focus).
 - **Involvements card.** A hairline frame; the photo edge to edge; the logo exactly as tall as the title plus link (its top on the title's cap line, its foot on the link's underline); then the facts and the story, each under a rule. Desktop shows two cards side by side; phones show a snap rail with chevrons, progress bars and a counter.
-- **Lead project.** The first project, over three of the four card columns: a 16:10 picture with a 2px ink outline over two and, meeting it at the same height, a dark card (`.inverted`, so it is light in the dark theme) with its head, paragraphs, links and tags. The next project's card stands beside it at the same height: pictures start level, links and tags end level. On phones the dark card sits right under the picture, full width, above the scrubber.
+- **Lead project.** The project marked `lead`, in the second row, over three of the four card columns: a 16:10 picture with a 2px ink outline over two and, meeting it at the same height, a dark card (`.inverted`, so it is light in the dark theme) with its head, paragraphs, links and tags. The next project's card stands beside it at the same height: pictures start level, links and tags end level. On phones the dark card sits right under the picture, full width, below the scrubber.
 - **Project card.** A 2:1 frame; a head (logo, title, role); the description with its stats; links; dim tags.
 - **Top bar.** Desktop: Home, section links, Statistics, LinkedIn, with a hairline that fills as you scroll. Phones: light (dark on the stats page), with a menu button that turns the bar black and drops a black full-width menu. Stats page: inverted, no hairline, "Page Statistics" centred.
 - **Stats page.** Totals in a hairline grid (four across on desktop, 2×2 on phones); a 400×152 dot map; ink city dots, ringed for a visit in the last 24 hours.
@@ -83,7 +83,7 @@ Four sections render a phone component in place of their desktop markup. The res
 | Experience (`PhoneExperience`) | "Escalator": newest first, each row stepped further in, ruled in ink like a staircase. |
 | Involvements | The card carousel (same component as desktop). |
 | About (`PhoneAbout`) | "Lede": no title or photo; the first sentence large, the rest in a narrow right column under an ink rule. |
-| Projects (`PhoneProjects`) | The lead project (picture, then dark card), then "Scrubber": 72%-wide cards in a snap rail, with a draggable scrubber line and arrows. |
+| Projects (`PhoneProjects`) | "Scrubber": 72%-wide cards in a snap rail, with a draggable scrubber line and arrows; then the lead project (picture, then dark card). |
 
 ## Motion
 

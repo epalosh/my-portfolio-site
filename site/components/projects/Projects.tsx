@@ -1,7 +1,7 @@
 'use client';
 
-/* Projects & ventures: the lead project (the first), its picture beside a dark card, over three of the four columns, with the next
-   project's card in the fourth; then rows of four cards. A card is a 2:1 frame (screenshots letterboxed, never cropped), then a head
+/* Projects & ventures: rows of four cards, and one row for the lead project: its picture beside a dark card over three
+   of the four columns, with the next project's card in the fourth. A card is a 2:1 frame (screenshots letterboxed, never cropped), then a head
    (logo, title, role), the description with its stats as a sentence, the links, and the tags in grey. The rows are
    subgrids, so every part lines up across a row.
    Reveal (desktop, motion allowed), row by row like Involvements: once a row reaches 92% of the window and its pictures
@@ -66,12 +66,21 @@ function Lead({ p }: { p: Project }) {
   );
 }
 
+/* a run of cards, four to a row */
+function Rows({ run }: { run: Project[] }) {
+  return Array.from({ length: Math.ceil(run.length / PER_ROW) }, (_, i) => (
+    <div className="rw" key={i}>
+      <span className="ln desk" aria-hidden="true" />
+      {run.slice(i * PER_ROW, (i + 1) * PER_ROW).map((p, j) => <Card key={p.title} p={p} j={j} />)}
+    </div>
+  ));
+}
+
 export function Projects() {
   const root = useRef<HTMLElement>(null);
-  /* the lead and the card beside it, then the other cards, four to a row */
-  const [lead, beside, ...rest] = projects;
-  const rows: Project[][] = [];
-  for (let i = 0; i < rest.length; i += PER_ROW) rows.push(rest.slice(i, i + PER_ROW));
+  /* the cards before the lead, the lead with the next project beside it, then any after */
+  const at = projects.findIndex((p) => p.lead);
+  const lead = projects[at], beside = projects[at + 1];
 
   useEffect(() => {
     const el = root.current;
@@ -106,16 +115,12 @@ export function Projects() {
     <section id="projects" className="sec s-proj" ref={root}>
       <SectionTitle>Projects &amp; Ventures</SectionTitle>
       <div className="rows">
-        <div className="rw top">
+        <Rows run={projects.slice(0, at)} />
+        <div className="rw pair">
           <Lead p={lead} />
-          <Card p={beside} j={PER_ROW - 1} />
+          {beside && <Card p={beside} j={PER_ROW - 1} />}
         </div>
-        {rows.map((r, i) => (
-          <div className="rw" key={i}>
-            <span className="ln desk" aria-hidden="true" />
-            {r.map((p, j) => <Card key={p.title} p={p} j={j} />)}
-          </div>
-        ))}
+        <Rows run={projects.slice(at + 2)} />
       </div>
       <PhoneProjects />
     </section>

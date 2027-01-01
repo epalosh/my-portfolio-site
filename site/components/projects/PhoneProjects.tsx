@@ -1,7 +1,7 @@
 'use client';
 
-/* Projects on phones (≤760px; hidden on desktop): the lead project, full width, its picture on top of its dark card;
-   then the "Scrubber". Narrow cards glide sideways with a snap, and a scrubber line beneath shows and sets where you are; drag it, or use the arrows (useScrubber; styles in phone-projects.css).
+/* Projects on phones (≤760px; hidden on desktop): the "Scrubber", then the lead project, full width, its picture on top
+   of its dark card. Narrow cards glide sideways with a snap, and a scrubber line beneath shows and sets where you are; drag it, or use the arrows (useScrubber; styles in phone-projects.css).
    Reveal like desktop: each photo rises 2.5rem and fades in (1.1s, expo out), cards .12s apart; then its head,
    description, links and tags rise .75rem in order, .25s after its photo, .07s apart; the scrubber comes up last. */
 
@@ -34,7 +34,7 @@ function Words({ p }: { p: Project }) {
 }
 
 export function PhoneProjects() {
-  const [lead, ...rest] = projects;
+  const lead = projects.find((p) => p.lead)!, rest = projects.filter((p) => !p.lead);
   const box = useRef<HTMLDivElement>(null);
   useScrubber(box);
 
@@ -60,10 +60,6 @@ export function PhoneProjects() {
 
   return (
     <div className="psc" ref={box}>
-      <article className="ld">
-        <div className="fr"><Pic media={lead.phoneShot ?? lead.shot} frame={LEAD_FRAME} at="phone" sizes="100vw" /></div>
-        <div className="pn inverted"><Words p={lead} /></div>
-      </article>
       <div className="trk">
         {rest.map((p) => (
           <article className="cd" key={p.title}>
@@ -79,6 +75,10 @@ export function PhoneProjects() {
           <button type="button" className="ar" data-nx aria-label="Next"><Arrow d="M2.5 8h11M9.5 4l4 4-4 4" /></button>
         </span>
       </div>
+      <article className="ld">
+        <div className="fr"><Pic media={lead.phoneShot ?? lead.shot} frame={LEAD_FRAME} at="phone" sizes="100vw" /></div>
+        <div className="pn inverted"><Words p={lead} /></div>
+      </article>
     </div>
   );
 }
