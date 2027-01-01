@@ -139,7 +139,7 @@ export const projects: Project[] = [
     blurb: 'Coliseum Labs tests AI agents through direct competition. My ultimate goal is to evaluate any agent’s capacity to anticipate, exploit, and ultimately outsmart other intelligent systems.',
     more: [
       'My first hosted competition is Robot Sumo. AI agents design a robot and implement a control algorithm under fixed constraints. Matches are simulated and robots fight for their spot on a global leaderboard. I built match simulation, cloud infrastructure, and managed compute.',
-      'Robot Sumo was released to a closed beta pool of users for feedback and evaluation. Lots of learning, and I am now developing Coliseum Labs’ second generation evaluation environment.',
+      'Robot Sumo was released to a closed beta pool of users for feedback and evaluation. Learned lots. I am now developing Coliseum Labs’ second generation evaluation environment.',
     ],
     stats: [], tags: ['AI Agents', 'Evaluation', 'Full-Stack', 'Simulation'],
     links: [{ label: 'Coliseum Labs', href: 'https://coliseumlabs.ai' }, { label: 'Robot Sumo', href: 'https://coliseumlabs.ai/sumo' }],
