@@ -32,8 +32,8 @@
   }
   .s-proj .psc .ar:active:not(:disabled) { background: var(--ink); color: var(--paper); }
   .s-proj .psc .ar:disabled { opacity: .25; cursor: default; }
-  /* the lead project: full width above the rail, its picture with the dark card right under it */
-  .s-proj .psc .ld { margin: 2.5rem 1.25rem 0; }
+  /* the lead project: full width under the scrubber, its picture with the dark card right under it */
+  .s-proj .psc .ld { margin: 2.25rem 1.25rem 0; }
   .s-proj .psc .ld .fr { margin: 0; }
   .s-proj .psc .ld .pn { display: flex; flex-direction: column; gap: .8rem; padding: 1.1rem; }
   .s-proj .psc .ld .logo { width: 2.1rem !important; }

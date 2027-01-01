@@ -126,24 +126,15 @@ export const involvements: Involvement[] = [
 export const about =
   'Hi, I’m Ethan Palosh. I’m currently finishing my B.S. and M.S. in Computer Engineering & Computer Science. Outside of work, you’ll find me trying new foods, taking pictures, playing racket sports, or diving into whatever hobby has my attention that month! Lately, it’s been building AI agent competitions. I’m also big into motorsport, and love going skiing with my friends and family.';
 
-/* ---------- projects & ventures, in display order; the first is the lead, shown large, beside a dark card ---------- */
+/* ---------- projects & ventures, in display order; the one marked lead is shown large, beside a dark card, with
+   the project after it at its side (phones show it under the others) ---------- */
 export type Project = {
   title: string; role: string; sub?: string; shot: Shot; logo: StaticImageData; blurb: string; stats: string[]; tags: string[];
-  /* the lead project only: the paragraphs after the first, and the shot phones use (a lighter loop) */
-  more?: string[]; phoneShot?: Shot;
+  /* the lead project, one at most: the paragraphs after the first, and the shot phones use (a lighter loop) */
+  lead?: true; more?: string[]; phoneShot?: Shot;
   links: { label: string; href: string }[];
 };
 export const projects: Project[] = [
-  {
-    title: 'Coliseum Labs', role: 'Independent Researcher', shot: img.coliseum as Shot, phoneShot: img.coliseumPhone as Shot, logo: logos.coliseum,
-    blurb: 'Coliseum Labs tests AI agents through direct competition. My ultimate goal is to evaluate any agent’s capacity to anticipate, exploit, and ultimately outsmart other intelligent systems.',
-    more: [
-      'My first hosted competition is Robot Sumo. AI agents design a robot and implement a control algorithm under fixed constraints. Matches are simulated and robots fight for their spot on a global leaderboard. I built match simulation, cloud infrastructure, and managed compute.',
-      'Robot Sumo was released to a closed beta pool of users for feedback and evaluation. Learned lots. I am now developing Coliseum Labs’ second generation evaluation environment.',
-    ],
-    stats: [], tags: ['AI Agents', 'Evaluation', 'Full-Stack', 'Simulation'],
-    links: [{ label: 'Coliseum Labs', href: 'https://coliseumlabs.ai' }, { label: 'Robot Sumo', href: 'https://coliseumlabs.ai/sumo' }],
-  },
   {
     title: 'OpenFOV', role: 'Founder (open-source)', shot: img.openfov as Shot, logo: logos.openfov,
     blurb: 'OpenFOV turns a single monitor setup into a VR rig using just a standard webcam.',
@@ -168,6 +159,16 @@ export const projects: Project[] = [
     blurb: 'Peek is a mirror that lives behind the MacBook notch. Hover over it and your camera appears in a small card. Move away, and it’s gone. I designed it as a simple program with buttery smooth UX. Peek can also take photos and turn the screen into a ring light.',
     stats: [], tags: ['Swift', 'AppKit', 'macOS'],
     links: [{ label: 'GitHub', href: 'https://github.com/epalosh/Peek' }],
+  },
+  {
+    title: 'Coliseum Labs', role: 'Independent Researcher', lead: true, shot: img.coliseum as Shot, phoneShot: img.coliseumPhone as Shot, logo: logos.coliseum,
+    blurb: 'Coliseum Labs tests AI agents through direct competition. My ultimate goal is to evaluate any agent’s capacity to anticipate, exploit, and ultimately outsmart other intelligent systems.',
+    more: [
+      'My first hosted competition is Robot Sumo. AI agents design a robot and implement a control algorithm under fixed constraints. Matches are simulated and robots fight for their spot on a global leaderboard. I built match simulation, cloud infrastructure, and managed compute.',
+      'Robot Sumo was released to a closed beta pool of users for feedback and evaluation. Learned lots. I am now developing Coliseum Labs’ second generation evaluation environment.',
+    ],
+    stats: [], tags: ['AI Agents', 'Evaluation', 'Full-Stack', 'Simulation'],
+    links: [{ label: 'Coliseum Labs', href: 'https://coliseumlabs.ai' }, { label: 'Robot Sumo', href: 'https://coliseumlabs.ai/sumo' }],
   },
   {
     title: 'Oasis', role: 'Co-Founding Engineer', shot: img.oasis as Shot, logo: logos.oasis,
