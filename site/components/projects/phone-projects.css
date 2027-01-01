@@ -32,4 +32,14 @@
   }
   .s-proj .psc .ar:active:not(:disabled) { background: var(--ink); color: var(--paper); }
   .s-proj .psc .ar:disabled { opacity: .25; cursor: default; }
+  /* the lead project: full width above the rail, its picture with the dark card right under it */
+  .s-proj .psc .ld { margin: 2.5rem 1.25rem 0; }
+  .s-proj .psc .ld .fr { margin: 0; }
+  .s-proj .psc .ld .pn { display: flex; flex-direction: column; gap: .8rem; padding: 1.1rem; }
+  .s-proj .psc .ld .logo { width: 2.1rem !important; }
+  .s-proj .psc .ld .ti { font-size: 1.3rem; letter-spacing: -.02em; }
+  .s-proj .psc .ld .ro { font-size: .8rem; }
+  .s-proj .psc .ld .bl { display: grid; gap: .7em; font-size: .85rem; line-height: 1.35; }
+  .s-proj .psc .ld .lks { font-size: .85rem; }
+  .s-proj .psc .ld .tg { font-size: .75rem; }
 }

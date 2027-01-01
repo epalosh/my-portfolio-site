@@ -1,6 +1,7 @@
 'use client';
 
-/* Projects & ventures: rows of four cards, each a 2:1 frame (screenshots letterboxed, never cropped), then a head
+/* Projects & ventures: the lead project (the first), its picture beside a dark card, over three of the four columns, with the next
+   project's card in the fourth; then rows of four cards. A card is a 2:1 frame (screenshots letterboxed, never cropped), then a head
    (logo, title, role), the description with its stats as a sentence, the links, and the tags in grey. The rows are
    subgrids, so every part lines up across a row.
    Reveal (desktop, motion allowed), row by row like Involvements: once a row reaches 92% of the window and its pictures
@@ -13,7 +14,7 @@ import { projects, type Project } from '@/content/site';
 import { Logo, Pic } from '@/components/media/Pic';
 import { SectionTitle } from '@/components/text/Line';
 import { motionOn } from '@/lib/motion/env';
-import { FRAME, blurb, ext, role } from './parts';
+import { FRAME, LEAD_FRAME, blurb, ext, role } from './parts';
 import './projects.css';
 /* after projects.css: the phone layout's rules override the desktop ones */
 import { PhoneProjects } from './PhoneProjects';
@@ -42,11 +43,35 @@ function Card({ p, j }: { p: Project; j: number }) {
   );
 }
 
+/* the lead project: its picture over two columns, its words on a dark card the same height beside it */
+function Lead({ p }: { p: Project }) {
+  return (
+    <article className="u lead" style={{ '--j': 0 } as CSSProperties}>
+      <div className="fr"><Pic media={p.shot} frame={LEAD_FRAME} eager at="desktop" sizes="(max-width: 760px) 100vw, 49vw" /></div>
+      <div className="pn inverted">
+        <h3 className="hd">
+          <Logo src={p.logo} size="2.75rem" />
+          <span className="tt">
+            <span className="ti">{p.title}</span>
+            <span className="ro dim">{role(p)}</span>
+          </span>
+        </h3>
+        <div className="bl"><p>{blurb(p)}</p>{p.more?.map((t) => <p key={t}>{t}</p>)}</div>
+        <p className="lks">
+          {p.links.map((l) => <a key={l.label} className="bt" href={l.href} {...ext(l.href)}>{l.label}</a>)}
+        </p>
+        <p className="tg"><span className="dim">{p.tags.join(', ')}</span></p>
+      </div>
+    </article>
+  );
+}
+
 export function Projects() {
   const root = useRef<HTMLElement>(null);
-  /* the cards, four to a row */
+  /* the lead and the card beside it, then the other cards, four to a row */
+  const [lead, beside, ...rest] = projects;
   const rows: Project[][] = [];
-  for (let i = 0; i < projects.length; i += PER_ROW) rows.push(projects.slice(i, i + PER_ROW));
+  for (let i = 0; i < rest.length; i += PER_ROW) rows.push(rest.slice(i, i + PER_ROW));
 
   useEffect(() => {
     const el = root.current;
@@ -81,6 +106,10 @@ export function Projects() {
     <section id="projects" className="sec s-proj" ref={root}>
       <SectionTitle>Projects &amp; Ventures</SectionTitle>
       <div className="rows">
+        <div className="rw top">
+          <Lead p={lead} />
+          <Card p={beside} j={PER_ROW - 1} />
+        </div>
         {rows.map((r, i) => (
           <div className="rw" key={i}>
             <span className="ln desk" aria-hidden="true" />

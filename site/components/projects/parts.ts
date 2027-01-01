@@ -4,6 +4,8 @@ import type { Project } from '@/content/site';
 
 /* screenshots sit in 2:1 frames, letterboxed on their own edge colour (never cropped) */
 export const FRAME = 2;
+/* the lead project's picture is 16:10, its loop's own shape: as tall as the dark card beside it needs to be (26.45rem) */
+export const LEAD_FRAME = 16 / 10;
 
 /* outside links open in a new tab */
 export const ext = (href: string) => (/^https?:/.test(href) ? { target: '_blank', rel: 'noopener' } : {});

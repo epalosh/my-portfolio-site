@@ -3,16 +3,22 @@
 /* A screenshot's muted loop, laid over its still. The still is the poster and the fallback: without JavaScript, or
    when the visitor prefers reduced motion, only the still shows. The video is added after mount, fades in once it is
    playing (no black first frame), and pauses while its frame is off screen. It autoplays as well, because an
-   observer callback that lands before the video can play would otherwise leave it stopped. */
+   observer callback that lands before the video can play would otherwise leave it stopped.
+   at: the layout this loop belongs to, when desktop and phones have files of their own, so only one is downloaded. */
 
 import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { motionOn } from '@/lib/motion/env';
 
-/* html.motion is fixed before first paint, so there is nothing to subscribe to; the server (and hydration) say no */
-const still = () => () => {};
+/* html.motion is fixed before first paint, so only the layout can change; the server (and hydration) say no */
+const PHONE = '(max-width: 760px)';
+const layout = (changed: () => void) => {
+  const m = matchMedia(PHONE);
+  m.addEventListener('change', changed);
+  return () => m.removeEventListener('change', changed);
+};
 
-export function Loop({ src }: { src: string }) {
-  const on = useSyncExternalStore(still, motionOn, () => false);
+export function Loop({ src, at }: { src: string; at?: 'desktop' | 'phone' }) {
+  const on = useSyncExternalStore(layout, () => motionOn() && (!at || matchMedia(PHONE).matches === (at === 'phone')), () => false);
   const ref = useRef<HTMLVideoElement>(null);
   const seen = useRef(false);
 

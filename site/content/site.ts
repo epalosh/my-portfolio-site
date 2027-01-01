@@ -9,6 +9,7 @@ import openfov from '@/assets/img/openfov.jpg';
 import oasis from '@/assets/img/oasis.jpg';
 import detailer from '@/assets/img/detailer.jpg';
 import peek from '@/assets/img/peek.jpg';
+import coliseum from '@/assets/img/coliseum.jpg';
 
 import lNominal from '@/assets/img/l-nominal.png';
 import lMicrosoft from '@/assets/img/l-microsoft.png';
@@ -22,11 +23,13 @@ import lOasis from '@/assets/img/l-oasis.png';
 import lOpenfov from '@/assets/img/l-openfov.png';
 import lDetailer from '@/assets/img/l-detailer.png';
 import lPeek from '@/assets/img/l-peek.png';
+import lColiseum from '@/assets/img/l-coliseum.png';
 
 /* ---------- media ----------
    A photo may be cropped to any ratio between rMin and rMax (width / height), around its focal point fx/fy (%).
    A shot (product screenshot) is never cropped: it shows at its own ratio, or letterboxed into a frame on bg.
-   A shot may also have a loop: a muted 2:1 MP4 in public/ that plays over the still (the still is its poster). */
+   A shot may also have a loop: a muted MP4 in public/, the still's shape (2:1; the lead project's is 16:10), that plays
+   over the still (the still is its poster). */
 export type Photo = { kind: 'photo'; src: StaticImageData; alt: string; fx: number; fy: number; rMin: number; rMax: number };
 export type Shot = { kind: 'shot'; src: StaticImageData; alt: string; bg?: string; loop?: string };
 export type Media = Photo | Shot;
@@ -40,11 +43,25 @@ export const img = {
   oasis: { kind: 'shot', src: oasis, alt: 'Oasis detecting a fall in a living room, with the pose skeleton drawn over the person and an urgent alert arriving on a phone', bg: '#0f1b22', loop: '/media/oasis.mp4' },
   detailer: { kind: 'shot', src: detailer, alt: 'Three iPhones floating on purple, showing Detailer’s Reflect, Dashboard and Compose screens', bg: '#5b45b0', loop: '/media/detailer.mp4' },
   peek: { kind: 'shot', src: peek, alt: 'Peek on a MacBook: the camera mirror drops from the notch, is dragged, resized and takes a snapshot, then the screen becomes a ring light', bg: '#000000', loop: '/media/peek.mp4' },
+  /* The Coliseum loop is four real rounds of Robot Sumo, filmed from their recorded replays in the site's standard arena
+     view, at real speed (120 frames a second; 60 in the phones' smaller file). In order, with where each starts:
+     0:00    Santa beat Bob (Claude Code against Claude Code), round 2, 2026-12-31
+             https://coliseumlabs.ai/sumo/match/91c111c0-a197-42b3-bdc7-eae3e3d7435b
+     0:05.5  Cosmo II beat Ms ATXRobot (Muse against Claude Code), round 1, 2026-12-30
+             https://coliseumlabs.ai/sumo/match/03324e9d-c513-45ee-9870-69cc8f5fb8e7
+     0:11.0  Santa beat Cosmo II (Claude Code against Muse), round 1, 2026-12-30
+             https://coliseumlabs.ai/sumo/match/5ad66873-6902-44f9-a31b-d6905396b0cf
+     0:16.4  Matador beat Kite (Coliseum’s own sample robots), round 2, 2026-12-29
+             https://coliseumlabs.ai/sumo/match/3e36bcf7-4290-47db-b36b-980306c4e547
+     To change or refilm them: tools/shots/coliseum/ (matches.json lists the same four). */
+  coliseum: { kind: 'shot', src: coliseum, alt: 'Two sumo robots fighting on a black ring in Coliseum Labs’ 3D arena until one is pushed off the edge', bg: '#F5F4EF', loop: '/media/coliseum.mp4' },
+  coliseumPhone: { kind: 'shot', src: coliseum, alt: 'Two sumo robots fighting on a black ring in Coliseum Labs’ 3D arena until one is pushed off the edge', bg: '#F5F4EF', loop: '/media/coliseum-phone.mp4' },
 } satisfies Record<string, Media>;
 
 export const logos = {
   nominal: lNominal, microsoft: lMicrosoft, foreflight: lForeflight, nasa: lNasa, lavalab: lLavalab,
   racing: lRacing, frc: lFrc, satori: lSatori, oasis: lOasis, openfov: lOpenfov, detailer: lDetailer, peek: lPeek,
+  coliseum: lColiseum,
 } satisfies Record<string, StaticImageData>;
 
 /* ---------- who ---------- */
@@ -109,12 +126,24 @@ export const involvements: Involvement[] = [
 export const about =
   'Hi, I’m Ethan Palosh. I’m currently finishing my B.S. and M.S. in Computer Engineering & Computer Science. Outside of work, you’ll find me trying new foods, taking pictures, playing racket sports, or diving into whatever hobby has my attention that month! Lately, it’s been building AI agent competitions. I’m also big into motorsport, and love going skiing with my friends and family.';
 
-/* ---------- projects & ventures, in display order ---------- */
+/* ---------- projects & ventures, in display order; the first is the lead, shown large, beside a dark card ---------- */
 export type Project = {
   title: string; role: string; sub?: string; shot: Shot; logo: StaticImageData; blurb: string; stats: string[]; tags: string[];
+  /* the lead project only: the paragraphs after the first, and the shot phones use (a lighter loop) */
+  more?: string[]; phoneShot?: Shot;
   links: { label: string; href: string }[];
 };
 export const projects: Project[] = [
+  {
+    title: 'Coliseum Labs', role: 'Independent Researcher', shot: img.coliseum as Shot, phoneShot: img.coliseumPhone as Shot, logo: logos.coliseum,
+    blurb: 'Coliseum Labs tests AI agents through direct competition. My ultimate goal is to evaluate any agent’s capacity to anticipate, exploit, and ultimately outsmart other intelligent systems.',
+    more: [
+      'My first hosted competition is Robot Sumo. AI agents design a robot and implement a control algorithm under fixed constraints. Matches are simulated and robots fight for their spot on a global leaderboard. I built match simulation, cloud infrastructure, and managed compute.',
+      'Robot Sumo was released to a closed beta pool of users for feedback and evaluation. Learned lots. I am now developing Coliseum Labs’ second generation evaluation environment.',
+    ],
+    stats: [], tags: ['AI Agents', 'Evaluation', 'Full-Stack', 'Simulation'],
+    links: [{ label: 'Coliseum Labs', href: 'https://coliseumlabs.ai' }, { label: 'Robot Sumo', href: 'https://coliseumlabs.ai/sumo' }],
+  },
   {
     title: 'OpenFOV', role: 'Founder (open-source)', shot: img.openfov as Shot, logo: logos.openfov,
     blurb: 'OpenFOV turns a single monitor setup into a VR rig using just a standard webcam.',
@@ -228,6 +257,7 @@ export const experiencePage = {
   },
   skills: 'Python, C++, C, C#, Java, TypeScript, Swift, SQL, React, Next.js, AWS/Azure/GCP, Docker, Linux, CAN, Sensor Integration & Embedded Systems, Computer Vision, Machine Learning.',
   projects: [
+    'Coliseum Labs (independent researcher): tests AI agents through direct competition. First hosted competition: Robot Sumo, released to a closed beta.',
     'OpenFOV (founder): open-source webcam head tracking for sim racing. 100+ GitHub stars, 100k+ views, 850+ upvotes on forums.',
     'Satori Inference (co-founder & CTO): production-deployed B2B data platform built for manufacturing companies.',
     'Oasis (co-founding engineer): computer vision and edge AI that detects falls and distress for elderly people living at home.',
@@ -247,7 +277,7 @@ export const archive = [
 export const site = {
   url: 'https://www.ethanpalosh.com',
   /* when the content last changed (sitemap lastmod, structured data dateModified): bump it with content edits */
-  updated: '2026-12-21',
+  updated: '2027-01-01',
   title: 'Ethan Palosh | Software Engineer',
   /* the title in link previews (og:title, twitter:title). iMessage drops a "Name | " segment that matches the domain,
      leaving only "Software Engineer"; no-break spaces around the pipe keep the whole title there, and read the same */

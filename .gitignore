@@ -7,3 +7,5 @@ out/
 .DS_Store
 *.tsbuildinfo
 next-env.d.ts
+# films Coliseum Labs' matches with its private arena code (tools/shots/coliseum/README.md)
+tools/shots/coliseum/film/
