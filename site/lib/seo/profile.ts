@@ -8,6 +8,9 @@ const school = { '@type': 'CollegeOrUniversity', name: 'University of Southern C
 /* the four-digit years in a "Summer 2024" / "2023–2026" / "2025–Present" string */
 const years = (when: string) => when.match(/\d{4}/g) ?? [];
 
+/* a project's whole description: the lead project's has more than one paragraph */
+const describe = (p: (typeof projects)[number]) => [p.blurb, ...(p.more ?? [])].join(' ');
+
 /* skills, as tagged on the page (generic or non-technical tags left out) */
 const skip = new Set(['Consumer', 'Enterprise', 'Windows', 'Leadership', 'Motorsport', 'Sim Racing', 'Entrepreneurship']);
 const knowsAbout = [...new Set([...projects.flatMap((p) => p.tags), ...involvements.flatMap((i) => i.focus)])].filter((t) => !skip.has(t));
@@ -53,7 +56,7 @@ export function jsonLd() {
         ],
       },
       ...projects.map((p) => ({
-        '@type': 'CreativeWork', name: p.title, description: p.blurb, keywords: p.tags.join(', '),
+        '@type': 'CreativeWork', name: p.title, description: describe(p), keywords: p.tags.join(', '),
         url: abs(p.links[0]?.href ?? '/'), creator: { '@id': ID.person }, creativeWorkStatus: p.role,
         ...(p.links.length > 1 ? { sameAs: p.links.slice(1).map((l) => abs(l.href)) } : {}),
       })),
@@ -96,7 +99,7 @@ export function llmsTxt() {
     '',
     '## Projects & Ventures',
     '',
-    ...projects.map((p) => `- ${p.title} — ${p.role}${p.sub ? `, ${p.sub}` : ''}: ${p.blurb}${p.stats.length ? ` ${p.stats.join(', ')}.` : ''} Tags: ${p.tags.join(', ')}. ${p.links.map((l) => L(l.label, l.href)).join(' · ')}`),
+    ...projects.map((p) => `- ${p.title} — ${p.role}${p.sub ? `, ${p.sub}` : ''}: ${describe(p)}${p.stats.length ? ` ${p.stats.join(', ')}.` : ''} Tags: ${p.tags.join(', ')}. ${p.links.map((l) => L(l.label, l.href)).join(' · ')}`),
     '',
     `## Experience in detail (${L('full page', '/experience')})`,
     '',

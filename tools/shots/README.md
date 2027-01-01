@@ -4,6 +4,7 @@ Builds the 2:1 muted loops (and their poster stills) for the home page's project
 
 | Project | Loop | What it shows |
 | --- | --- | --- |
+| Coliseum Labs | [`coliseum/`](coliseum/README.md) | Four real Robot Sumo matches in the standard arena view. Made by its own local tool, not a composition. |
 | OpenFOV | `openfov/f40-rig-final` | A driver's head tracked by webcam turning the sim-racing view, cut from the real demo video. |
 | Satori Inference | `satori/s54-prompt-follow` | A question typed into the real Satori UI on a CSS-3D MacBook, becoming its dashboard. |
 | Detailer | `detailer/d22-float-trio` | Three iPhones showing Detailer's real screens. |

@@ -16,11 +16,13 @@ type PicProps = {
   frame?: number;
   sizes: string;
   eager?: boolean;
+  /* the one layout a loop plays in (Loop) */
+  at?: 'desktop' | 'phone';
   className?: string;
   alt?: string;
 };
 
-export function Pic({ media, r, frame, sizes, eager, className, alt }: PicProps) {
+export function Pic({ media, r, frame, sizes, eager, at, className, alt }: PicProps) {
   const nat = media.src.width / media.src.height;
   let ratio = nat;
   let fit = false;
@@ -43,7 +45,7 @@ export function Pic({ media, r, frame, sizes, eager, className, alt }: PicProps)
         loading={eager ? 'eager' : 'lazy'}
         style={media.kind === 'photo' ? { objectPosition: `${media.fx}% ${media.fy}%` } : undefined}
       />
-      {media.kind === 'shot' && media.loop && <Loop src={media.loop} />}
+      {media.kind === 'shot' && media.loop && <Loop src={media.loop} at={at} />}
     </span>
   );
 }
