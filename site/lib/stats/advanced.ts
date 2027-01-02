@@ -14,6 +14,7 @@ export type Advanced = {
   seconds: number;
   px: number;
   km: number;
+  /* every day since the first visit, oldest first */
   days: { d: string; visitors: number; views: number }[];
   hours: number[];
   weekdays: number[];
@@ -54,11 +55,13 @@ export async function readAdvanced(): Promise<Advanced> {
   ]);
   const H = Object.fromEntries(HASHES.map((h, i) => [h, hashes[i] as Record<string, string>])) as Record<(typeof HASHES)[number], Record<string, string>>;
 
-  /* the last 60 days, oldest first (UTC dates, as recorded) */
+  /* every day since the first visit, oldest first (UTC dates, as recorded) */
   const days: Advanced['days'] = [];
   const today = Date.now();
-  for (let k = 59; k >= 0; k--) {
-    const d = new Date(today - k * 86400000).toISOString().slice(0, 10);
+  const last = new Date(today).toISOString().slice(0, 10);
+  const first = [last, ...Object.keys(daily), ...Object.keys(H.pvdaily)].sort()[0];
+  for (let t = Date.parse(first); t <= Date.parse(last); t += 86400000) {
+    const d = new Date(t).toISOString().slice(0, 10);
     days.push({ d, visitors: +(daily[d] ?? 0), views: +(H.pvdaily[d] ?? 0) });
   }
   const lists = {} as Advanced['lists'];

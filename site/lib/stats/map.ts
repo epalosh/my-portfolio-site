@@ -31,7 +31,7 @@ export const dotSize = (visits: number, max: number, base: number, range: number
 
 /* Labels: placed greedily, biggest city first, on the first side that collides with no label already placed and no
    other city's dot (right, left, then a line above or below on either side); a label with no room is left off (the list
-   below names it). */
+   below names the busiest). A mark without text is only a dot. */
 export type Mark = { x: number; y: number; d: number; text: string };
 export type Placed = Mark & { side: 'l' | 'r'; dy: number; show: boolean };
 
@@ -45,6 +45,7 @@ export function placeLabels(marks: Mark[], widthPx: number, fontPx: number): Pla
   });
   const tries: ['l' | 'r', number][] = [['r', 0], ['l', 0], ['r', -1], ['l', -1], ['r', 1], ['l', 1]];
   return marks.map((m, i) => {
+    if (!m.text) return { ...m, side: 'r' as const, dy: 0, show: false };
     const cx = (m.x / 100) * widthPx, cy = (m.y / 100) * heightPx, w = m.text.length * fontPx * 0.56 + 8, h = fontPx * 1.25;
     for (const [side, row] of tries) {
       const dy = row * (h + 2);
