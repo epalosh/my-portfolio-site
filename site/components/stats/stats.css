@@ -20,7 +20,6 @@
 .s-stats .map svg { display: block; width: 100%; height: auto; }
 .s-stats .pin, .s-stats .ring { position: absolute; box-sizing: border-box; border-radius: 50%; border: 1px solid var(--ink); }
 .s-stats .pin { background: var(--ink); }
-.s-stats .pin.hollow { background: transparent; }
 .s-stats .lab { position: absolute; transform: translateY(-50%); white-space: nowrap; line-height: 1.25; background: var(--paper); padding: 0 3px; }
 .s-stats .keyrow { display: flex; justify-content: flex-end; margin-top: .875rem; }
 .s-stats .key { display: flex; align-items: center; gap: .5rem; font-size: .8125rem; color: var(--mute); }

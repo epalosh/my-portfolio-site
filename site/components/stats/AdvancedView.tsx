@@ -86,6 +86,10 @@ export function AdvancedView() {
   const v = a?.visitors ?? 0;
   const back = a?.lists.visit.find((r) => r.label === 'Returning')?.n ?? 0;
   const days = a?.days ?? [];
+  /* the chart: a column a day, or a week (ending today) once there are more than 90 days */
+  const step = days.length > 90 ? 7 : 1;
+  const spans = Array.from({ length: Math.ceil(days.length / step) }, (_, i) => days.slice(Math.max(0, days.length - (i + 1) * step), days.length - i * step)).reverse();
+  const every = Math.ceil(spans.length / 6);
   const week = days.slice(-7).reduce((s, d) => s + d.visitors, 0);
   const month = days.slice(-30).reduce((s, d) => s + d.visitors, 0);
   const best = days.reduce<{ d: string; visitors: number } | null>((b, d) => (d.visitors > (b?.visitors ?? 0) ? d : b), null);
@@ -123,11 +127,11 @@ export function AdvancedView() {
       <h2 className="gh">Over time</h2>
       <div className="row">
         <div className="span-12">
-          <h3 className="ch">Visitors a day, last 60 days</h3>
+          <h3 className="ch">{step === 1 ? 'Visitors a day, all time' : 'Visitors a week, all time'}</h3>
           <Columns
-            values={days.map((d) => d.visitors)}
-            labels={days.map((d, i) => (i % 10 === 0 || i === days.length - 1 ? day(d.d, { month: 'short', day: 'numeric' }) : null))}
-            titles={days.map((d) => day(d.d, { weekday: 'short', month: 'short', day: 'numeric' }))}
+            values={spans.map((s) => s.reduce((n, d) => n + d.visitors, 0))}
+            labels={spans.map((s, i) => ((spans.length - 1 - i) % every === 0 ? day(s[0].d, { month: 'short', day: 'numeric' }) : null))}
+            titles={spans.map((s) => (step === 1 ? day(s[0].d, { weekday: 'short', month: 'short', day: 'numeric' }) : `Week of ${day(s[0].d, { month: 'short', day: 'numeric', year: 'numeric' })}`))}
           />
         </div>
         <div className="side">

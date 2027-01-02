@@ -1,7 +1,7 @@
 'use client';
 
-/* /stats: the public numbers, on a dot map. Four totals (visitors, countries, cities, live), the world map with the top
-   cities in ink (ringed: a visit in the last 24 hours; hollow: the farthest visitor), a North America close-up on phones,
+/* /stats: the public numbers, on a dot map. Four totals (visitors, countries, cities, live), the world map with
+   every city ever visited from in ink (ringed: a visit in the last 24 hours), the busiest ones named, a North America close-up on phones,
    then the top cities, countries and the latest arrivals. Refreshes every 20s while in view. */
 
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -32,7 +32,10 @@ function useWidth<T extends HTMLElement>() {
   return [ref, w] as const;
 }
 
-type Pin = Placed & { ringed: boolean; hollow: boolean };
+/* how many of the busiest cities the map tries to name; the rest are dots */
+const NAMED = 20;
+
+type Pin = Placed & { ringed: boolean };
 
 /* one map: grey land dots, ink city dots, optional rings and labels */
 function DotMap({ viewBox, pins, label, stroke, fontPx, refEl }: { viewBox: string; pins: Pin[]; label: string; stroke: number; fontPx: number; refEl: React.Ref<HTMLElement> }) {
@@ -41,7 +44,7 @@ function DotMap({ viewBox, pins, label, stroke, fontPx, refEl }: { viewBox: stri
       <svg viewBox={viewBox} aria-hidden="true"><path d={LAND_PATH} fill="none" style={{ stroke: 'var(--dots)' }} strokeWidth={stroke} strokeLinecap="round" /></svg>
       {pins.map((p, i) => (
         <span key={i} aria-hidden="true">
-          <span className={`pin${p.hollow ? ' hollow' : ''}`} style={{ left: `${p.x}%`, top: `${p.y}%`, width: p.d, height: p.d, margin: `${-p.d / 2}px 0 0 ${-p.d / 2}px` }} />
+          <span className="pin" style={{ left: `${p.x}%`, top: `${p.y}%`, width: p.d, height: p.d, margin: `${-p.d / 2}px 0 0 ${-p.d / 2}px` }} />
           {p.ringed && <span className="ring" style={{ left: `${p.x}%`, top: `${p.y}%`, width: p.d + 10, height: p.d + 10, margin: `${-p.d / 2 - 5}px 0 0 ${-p.d / 2 - 5}px` }} />}
           {p.show && p.text && (
             <span className="lab" style={{
@@ -95,37 +98,33 @@ export function StatsView() {
     return () => { window.removeEventListener(ME_EVENT, onMe); mq.removeEventListener('change', onMq); };
   }, []);
 
-  const cities = useMemo(() => stats?.topCities.filter((c) => c.lat != null && c.lon != null) ?? [], [stats]);
+  const cities = useMemo(() => stats?.places.filter((c) => c.lat != null && c.lon != null) ?? [], [stats]);
   const max = stats?.topCities[0]?.visits ?? 1;
   const isMe = (city: string, country: string) => !!me && me.city === city && me.country === country;
   const far = stats?.farthest ?? null;
-  const farIsTop = !!far && cities.some((c) => c.city === far.city && c.country === far.country);
+  const isFar = (c: { city: string; country: string }) => !!far && c.city === far.city && c.country === far.country;
 
   const worldPins = useMemo<Pin[]>(() => {
     if (!stats || !worldW) return [];
-    const marks = cities.map((c) => {
+    const marks = cities.map((c, i) => {
       const p = world(c.lat!, c.lon!);
       const you = isMe(c.city, c.country);
-      const text = phone ? (you ? '(you)' : '') : you ? `${c.city} (you)` : c.city;
-      return { ...p, d: phone ? dotSize(c.visits, max, 3, 7) : dotSize(c.visits, max, 5, 12), text, ringed: !phone && c.recent, hollow: false };
+      const text = phone ? (you ? '(you)' : '') : you ? `${c.city} (you)` : i < NAMED || isFar(c) ? c.city : '';
+      return { ...p, d: phone ? dotSize(c.visits, max, 3, 7) : dotSize(c.visits, max, 5, 12), text, ringed: !phone && c.recent };
     });
-    if (far && !farIsTop) {
-      const p = world(far.lat, far.lon);
-      marks.push({ ...p, d: phone ? 6 : 9, text: phone ? '' : far.city, ringed: false, hollow: true });
-    }
     const placed = placeLabels(marks, worldW, phone ? 13 : 13);
-    return placed.map((p, i) => ({ ...p, ringed: marks[i].ringed, hollow: marks[i].hollow }));
+    return placed.map((p, i) => ({ ...p, ringed: marks[i].ringed }));
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stats, worldW, phone, me]);
 
   const naPins = useMemo<Pin[]>(() => {
     if (!stats || !naW) return [];
-    const marks = cities.filter((c) => inNorthAmerica(c.lat!, c.lon!)).map((c) => ({
+    const marks = cities.filter((c) => inNorthAmerica(c.lat!, c.lon!)).map((c, i) => ({
       ...northAmerica(c.lat!, c.lon!), d: dotSize(c.visits, max, 5, 9),
-      text: isMe(c.city, c.country) ? `${c.city} (you)` : c.city, ringed: c.recent, hollow: false,
+      text: isMe(c.city, c.country) ? `${c.city} (you)` : i < NAMED ? c.city : '', ringed: c.recent,
     }));
     const placed = placeLabels(marks, naW, 12);
-    return placed.map((p, i) => ({ ...p, ringed: marks[i].ringed, hollow: false }));
+    return placed.map((p, i) => ({ ...p, ringed: marks[i].ringed }));
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stats, naW, me]);
 
@@ -138,7 +137,7 @@ export function StatsView() {
   const topCountries = (stats?.topCountries ?? []).slice(0, phone ? 6 : 10);
   const cmax = topCountries[0]?.visits ?? 1;
   const mapLabel = cities.length
-    ? `Dot map of the world. Ink dots mark the top visitor cities: ${cities.map((c) => c.city).join(', ')}.`
+    ? `Dot map of the world. Ink dots mark the ${fmt(cities.length)} cities visited from, the busiest being ${cities.slice(0, 10).map((c) => c.city).join(', ')}.`
     : 'Dot map of the world.';
 
   return (
@@ -162,7 +161,7 @@ export function StatsView() {
       {/* phones only (hidden by CSS on desktop, where its width reads 0 and it places nothing) */}
       <section className="na">
           <h2>North America</h2>
-          <DotMap refEl={naRef} viewBox={NA_VIEWBOX} pins={naPins} label={`Close-up dot map of North America${naPins.length ? ' with ' + naPins.map((p) => p.text).join(', ') + ' marked' : ''}`} stroke={1.5} fontPx={12} />
+          <DotMap refEl={naRef} viewBox={NA_VIEWBOX} pins={naPins} label={`Close-up dot map of North America${naPins.length ? ' with ' + naPins.filter((p) => p.text).map((p) => p.text).join(', ') + ' marked' : ''}`} stroke={1.5} fontPx={12} />
           <div className="keyrow small"><RingKey /></div>
       </section>
 
